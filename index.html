@@ -42,11 +42,104 @@
           <p id="age-twenty-greeting" class="age-twenty-greeting">Happy Birthday Madam Jii</p>
         </div>
 
-        <p class="scroll-whisper" id="cake-scroll-whisper" aria-hidden="true">Scroll down for your cake</p>
+        <p class="scroll-whisper" id="cake-scroll-whisper" aria-hidden="true">Scroll down to continue</p>
       </div>
 
-      <!-- Scroll transition zone from Page 2 ("20") into Scene 2 (Cake) -->
+      <!-- Scroll transition zone from Page 2 ("20") into the Wish Letter sequence -->
       <div id="age-to-cake-trigger" class="age-to-cake-trigger" aria-hidden="true"></div>
+    </section>
+
+    <!-- =========================================================
+         WISH SEQUENCE — INTRO -> INTERACTIVE WISH LETTER -> FOLD -> PROMISE -> CAKE INTRO
+         Appears after 19 -> 20 and hands off directly into the existing cake scene.
+         ========================================================= -->
+    <section
+      id="scene-wish"
+      class="scene-wish"
+      aria-label="Birthday wish letter"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="wish-ambient-glow" aria-hidden="true"></div>
+      <canvas id="wish-particles-canvas" class="wish-particles-canvas" aria-hidden="true"></canvas>
+
+      <div class="wish-stage" id="wish-stage">
+        <!-- Step 1: Birthday wish introduction -->
+        <div id="wish-intro-stage" class="wish-message-stage" hidden>
+          <p class="wish-poetic-text">
+            Your cake is being prepared... Make a wish before it arrives.
+          </p>
+        </div>
+
+        <!-- Step 2 & 3: Interactive handwritten-style wish letter + 3D folded envelope -->
+        <div id="wish-letter-stage" class="wish-letter-stage" hidden>
+          <div class="wish-letter-shell" id="wish-letter-shell">
+            <!-- Open stationery letter -->
+            <div class="wish-letter-card" id="wish-letter-card">
+              <!-- Delicate SVG corner accents -->
+              <svg class="letter-corner-flourish letter-corner-tl" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M6 32 C6 15 15 6 32 6" fill="none" stroke="#FFB2B2" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M12 13 C12 10 15 9 16.5 11.2 C18 9 21 10 21 13 C21 16 16.5 18.8 16.5 18.8 C16.5 18.8 12 16 12 13 Z" fill="#E36A6A" opacity="0.72"/>
+              </svg>
+              <svg class="letter-corner-flourish letter-corner-br" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M34 8 C34 25 25 34 8 34" fill="none" stroke="#FFB2B2" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="25" cy="25" r="2.2" fill="#FFB2B2" opacity="0.8"/>
+              </svg>
+
+              <header class="wish-letter-header">
+                <h2 class="wish-letter-title">Before your cake arrives...</h2>
+                <p class="wish-letter-subtitle">
+                  Close your eyes for a moment and make a little wish. It can be anything your heart desires. Don't hold back.
+                </p>
+              </header>
+
+              <div class="wish-textarea-wrap">
+                <textarea
+                  id="wish-textarea"
+                  class="wish-textarea"
+                  rows="4"
+                  maxlength="600"
+                  placeholder="Write your wish here..."
+                  aria-label="Write your wish here"
+                ></textarea>
+              </div>
+
+              <p id="wish-validation-hint" class="wish-validation-hint" role="status" aria-live="polite"></p>
+
+              <div class="wish-letter-actions">
+                <button type="button" id="wish-submit-btn" class="btn-coral wish-submit-btn">
+                  That's all &#9825;
+                </button>
+              </div>
+            </div>
+
+            <!-- Folded envelope target for realistic 3D folding sequence -->
+            <div class="wish-folded-envelope" id="wish-folded-envelope" aria-hidden="true" hidden>
+              <div class="envelope-pocket-back"></div>
+              <div class="envelope-pocket-front"></div>
+              <div class="envelope-flap" id="wish-envelope-flap"></div>
+              <div class="envelope-heart-seal" id="wish-heart-seal">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 27 C16 27 5 20.2 5 12.2 C5 8.4 8 5.5 11.4 5.5 C13.6 5.5 15.2 6.7 16 8.3 C16.8 6.7 18.4 5.5 20.6 5.5 C24 5.5 27 8.4 27 12.2 C27 20.2 16 27 16 27 Z" fill="#E36A6A"/>
+                  <ellipse cx="11.5" cy="10.5" rx="2.2" ry="1.2" fill="#FFF2D0" opacity="0.55" transform="rotate(-25 11.5 10.5)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Promise message -->
+        <div id="wish-promise-stage" class="wish-message-stage wish-promise-stage" hidden>
+          <div class="wish-floating-hearts" aria-hidden="true">
+            <span class="mini-heart mini-heart-1">&#9825;</span>
+            <span class="mini-heart mini-heart-2">&#9829;</span>
+            <span class="mini-heart mini-heart-3">&#9825;</span>
+          </div>
+          <p class="wish-poetic-text wish-promise-text">
+            I'll make sure to make your wish come true.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- =========================================================

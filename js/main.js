@@ -10,6 +10,7 @@
  */
 
 import { initAgeScrollScene } from './scrollScene.js';
+import { enterWishLetterScene } from './wishLetterScene.js';
 import { enterCandleScene } from './candleScene.js';
 import { enterTableGiftsScene } from './tableGiftsScene.js';
 import { audioEngine } from './audioEngine.js';
@@ -93,12 +94,21 @@ function initExperience() {
     });
   };
 
+  const startWishLetterScene = () => {
+    revealSoundButton();
+    cleanupCurrentScene?.();
+    cleanupCurrentScene = enterWishLetterScene({
+      reducedMotion,
+      onComplete: startCandleScene
+    });
+  };
+
   cleanupCurrentScene = initAgeScrollScene({
     reducedMotion,
     onPageTwentyReveal: () => {
       revealSoundButton();
     },
-    onComplete: startCandleScene
+    onComplete: startWishLetterScene
   });
 }
 

@@ -550,6 +550,48 @@ class CinematicAudioEngine {
     this.#playBellTone(N.A4, { gain: 0.025, duration: 0.65, delay: 0.06 });
   }
 
+  /**
+   * Gentle crisp paper-fold rustle when folding the wish letter into an envelope.
+   */
+  playPaperFold() {
+    if (this.muted) return;
+    if (!this.#ensureContext() || this.ctx.state !== 'running') return;
+
+    if (this.noiseBuffer) {
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 1.9;
+      filter.frequency.setValueAtTime(1600, t);
+      filter.frequency.exponentialRampToValueAtTime(950, t + 0.24);
+
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.034, t + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+
+      src.connect(filter);
+      filter.connect(env);
+      env.connect(this.sfxBus);
+      src.start(t);
+      src.stop(t + 0.3);
+    }
+  }
+
+  /**
+   * Delicate ascending sparkle chime as the sealed wish note floats away.
+   */
+  playWishFloatSparkle() {
+    if (this.muted) return;
+    if (!this.#ensureContext() || this.ctx.state !== 'running') return;
+    [N.A5, N.C6, N.E6, N.G6].forEach((midi, i) => {
+      this.#playBellTone(midi, { gain: 0.042, duration: 1.8, delay: i * 0.09 });
+    });
+  }
+
   #playBellTone(midi, { gain = 0.05, duration = 1.6, delay = 0 } = {}) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const t = this.ctx.currentTime + delay;

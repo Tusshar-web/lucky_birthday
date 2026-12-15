@@ -127,6 +127,387 @@
 }
 
 /* ==========================================================================
+   WISH SEQUENCE — INTRO, INTERACTIVE WISH LETTER, FOLDING, PROMISE, CAKE INTRO
+   ========================================================================== */
+
+.scene-wish {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  opacity: 0;
+  z-index: var(--z-stage);
+}
+
+.wish-ambient-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 48%,
+    rgba(255, 242, 208, 0.09) 0%,
+    rgba(255, 178, 178, 0.04) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.wish-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wish-stage {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 620px);
+  min-height: 100%;
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem) 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-message-stage {
+  position: relative;
+  text-align: center;
+  padding: 1rem 0.75rem;
+  max-width: 540px;
+}
+
+.wish-message-stage[hidden],
+.wish-letter-stage[hidden],
+.wish-folded-envelope[hidden] {
+  display: none;
+}
+
+.wish-poetic-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.6vw, 2.35rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 26px rgba(255, 242, 208, 0.28);
+}
+
+.wish-promise-text {
+  color: var(--color-butter);
+  text-shadow:
+    0 2px 30px rgba(255, 242, 208, 0.4),
+    0 0 54px rgba(255, 178, 178, 0.2);
+}
+
+/* Delicate floating hearts for Promise Message */
+.wish-floating-hearts {
+  position: absolute;
+  inset: -1.8rem 0;
+  pointer-events: none;
+}
+
+.mini-heart {
+  position: absolute;
+  font-size: 1rem;
+  color: var(--color-pink);
+  opacity: 0.65;
+  animation: wishHeartFloat 4.2s ease-in-out infinite alternate;
+}
+
+.mini-heart-1 {
+  top: 0;
+  left: 16%;
+  color: var(--color-pink);
+  animation-delay: 0s;
+}
+
+.mini-heart-2 {
+  top: -0.6rem;
+  right: 18%;
+  font-size: 0.85rem;
+  color: var(--color-coral);
+  opacity: 0.55;
+  animation-delay: -1.4s;
+}
+
+.mini-heart-3 {
+  bottom: -0.2rem;
+  left: 48%;
+  font-size: 0.9rem;
+  color: var(--color-butter);
+  opacity: 0.5;
+  animation-delay: -2.6s;
+}
+
+@keyframes wishHeartFloat {
+  0% {
+    transform: translateY(4px) scale(0.95);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translateY(-10px) scale(1.08);
+    opacity: 0.82;
+  }
+}
+
+/* Interactive Stationery Letter */
+.wish-letter-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-letter-shell {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-letter-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(1.6rem, 4vw, 2.35rem) clamp(1.35rem, 4vw, 2.25rem) clamp(1.45rem, 3.5vw, 2rem);
+  /* Irregular, softly hand-cut stationery edges */
+  border-radius: 16px 22px 18px 20px;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.65), transparent 55%),
+    radial-gradient(circle at 86% 88%, rgba(255, 178, 178, 0.14), transparent 52%),
+    linear-gradient(170deg, var(--color-ivory) 0%, #fbf1dc 65%, var(--color-butter) 100%);
+  color: #2c1d19;
+  border: 1px solid rgba(255, 178, 178, 0.65);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.78),
+    0 0 42px rgba(255, 242, 208, 0.16),
+    inset 0 0 0 1px rgba(255, 251, 241, 0.8);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Subtle inner stationery frame */
+.wish-letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 11px 16px 13px 14px;
+  border: 1px solid rgba(227, 106, 106, 0.22);
+  pointer-events: none;
+}
+
+.wish-letter-card.is-floating {
+  animation: letterGentleFloat 5.2s ease-in-out infinite;
+}
+
+.wish-letter-card.is-floating:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes letterGentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.35deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.35deg);
+  }
+}
+
+.letter-corner-flourish {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+}
+
+.letter-corner-tl {
+  top: 12px;
+  left: 12px;
+}
+
+.letter-corner-br {
+  bottom: 12px;
+  right: 12px;
+}
+
+.wish-letter-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1.05rem;
+  padding: 0 0.75rem;
+}
+
+.wish-letter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-coral);
+  margin-bottom: 0.45rem;
+}
+
+.wish-letter-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 1.8vw, 0.96rem);
+  line-height: 1.58;
+  color: #4a332d;
+}
+
+.wish-textarea-wrap {
+  position: relative;
+  z-index: 5;
+  margin: 0.75rem 0 0.45rem;
+}
+
+.wish-textarea {
+  width: 100%;
+  min-height: 124px;
+  max-height: 220px;
+  resize: vertical;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(227, 106, 106, 0.26);
+  /* Subtle notebook ruled-paper feel in pale butter & soft pink */
+  background-color: rgba(255, 251, 241, 0.72);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(255, 178, 178, 0.28) 31px,
+    rgba(255, 178, 178, 0.28) 32px
+  );
+  background-position: 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.5vw, 1.32rem);
+  font-style: italic;
+  line-height: 32px;
+  color: #241614;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.wish-textarea::placeholder {
+  color: rgba(74, 51, 45, 0.48);
+  font-style: italic;
+}
+
+.wish-textarea:focus {
+  outline: none;
+  border-color: var(--color-coral);
+  background-color: rgba(255, 251, 241, 0.95);
+  box-shadow: 0 0 0 3px rgba(255, 178, 178, 0.35);
+}
+
+.wish-textarea:disabled {
+  opacity: 0.9;
+  cursor: default;
+  resize: none;
+}
+
+.wish-validation-hint {
+  min-height: 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-coral);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wish-validation-hint.is-visible {
+  opacity: 1;
+}
+
+.wish-letter-actions {
+  position: relative;
+  z-index: 5;
+  margin-top: 0.65rem;
+  display: flex;
+  justify-content: center;
+}
+
+.wish-submit-btn {
+  min-width: 170px;
+}
+
+/* 3D Folded Envelope State */
+.wish-folded-envelope {
+  position: relative;
+  width: 224px;
+  height: 146px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.72));
+  will-change: transform, opacity;
+}
+
+.envelope-pocket-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(175deg, var(--color-butter) 0%, #f1e2c1 100%);
+  border: 1px solid rgba(255, 178, 178, 0.7);
+}
+
+.envelope-pocket-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, transparent 49.5%, rgba(227, 106, 106, 0.16) 50%, var(--color-ivory) 50.8%),
+    linear-gradient(225deg, transparent 49.5%, rgba(227, 106, 106, 0.16) 50%, var(--color-ivory) 50.8%);
+  background-color: transparent;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.envelope-pocket-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 178, 178, 0.65);
+  background: linear-gradient(to top, var(--color-ivory) 0%, rgba(255, 251, 241, 0.92) 48%, transparent 52%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 88px;
+  background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-butter) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(175deg);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+  z-index: 3;
+  will-change: transform;
+}
+
+.envelope-heart-seal {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 4;
+  filter: drop-shadow(0 3px 8px rgba(227, 106, 106, 0.45));
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
    SCENE 2 — THREE-LAYER BIRTHDAY CAKE & CANDLE INTERACTION
    ========================================================================== */
 

@@ -54,6 +54,11 @@ canvas {
   max-width: 100%;
 }
 
+/* Ensure HTML [hidden] always overrides author display rules (e.g., display: flex) */
+[hidden] {
+  display: none !important;
+}
+
 button {
   font: inherit;
   color: inherit;

@@ -4,9 +4,10 @@ An intimate, single-page interactive birthday experience built with semantic HTM
 
 ## Experience Flow
 
-1. **Scene 1 — Age Transition (`19 → 20`)**: Opens on a pure black screen (`#000000`) with `19` centred. Scrolling down reveals a dedicated full-screen `20` page featuring *"Happy Birthday Madam Jii"* and a celebratory particle burst, then scrolling further transitions into the cake scene.
-2. **Scene 2 — Three-Layer Cake & Candles**: Reveals a spotlighted three-layer cake with strawberries and five candles that light sequentially, followed by the prompts *"Make a wish and blow out the candles."* and *"Come on, blow harder!"*. Web Audio microphone blowing detection fills the breath meter and extinguishes the flames with rising smoke wisps once sustained breath reaches 100%.
-3. **Scene 3 & 4 — Dinner Table & Three Interactive Gifts**: Transitions to a candlelit dinner table with a matching slice of the birthday cake on a porcelain plate and three independently clickable gift boxes. Each gift unties its ribbon, lifts its lid, and keeps its reveal open until closed by the visitor.
+1. **Scene 1 — Age Transition (`19 → 20`)**: Opens on a pure black screen (`#000000`) with `19` centred. Scrolling down reveals a dedicated full-screen `20` page featuring *"Happy Birthday Madam Jii"* and a celebratory particle burst.
+2. **Interactive Birthday Wish Letter**: Displays the preparation intro, an interactive ivory stationery letter with an in-memory multiline wish textarea, a 3D folding/heart-seal envelope animation, and the promise message before handing off to the cake.
+3. **Scene 2 — Three-Layer Cake & Candles**: Reveals a spotlighted three-layer cake with strawberries and five candles that light sequentially, followed by the prompts *"Make a wish and blow out the candles."* and *"Come on, blow harder!"*. Web Audio microphone blowing detection fills the breath meter and extinguishes the flames with rising smoke wisps once sustained breath reaches 100%.
+4. **Scene 3 & 4 — Dinner Table & Three Interactive Gifts**: Transitions to a candlelit dinner table with a matching slice of the birthday cake on a porcelain plate and three independently clickable gift boxes. Each gift unties its ribbon, lifts its lid, and keeps its reveal open until closed by the visitor.
 
 ## Colour Palette
 
@@ -32,6 +33,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
     ├── cakeArtwork.js      # Three-layer cake SVG, matching slice SVG, smoke canvas
     ├── micDetector.js      # Web Audio API sustained blow detection & cleanup
     ├── scrollScene.js      # Scene 1 GSAP ScrollTrigger orchestration (+ native fallback)
+    ├── wishLetterScene.js  # Wish intro, interactive stationery letter, 3D fold, promise
     ├── candleScene.js      # Scene 2 cake reveal, prompts, and breath extinguish
     ├── tableGiftsScene.js  # Scene 3 & 4 dinner table parallax & independent gift logic
     └── main.js             # Experience state coordinator
