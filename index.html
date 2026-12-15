@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Happy 20th Birthday</title>
+
+  <!-- Refined editorial display & clean sans-serif typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Modular stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/scenes.css">
+</head>
+<body class="state-scene-1">
+  <main id="experience-root">
+
+    <!-- =========================================================
+         SCENE 1 — AGE TRANSITION (19 -> NEW PAGE 20 + CELEBRATION)
+         Pure black screen with "19" centered; scrolling down reveals
+         the new "20" page with "Happy Birthday Madam Jii" and a
+         celebration burst, then scrolling further reveals the cake.
+         ========================================================= -->
+    <section id="scene-age-track" class="scene-age-track" aria-label="Birthday age transition">
+      <!-- Page 1: Pure black with "19" centred -->
+      <div id="page-nineteen" class="age-page age-page-19">
+        <div class="age-display age-nineteen-number" role="text" aria-label="19">19</div>
+        <p class="scroll-whisper" id="scroll-whisper" aria-hidden="true">Scroll down</p>
+      </div>
+
+      <!-- Page 2: New full-screen page with "20", greeting & celebration animation -->
+      <div id="page-twenty" class="age-page age-page-20">
+        <div id="page-20-glow" class="age-backdrop-glow" aria-hidden="true"></div>
+        <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+        <div class="age-twenty-content">
+          <div id="age-twenty-number" class="age-display age-twenty-number" aria-label="20">20</div>
+          <p id="age-twenty-greeting" class="age-twenty-greeting">Happy Birthday Madam Jii</p>
+        </div>
+
+        <p class="scroll-whisper" id="cake-scroll-whisper" aria-hidden="true">Scroll down for your cake</p>
+      </div>
+
+      <!-- Scroll transition zone from Page 2 ("20") into Scene 2 (Cake) -->
+      <div id="age-to-cake-trigger" class="age-to-cake-trigger" aria-hidden="true"></div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2 — THREE-LAYER CAKE & CANDLE BLOWING
+         Dark cinematic spotlight, three-layer cake, sequential candle
+         lighting, prompts, Web Audio blow detection + manual fallback.
+         ========================================================= -->
+    <section
+      id="scene-cake"
+      class="scene-cake"
+      aria-label="Birthday cake and candles"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="cake-spotlight" aria-hidden="true"></div>
+      <div class="cake-ambient-vignette" aria-hidden="true"></div>
+
+      <div class="cake-stage">
+        <header class="cake-prompt-area" aria-live="polite">
+          <p id="cake-prompt-text" class="cake-prompt-text"></p>
+        </header>
+
+        <div id="cake-camera-rig" class="cake-camera-rig">
+          <div id="cake-illustration" class="cake-illustration">
+            <!-- Injected by cakeArtwork.js for crisp, layered SVG + dynamic glow -->
+          </div>
+          <!-- Transparent canvas overlay for curling smoke wisps on extinguish -->
+          <canvas id="smoke-canvas" class="smoke-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="cake-controls">
+          <p id="mic-status-text" class="mic-status-text" aria-live="polite"></p>
+          <div id="breath-meter" class="breath-meter" aria-hidden="true" hidden>
+            <div id="breath-meter-fill" class="breath-meter-fill"></div>
+          </div>
+          <button
+            type="button"
+            id="mic-enable-btn"
+            class="btn-coral cake-fallback-btn"
+            hidden
+          >
+            Enable Microphone
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3 & 4 — INTIMATE DINNER TABLE & THREE INTERACTIVE GIFTS
+         Seated first-person perspective, matching cake slice on plate,
+         three independently interactive wrapped gift boxes.
+         ========================================================= -->
+    <section
+      id="scene-table"
+      class="scene-table"
+      aria-label="Birthday dinner table and gifts"
+      aria-hidden="true"
+      hidden
+    >
+      <!-- Ambient warm candlelit background -->
+      <div class="table-backdrop" aria-hidden="true">
+        <div class="bokeh bokeh-1"></div>
+        <div class="bokeh bokeh-2"></div>
+        <div class="bokeh bokeh-3"></div>
+        <div class="bokeh bokeh-4"></div>
+        <div class="table-warm-glow"></div>
+      </div>
+
+      <div class="table-perspective-stage" id="table-parallax-stage">
+        <header class="table-header">
+          <p class="table-eyebrow" id="table-eyebrow">Make a wish come true</p>
+          <h1 class="table-heading" id="table-heading">For You, at Twenty</h1>
+        </header>
+
+        <!-- Seated table surface with perspective -->
+        <div class="dinner-table-surface">
+          <div class="table-linen-runner" aria-hidden="true"></div>
+
+          <!-- Atmospheric side taper candle -->
+          <div class="table-side-candle" aria-hidden="true">
+            <div class="side-candle-glow"></div>
+            <div class="side-candle-flame"></div>
+            <div class="side-candle-body"></div>
+            <div class="side-candle-holder"></div>
+          </div>
+
+          <!-- Centerpiece: matching slice of the birthday cake on an elegant plate -->
+          <div class="cake-slice-placing" aria-label="A slice of your three-layer strawberry birthday cake">
+            <div id="cake-slice-illustration" class="cake-slice-illustration">
+              <!-- Injected by cakeArtwork.js -->
+            </div>
+          </div>
+
+          <!-- Scene 4: Three independently interactive gift boxes -->
+          <div class="gifts-grid" id="gifts-grid" role="region" aria-label="Three birthday gifts">
+            <!-- Gift cards generated dynamically from gifts.config.js -->
+          </div>
+        </div>
+
+        <!-- Final personalized birthday message (triggers emotional piano/acoustic score) -->
+        <footer class="table-footer" id="table-footer" hidden>
+          <div class="final-note-card" id="final-note-card">
+            <p class="final-note-title" id="final-note-title"></p>
+            <p class="final-note-text" id="final-note-text"></p>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle sound toggle: stays hidden on initial "19" load, appears softly on interaction / Page 2+ -->
+  <button
+    type="button"
+    id="sound-toggle-btn"
+    class="sound-toggle-btn"
+    aria-label="Enable sound"
+    aria-pressed="false"
+    hidden
+  >
+    <span class="sound-dot" aria-hidden="true"></span>
+    <span id="sound-toggle-label">Sound Off</span>
+  </button>
+
+  <!-- GSAP & ScrollTrigger (with graceful native fallback in JS if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Modular application entry point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

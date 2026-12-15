@@ -1,0 +1,993 @@
+/* ==========================================================================
+   SCENE 1 — AGE TRANSITION (19 -> NEW PAGE 20 + CELEBRATION)
+   ========================================================================== */
+
+.scene-age-track {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-black);
+  z-index: var(--z-stage);
+}
+
+.age-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-black);
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.age-backdrop-glow {
+  position: absolute;
+  width: min(82vw, 600px);
+  height: min(82vw, 600px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 242, 208, 0.20) 0%,
+    rgba(255, 178, 178, 0.10) 42%,
+    rgba(227, 106, 106, 0.04) 64%,
+    transparent 76%
+  );
+  opacity: 0;
+  transform: scale(0.72);
+  pointer-events: none;
+  filter: blur(22px);
+}
+
+.celebration-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.age-display {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-age);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--color-ivory);
+  user-select: none;
+  z-index: 2;
+}
+
+.age-twenty-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.65rem, 2vh, 1.35rem);
+}
+
+.age-twenty-number {
+  opacity: 0;
+  transform: translateY(22px) scale(0.86);
+  text-shadow:
+    0 0 36px rgba(255, 242, 208, 0.34),
+    0 0 80px rgba(255, 178, 178, 0.18);
+  will-change: transform, opacity;
+}
+
+.age-twenty-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.6vw, 3.1rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--color-butter);
+  text-shadow: 0 2px 24px rgba(255, 242, 208, 0.35);
+  opacity: 0;
+  transform: translateY(18px);
+  will-change: transform, opacity;
+}
+
+.age-to-cake-trigger {
+  width: 100%;
+  height: 60vh;
+  height: 60dvh;
+  background-color: var(--color-black);
+  pointer-events: none;
+}
+
+/* Whisper-quiet scroll cue — hidden at t=0, only fades in softly after delay */
+.scroll-whisper {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom, 2rem));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 251, 241, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  white-space: nowrap;
+  transition: opacity 1s ease;
+}
+
+.scroll-whisper.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SCENE 2 — THREE-LAYER BIRTHDAY CAKE & CANDLE INTERACTION
+   ========================================================================== */
+
+.scene-cake {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  z-index: var(--z-stage);
+}
+
+.cake-spotlight {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(
+      ellipse 46% 52% at 50% 42%,
+      rgba(255, 242, 208, 0.14) 0%,
+      rgba(255, 178, 178, 0.05) 38%,
+      transparent 70%
+    ),
+    conic-gradient(
+      from 172deg at 50% -8%,
+      transparent 0deg,
+      rgba(255, 242, 208, 0.07) 10deg,
+      rgba(255, 251, 241, 0.09) 18deg,
+      transparent 28deg,
+      transparent 360deg
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+.scene-cake.is-lit .cake-spotlight {
+  opacity: 1;
+}
+
+.cake-ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 54%,
+    transparent 24%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.cake-stage {
+  position: relative;
+  width: min(94vw, 680px);
+  max-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2rem) 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+  z-index: 2;
+}
+
+.cake-prompt-area {
+  min-height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 0.75rem;
+}
+
+.cake-prompt-text {
+  font-family: var(--font-display);
+  font-size: var(--text-prompt);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 22px rgba(255, 242, 208, 0.32);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.cake-camera-rig {
+  position: relative;
+  width: min(82vw, 390px);
+  aspect-ratio: 460 / 440;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center 55%;
+  will-change: transform, opacity;
+}
+
+.cake-illustration {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.85));
+}
+
+.smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Candle flame states & breath-reactive flicker */
+.candle-flame-group {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  opacity: 0;
+  transform: scale(0.2);
+  --breath-tilt: 0deg;
+  --breath-squash: 1;
+}
+
+.candle-flame-group.is-burning {
+  animation: candleFlicker 1.9s ease-in-out infinite alternate;
+}
+
+.candle-flame-group.is-burning:nth-child(2n) {
+  animation-duration: 1.55s;
+  animation-delay: -0.4s;
+}
+
+.candle-flame-group.is-burning:nth-child(3n) {
+  animation-duration: 2.15s;
+  animation-delay: -0.9s;
+}
+
+@keyframes candleFlicker {
+  0% {
+    transform: rotate(calc(-2deg + var(--breath-tilt))) scale(0.97, calc(1 * var(--breath-squash)));
+  }
+  50% {
+    transform: rotate(calc(2.5deg + var(--breath-tilt))) scale(1.03, calc(1.06 * var(--breath-squash)));
+  }
+  100% {
+    transform: rotate(calc(-1.5deg + var(--breath-tilt))) scale(0.99, calc(0.96 * var(--breath-squash)));
+  }
+}
+
+.cake-controls {
+  min-height: 5.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  text-align: center;
+}
+
+.mic-status-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 242, 208, 0.72);
+  min-height: 1.3em;
+}
+
+.breath-meter {
+  width: 160px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 251, 241, 0.12);
+  overflow: hidden;
+  border: 1px solid rgba(255, 242, 208, 0.2);
+}
+
+.breath-meter-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-butter), var(--color-pink), var(--color-coral));
+  transition: width 0.08s linear;
+}
+
+.cake-fallback-btn {
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   SCENE 3 & 4 — INTIMATE DINNER TABLE & INTERACTIVE GIFTS
+   ========================================================================== */
+
+.scene-table {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 20%,
+    #1f1512 0%,
+    var(--color-espresso) 48%,
+    var(--color-obsidian) 100%
+  );
+  color: var(--color-ivory);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+  overflow-x: hidden;
+  opacity: 0;
+}
+
+.table-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--z-backdrop);
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0.26;
+}
+
+.bokeh-1 {
+  width: 190px;
+  height: 190px;
+  top: 8%;
+  left: 12%;
+  background: var(--color-butter);
+}
+
+.bokeh-2 {
+  width: 140px;
+  height: 140px;
+  top: 15%;
+  right: 16%;
+  background: var(--color-pink);
+  opacity: 0.2;
+}
+
+.bokeh-3 {
+  width: 110px;
+  height: 110px;
+  top: 28%;
+  left: 34%;
+  background: var(--color-coral);
+  opacity: 0.16;
+}
+
+.bokeh-4 {
+  width: 240px;
+  height: 240px;
+  top: 5%;
+  right: 32%;
+  background: var(--color-butter);
+  opacity: 0.14;
+}
+
+.table-warm-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 62%,
+    rgba(255, 242, 208, 0.11) 0%,
+    rgba(255, 178, 178, 0.04) 50%,
+    transparent 80%
+  );
+}
+
+.table-perspective-stage {
+  position: relative;
+  z-index: var(--z-stage);
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  will-change: transform;
+}
+
+.table-header {
+  text-align: center;
+  max-width: 640px;
+}
+
+.table-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-pink);
+  margin-bottom: 0.35rem;
+}
+
+.table-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 400;
+  color: var(--color-ivory);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 24px rgba(255, 242, 208, 0.2);
+}
+
+/* Seated Perspective Table Plane */
+.dinner-table-surface {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.25rem);
+  background:
+    radial-gradient(ellipse 65% 42% at 50% 18%, rgba(255, 242, 208, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(36, 25, 21, 0.92) 0%, rgba(20, 14, 12, 0.98) 100%);
+  border: 1px solid rgba(255, 242, 208, 0.15);
+  box-shadow:
+    0 32px 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 251, 241, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+}
+
+/* Subtle ivory table runner down the center */
+.table-linen-runner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(68%, 420px);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 241, 0.06) 0%,
+    rgba(255, 242, 208, 0.04) 60%,
+    rgba(255, 251, 241, 0.07) 100%
+  );
+  border-left: 1px solid rgba(255, 242, 208, 0.08);
+  border-right: 1px solid rgba(255, 242, 208, 0.08);
+  pointer-events: none;
+}
+
+/* Ambient side taper candle on dinner table */
+.table-side-candle {
+  position: absolute;
+  top: 1.4rem;
+  right: clamp(1.2rem, 4vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.side-candle-glow {
+  position: absolute;
+  top: -28px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 242, 208, 0.42), rgba(255, 178, 178, 0.12) 55%, transparent 75%);
+  filter: blur(6px);
+}
+
+.side-candle-flame {
+  width: 9px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(circle at 50% 72%, var(--color-ivory) 15%, var(--color-butter) 55%, var(--color-coral) 100%);
+  box-shadow: 0 0 14px var(--butter-55);
+  animation: candleFlicker 2.1s ease-in-out infinite alternate;
+}
+
+.side-candle-body {
+  width: 11px;
+  height: 44px;
+  margin-top: 2px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, var(--color-butter), var(--color-ivory) 55%, #e8dcc0);
+}
+
+.side-candle-holder {
+  width: 26px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b89f80, var(--color-butter), #9e8669);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Cake Slice Plated Centerpiece */
+.cake-slice-placing {
+  position: relative;
+  z-index: 2;
+  width: min(74vw, 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-slice-illustration {
+  width: 100%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
+}
+
+/* ==========================================================================
+   SCENE 4 — THREE INDEPENDENT INTERACTIVE GIFT BOXES
+   ========================================================================== */
+
+.gifts-grid {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  align-items: start;
+}
+
+.gift-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.gift-trigger {
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  padding: 1.25rem 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-trigger:hover,
+.gift-trigger:focus-visible {
+  transform: translateY(-5px);
+  background: rgba(255, 242, 208, 0.04);
+}
+
+.gift-trigger:hover .gift-box-3d,
+.gift-trigger:focus-visible .gift-box-3d {
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 18px rgba(255, 242, 208, 0.2));
+}
+
+.gift-label-pill {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 242, 208, 0.22);
+  background: rgba(255, 251, 241, 0.06);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.gift-slot.is-open .gift-label-pill {
+  border-color: var(--color-coral);
+  background: rgba(227, 106, 106, 0.18);
+  color: var(--color-butter);
+}
+
+/* 3D Gift Box Construction */
+.gift-box-3d {
+  position: relative;
+  width: 138px;
+  height: 122px;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
+  transition: filter 0.35s ease;
+}
+
+/* Gift Color Variants using the 4-colour palette */
+.gift-theme-ivory {
+  --box-body: linear-gradient(155deg, #FFFBF1 0%, #EFE6D1 100%);
+  --box-lid: linear-gradient(165deg, #FFFBF1 0%, #F7EED8 100%);
+  --box-border: rgba(227, 106, 106, 0.25);
+  --ribbon-bg: linear-gradient(90deg, #cf5656, #E36A6A 48%, #f07e7e 100%);
+  --bow-color: #E36A6A;
+  --bow-accent: #FFB2B2;
+}
+
+.gift-theme-pink {
+  --box-body: linear-gradient(155deg, #FFB2B2 0%, #eca0a0 100%);
+  --box-lid: linear-gradient(165deg, #ffc2c2 0%, #FFB2B2 100%);
+  --box-border: rgba(255, 251, 241, 0.35);
+  --ribbon-bg: linear-gradient(90deg, #efe4c8, #FFFBF1 50%, #FFF2D0 100%);
+  --bow-color: #FFFBF1;
+  --bow-accent: #FFF2D0;
+}
+
+.gift-theme-butter {
+  --box-body: linear-gradient(155deg, #FFF2D0 0%, #ecdcaf 100%);
+  --box-lid: linear-gradient(165deg, #FFFBF1 0%, #FFF2D0 100%);
+  --box-border: rgba(227, 106, 106, 0.22);
+  --ribbon-bg: linear-gradient(90deg, #E36A6A 0%, #FFB2B2 50%, #E36A6A 100%);
+  --bow-color: #E36A6A;
+  --bow-accent: #FFFBF1;
+}
+
+.gift-inner-glow {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 96px;
+  height: 54px;
+  transform: translateX(-50%) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 251, 241, 0.95) 0%, rgba(255, 242, 208, 0.65) 45%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-base {
+  position: absolute;
+  bottom: 0;
+  left: 9px;
+  width: 120px;
+  height: 78px;
+  border-radius: 6px 6px 10px 10px;
+  background: var(--box-body);
+  border: 1px solid var(--box-border);
+  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Subtle pattern differentiation for Gift 3 */
+.gift-theme-butter .gift-base::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 14px,
+    rgba(255, 178, 178, 0.24) 14px 17px
+  );
+}
+
+.gift-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  transform: translateX(-50%);
+  background: var(--ribbon-bg);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 24px;
+  left: 3px;
+  width: 132px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--box-lid);
+  border: 1px solid var(--box-border);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  transform-origin: center top;
+  z-index: 3;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-ribbon-horizontal {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  transform: translateX(-50%);
+  background: var(--ribbon-bg);
+  transition: transform 0.45s ease, opacity 0.4s ease;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  width: 58px;
+  height: 26px;
+  transform: translateX(-50%);
+  z-index: 4;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.bow-loop {
+  position: absolute;
+  top: 3px;
+  width: 25px;
+  height: 18px;
+  border-radius: 50% 50% 42% 42%;
+  border: 4px solid var(--bow-color);
+  background: rgba(255, 251, 241, 0.08);
+}
+
+.bow-loop-left {
+  left: 2px;
+  transform: rotate(-18deg);
+}
+
+.bow-loop-right {
+  right: 2px;
+  transform: rotate(18deg);
+}
+
+.bow-knot {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--bow-color);
+  box-shadow: 0 0 0 2px var(--bow-accent);
+}
+
+/* Open state animations for each gift independently */
+.gift-slot.is-open .gift-bow {
+  transform: translateX(-50%) translateY(-18px) scale(1.22);
+  opacity: 0;
+}
+
+.gift-slot.is-open .gift-ribbon-vertical {
+  transform: translateX(-50%) scaleX(1.35);
+  opacity: 0.25;
+}
+
+.gift-slot.is-open .gift-ribbon-horizontal {
+  opacity: 0.2;
+}
+
+.gift-slot.is-open .gift-lid {
+  transform: translateY(-28px) translateX(-4px) rotateZ(-9deg) rotateX(28deg);
+}
+
+.gift-slot.is-open .gift-inner-glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.18);
+}
+
+/* Gift Reveal Card — remains open independently until visitor closes it */
+.gift-reveal-card {
+  width: 100%;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 251, 241, 0.98) 0%,
+    rgba(255, 242, 208, 0.96) 100%
+  );
+  color: var(--color-espresso);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.15rem 1.1rem;
+  border: 1px solid rgba(255, 178, 178, 0.65);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 242, 208, 0.18);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transform-origin: top center;
+}
+
+.gift-reveal-card[hidden] {
+  display: none;
+}
+
+.gift-card-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-coral);
+}
+
+.gift-card-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #241614;
+}
+
+.gift-card-media {
+  width: 100%;
+  max-height: 170px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(227, 106, 106, 0.25);
+  margin: 0.2rem 0;
+}
+
+.gift-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gift-card-message {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #3d2a26;
+}
+
+.gift-card-close {
+  margin-top: 0.45rem;
+  min-height: 38px;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-coral);
+  border: 1px solid rgba(227, 106, 106, 0.45);
+  background: rgba(255, 178, 178, 0.14);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.gift-card-close:hover {
+  background: var(--color-coral);
+  color: var(--color-ivory);
+}
+
+.table-footer {
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+  padding: 0.75rem 0.5rem 0.5rem;
+}
+
+.final-note-card {
+  padding: clamp(1.35rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.25rem);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 241, 0.06) 0%,
+    rgba(255, 242, 208, 0.03) 100%
+  );
+  border: 1px solid rgba(255, 242, 208, 0.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.final-note-title {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-pink);
+  margin-bottom: 0.55rem;
+}
+
+.final-note-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.3vw, 1.45rem);
+  font-style: italic;
+  color: var(--color-butter);
+  line-height: 1.65;
+}
+
+/* Minimal floating sound control (hidden on pure black initial "19" view) */
+.sound-toggle-btn {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top, 1rem));
+  right: max(1rem, env(safe-area-inset-right, 1rem));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 10, 9, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 242, 208, 0.24);
+  color: var(--color-ivory);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sound-toggle-btn[hidden] {
+  display: none;
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--color-pink);
+  transform: translateY(-1px);
+}
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 251, 241, 0.38);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sound-toggle-btn.is-active .sound-dot {
+  background-color: var(--color-coral);
+  box-shadow: 0 0 10px var(--color-coral);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .gifts-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 1.5rem;
+  }
+
+  .table-side-candle {
+    top: 1rem;
+    right: 1rem;
+    transform: scale(0.84);
+  }
+}
+
+@media (max-width: 480px) {
+  .age-to-cake-trigger {
+    height: 45vh;
+    height: 45dvh;
+  }
+
+  .cake-camera-rig {
+    width: min(86vw, 310px);
+  }
+
+  .dinner-table-surface {
+    padding: 1.5rem 0.9rem 1.8rem;
+    border-radius: var(--radius-md);
+  }
+
+  .cake-slice-placing {
+    width: min(72vw, 230px);
+  }
+
+  .gift-box-3d {
+    transform: scale(0.92);
+  }
+}
