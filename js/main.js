@@ -12,6 +12,7 @@
 import { initAgeScrollScene } from './scrollScene.js';
 import { enterWishLetterScene } from './wishLetterScene.js';
 import { enterCandleScene } from './candleScene.js';
+import { enterSurpriseVideoScene } from './surpriseVideoScene.js';
 import { enterTableGiftsScene } from './tableGiftsScene.js';
 import { audioEngine } from './audioEngine.js';
 
@@ -85,12 +86,20 @@ function initExperience() {
     cleanupCurrentScene = enterTableGiftsScene({ reducedMotion });
   };
 
+  const startSurpriseVideoScene = () => {
+    cleanupCurrentScene?.();
+    cleanupCurrentScene = enterSurpriseVideoScene({
+      reducedMotion,
+      onComplete: startTableScene
+    });
+  };
+
   const startCandleScene = () => {
     revealSoundButton();
     cleanupCurrentScene?.();
     cleanupCurrentScene = enterCandleScene({
       reducedMotion,
-      onComplete: startTableScene
+      onComplete: startSurpriseVideoScene
     });
   };
 

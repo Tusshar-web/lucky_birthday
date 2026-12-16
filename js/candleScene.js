@@ -12,6 +12,7 @@
 import { buildCakeSVG, SmokeEmitter } from './cakeArtwork.js';
 import { BlowDetector } from './micDetector.js';
 import { audioEngine } from './audioEngine.js';
+import { preloadSurpriseVideo } from './surpriseVideoScene.js';
 
 function animateElement(el, props, durationSec, ease = 'power2.out') {
   if (typeof window.gsap !== 'undefined') {
@@ -60,6 +61,7 @@ export function enterCandleScene({ reducedMotion, onComplete }) {
 
   // Cake reveal: romantic instrumental music gradually fades in
   audioEngine.setMusicCue('romantic', { fadeSeconds: 2.4 });
+  preloadSurpriseVideo();
 
   // Helper to update the prompt above the cake with an editorial fade
   const showPromptText = (text) => {
@@ -131,17 +133,22 @@ export function enterCandleScene({ reducedMotion, onComplete }) {
     // Animate subtle rising smoke wisps from each extinguished wick
     await smokeEmitter.emitFromCandles(reducedMotion);
 
-    // Smoothly fade Scene 2 out into the dinner-table perspective
+    // Fade background music & cake scene gradually into complete darkness (#000000)
+    audioEngine.pauseMusic(reducedMotion ? 0.3 : 1.2);
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    if (soundToggleBtn) {
+      soundToggleBtn.hidden = true;
+    }
+
     if (typeof window.gsap !== 'undefined') {
       window.gsap.to(sceneEl, {
         opacity: 0,
-        duration: reducedMotion ? 0.25 : 0.9,
+        duration: reducedMotion ? 0.3 : 1.25,
         ease: 'power2.inOut',
         onComplete: () => {
           smokeEmitter.destroy();
           sceneEl.hidden = true;
           sceneEl.setAttribute('aria-hidden', 'true');
-          document.body.classList.remove('state-scene-2-locked');
           onComplete?.();
         }
       });
@@ -150,7 +157,6 @@ export function enterCandleScene({ reducedMotion, onComplete }) {
       smokeEmitter.destroy();
       sceneEl.hidden = true;
       sceneEl.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('state-scene-2-locked');
       onComplete?.();
     }
   };

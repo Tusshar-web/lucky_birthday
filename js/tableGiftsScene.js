@@ -11,6 +11,7 @@
 import { GIFTS_CONFIG, PERSONALISATION } from './gifts.config.js';
 import { buildCakeSliceSVG } from './cakeArtwork.js';
 import { audioEngine } from './audioEngine.js';
+import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
 
 function createGiftSlotElement(gift) {
   const slot = document.createElement('article');
@@ -89,12 +90,29 @@ function createGiftSlotElement(gift) {
   closeBtn.className = 'gift-card-close';
   closeBtn.textContent = 'Close gift';
   closeBtn.setAttribute('aria-label', `Close ${gift.label}`);
-  revealCard.appendChild(closeBtn);
+
+  let reopenBtn = null;
+  if (gift.specialScene === 'bouquet') {
+    const actionsRow = document.createElement('div');
+    actionsRow.className = 'gift-card-actions-row';
+
+    reopenBtn = document.createElement('button');
+    reopenBtn.type = 'button';
+    reopenBtn.className = 'gift-card-reopen';
+    reopenBtn.textContent = 'View Bouquet';
+    reopenBtn.setAttribute('aria-label', 'View rose bouquet again');
+
+    actionsRow.appendChild(reopenBtn);
+    actionsRow.appendChild(closeBtn);
+    revealCard.appendChild(actionsRow);
+  } else {
+    revealCard.appendChild(closeBtn);
+  }
 
   slot.appendChild(triggerBtn);
   slot.appendChild(revealCard);
 
-  return { slot, triggerBtn, revealCard, closeBtn, mediaContainer };
+  return { slot, triggerBtn, revealCard, closeBtn, reopenBtn, mediaContainer };
 }
 
 export function enterTableGiftsScene({ reducedMotion }) {
@@ -143,18 +161,41 @@ export function enterTableGiftsScene({ reducedMotion }) {
   // Render matching cake slice on plate
   sliceContainer.innerHTML = buildCakeSliceSVG();
 
+  // Pre-warm the Python-exported bouquet animation quietly in the background
+  loadBouquetData().catch(() => {});
+
   // Build the 3 independent gift slots
   giftsGrid.innerHTML = '';
   const openState = new Map();
 
   const openedOnceSet = new Set();
+  let bouquetActive = false;
+  let bouquetTransitionTimer = null;
+  let cleanupBouquet = null;
 
   GIFTS_CONFIG.forEach((gift, giftIndex) => {
     openState.set(gift.id, false);
-    const { slot, triggerBtn, revealCard, closeBtn, mediaContainer } = createGiftSlotElement(gift);
+    const { slot, triggerBtn, revealCard, closeBtn, reopenBtn, mediaContainer } = createGiftSlotElement(gift);
+
+    const launchBouquet = () => {
+      if (bouquetActive) return;
+      bouquetActive = true;
+      cleanupBouquet = openBouquetScene({
+        gift,
+        reducedMotion,
+        onReturn: () => {
+          bouquetActive = false;
+          cleanupBouquet = null;
+          document.body.className = 'state-scene-3';
+          triggerBtn.focus();
+        }
+      });
+    };
 
     const openGift = () => {
       if (openState.get(gift.id)) return;
+      if (gift.specialScene === 'bouquet' && bouquetActive) return;
+
       openState.set(gift.id, true);
       openedOnceSet.add(gift.id);
 
@@ -181,6 +222,16 @@ export function enterTableGiftsScene({ reducedMotion }) {
         );
       }
 
+      // Gift 1 transitions smoothly after box-open animation into the bouquet scene
+      if (gift.specialScene === 'bouquet') {
+        bouquetActive = true;
+        bouquetTransitionTimer = window.setTimeout(() => {
+          bouquetTransitionTimer = null;
+          bouquetActive = false;
+          launchBouquet();
+        }, reducedMotion ? 160 : 640);
+      }
+
       // Transition to emotional piano/acoustic once all gifts have been opened
       if (openedOnceSet.size === GIFTS_CONFIG.length && !footerEl.hidden && !finalMusicTriggered) {
         finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
@@ -189,6 +240,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
 
     const closeGift = () => {
       if (!openState.get(gift.id)) return;
+      if (gift.specialScene === 'bouquet' && bouquetActive) return;
       openState.set(gift.id, false);
 
       audioEngine.playGiftClose();
@@ -222,6 +274,13 @@ export function enterTableGiftsScene({ reducedMotion }) {
         openGift();
       }
     });
+
+    if (reopenBtn) {
+      reopenBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        launchBouquet();
+      });
+    }
 
     closeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -299,6 +358,8 @@ export function enterTableGiftsScene({ reducedMotion }) {
   }
 
   return () => {
+    if (bouquetTransitionTimer) clearTimeout(bouquetTransitionTimer);
+    cleanupBouquet?.();
     if (finalMusicTimer) clearTimeout(finalMusicTimer);
     if (footerObserver) footerObserver.disconnect();
     if (pointerHandler) {

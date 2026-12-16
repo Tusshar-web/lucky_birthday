@@ -700,6 +700,46 @@
 }
 
 /* ==========================================================================
+   SURPRISE VIDEO — FULLSCREEN BLACKOUT PRESENTATION
+   ========================================================================== */
+
+.scene-surprise-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 45;
+}
+
+.surprise-video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  max-height: 100svh;
+  object-fit: contain;
+  border: none;
+  outline: none;
+  background: var(--color-black);
+  opacity: 0;
+}
+
+.video-unmute-btn {
+  position: fixed;
+  bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 46;
+}
+
+/* ==========================================================================
    SCENE 3 & 4 — INTIMATE DINNER TABLE & INTERACTIVE GIFTS
    ========================================================================== */
 
@@ -1328,6 +1368,148 @@
 .sound-toggle-btn.is-active .sound-dot {
   background-color: var(--color-coral);
   box-shadow: 0 0 10px var(--color-coral);
+}
+
+/* ==========================================================================
+   GIFT 1 — PYTHON-GENERATED ASCII ROSE BOUQUET SCENE
+   ========================================================================== */
+
+.scene-bouquet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-black);
+  color: var(--color-ivory);
+  z-index: 35;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem) 1rem;
+}
+
+.bouquet-shell {
+  width: min(94vw, 680px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vh, 1.35rem);
+}
+
+.bouquet-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bouquet-canvas,
+.bouquet-fallback-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 490px);
+  max-height: 68vh;
+  max-height: 68svh;
+  aspect-ratio: 720 / 1000;
+  object-fit: contain;
+  background-color: #000000;
+  border-radius: 10px;
+}
+
+.bouquet-loading {
+  position: absolute;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-butter);
+  letter-spacing: 0.04em;
+}
+
+.bouquet-caption {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bouquet-message-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-pink);
+}
+
+.bouquet-message-body {
+  font-size: clamp(0.92rem, 1.8vw, 1rem);
+  line-height: 1.6;
+  color: var(--color-ivory);
+  opacity: 0.9;
+}
+
+.bouquet-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.bouquet-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 242, 208, 0.35);
+  background: rgba(255, 251, 241, 0.07);
+  color: var(--color-butter);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.bouquet-secondary-btn:hover {
+  border-color: var(--color-pink);
+  background: rgba(255, 178, 178, 0.14);
+  transform: translateY(-1px);
+}
+
+.gift-card-reopen {
+  min-height: 38px;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: var(--color-coral);
+  color: var(--color-ivory);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.gift-card-reopen:hover {
+  background: #d65b5b;
+  transform: translateY(-1px);
+}
+
+.gift-card-actions-row {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 /* ==========================================================================

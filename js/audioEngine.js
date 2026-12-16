@@ -225,6 +225,30 @@ class CinematicAudioEngine {
     }
   }
 
+  /**
+   * Smoothly fades out background music (used before the surprise video blackout).
+   */
+  pauseMusic(fadeSeconds = 1.0) {
+    this.#stopLoop();
+    if (this.musicBus && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.musicBus.gain.cancelScheduledValues(now);
+      this.musicBus.gain.setTargetAtTime(0.0001, now, Math.max(0.08, fadeSeconds / 3));
+    }
+    if (this.activeCustomAudio) {
+      this.#stopCustomTrack(fadeSeconds);
+    }
+  }
+
+  /**
+   * Resumes background music smoothly after the surprise video finishes.
+   */
+  resumeMusic(cueName = this.currentSceneCue || 'romantic', fadeSeconds = 1.4) {
+    this.currentSceneCue = null; // Force re-start cleanly
+    this.isDucked = false;
+    this.setMusicCue(cueName, { fadeSeconds });
+  }
+
   #stopLoop() {
     if (this.loopTimer) {
       clearInterval(this.loopTimer);
@@ -590,6 +614,81 @@ class CinematicAudioEngine {
     [N.A5, N.C6, N.E6, N.G6].forEach((midi, i) => {
       this.#playBellTone(midi, { gain: 0.042, duration: 1.8, delay: i * 0.09 });
     });
+  }
+
+  /**
+   * Energetic Web Audio party-popper sound: sharp pop + confetti-like crackle.
+   */
+  playPartyPopper() {
+    if (this.muted) return;
+    if (!this.#ensureContext() || this.ctx.state !== 'running') return;
+
+    const t = this.ctx.currentTime;
+
+    // 1. Sharp acoustic cork/popper punch (rapid pitch drop)
+    const popOsc = this.ctx.createOscillator();
+    popOsc.type = 'triangle';
+    popOsc.frequency.setValueAtTime(340, t);
+    popOsc.frequency.exponentialRampToValueAtTime(62, t + 0.055);
+
+    const popEnv = this.ctx.createGain();
+    popEnv.gain.setValueAtTime(0.0001, t);
+    popEnv.gain.linearRampToValueAtTime(0.32, t + 0.004);
+    popEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+
+    popOsc.connect(popEnv);
+    popEnv.connect(this.sfxBus);
+    popOsc.start(t);
+    popOsc.stop(t + 0.09);
+
+    if (!this.noiseBuffer) return;
+
+    // 2. Crisp paper-snap transient + rushing air burst
+    const snapSrc = this.ctx.createBufferSource();
+    snapSrc.buffer = this.noiseBuffer;
+
+    const snapFilter = this.ctx.createBiquadFilter();
+    snapFilter.type = 'bandpass';
+    snapFilter.Q.value = 0.85;
+    snapFilter.frequency.setValueAtTime(1600, t);
+    snapFilter.frequency.exponentialRampToValueAtTime(850, t + 0.24);
+
+    const snapEnv = this.ctx.createGain();
+    snapEnv.gain.setValueAtTime(0.0001, t);
+    snapEnv.gain.linearRampToValueAtTime(0.28, t + 0.004);
+    snapEnv.gain.exponentialRampToValueAtTime(0.04, t + 0.09);
+    snapEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+
+    snapSrc.connect(snapFilter);
+    snapFilter.connect(snapEnv);
+    snapEnv.connect(this.sfxBus);
+    snapSrc.start(t);
+    snapSrc.stop(t + 0.36);
+
+    // 3. Subtle celebratory confetti-like crackle tail
+    for (let i = 0; i < 16; i += 1) {
+      const offset = 0.03 + i * 0.028 + Math.random() * 0.018;
+      const tickTime = t + offset;
+      const crackleSrc = this.ctx.createBufferSource();
+      crackleSrc.buffer = this.noiseBuffer;
+
+      const crackleFilter = this.ctx.createBiquadFilter();
+      crackleFilter.type = 'bandpass';
+      crackleFilter.Q.value = 3.2;
+      crackleFilter.frequency.setValueAtTime(2100 + Math.random() * 2800, tickTime);
+
+      const crackleEnv = this.ctx.createGain();
+      const peak = (0.055 + Math.random() * 0.045) * (1 - i / 20);
+      crackleEnv.gain.setValueAtTime(0.0001, tickTime);
+      crackleEnv.gain.linearRampToValueAtTime(peak, tickTime + 0.003);
+      crackleEnv.gain.exponentialRampToValueAtTime(0.0001, tickTime + 0.025);
+
+      crackleSrc.connect(crackleFilter);
+      crackleFilter.connect(crackleEnv);
+      crackleEnv.connect(this.sfxBus);
+      crackleSrc.start(tickTime, Math.random() * 0.5, 0.04);
+      crackleSrc.stop(tickTime + 0.04);
+    }
   }
 
   #playBellTone(midi, { gain = 0.05, duration = 1.6, delay = 0 } = {}) {

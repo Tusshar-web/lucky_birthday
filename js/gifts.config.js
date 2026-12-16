@@ -37,6 +37,22 @@ export const AUDIO_CONFIG = {
 };
 
 /**
+ * Surprise video played after the birthday candles are extinguished.
+ * Searches paths in order (supports root ./song.mp4 and ./assets/song.mp4).
+ */
+export const SURPRISE_VIDEO_CONFIG = {
+  sources: ['./song.mp4', './assets/song.mp4']
+};
+
+/**
+ * Python-generated ASCII rose bouquet assets (exported from flowers.py).
+ */
+export const BOUQUET_CONFIG = {
+  framesUrl: './assets/bouquet-frames.bin.gz',
+  stillUrl: './assets/bouquet-still.png'
+};
+
+/**
  * Three interactive gifts displayed on the dinner table.
  * - id: Unique identifier ('gift-1', 'gift-2', 'gift-3')
  * - label: Text shown on the gift box button before opening
@@ -51,11 +67,12 @@ export const GIFTS_CONFIG = [
   {
     id: 'gift-1',
     label: 'Gift 1',
-    title: 'SURPRISE 1',
-    message: 'Placeholder for Gift 1 — replace this message in js/gifts.config.js with your personal surprise.',
+    title: 'Nineteen Roses for Twenty',
+    message: 'A bouquet of nineteen roses crafted just for you — blooming softly as you step into twenty. Happy Birthday Madam Jii.',
     image: '',
     imageAlt: '',
-    theme: 'ivory'
+    theme: 'ivory',
+    specialScene: 'bouquet'
   },
   {
     id: 'gift-2',
