@@ -118,7 +118,7 @@ export const TABLE_PHOTOS_CONFIG = [
     src: './assets/table-photos/photo-09.jpg',
     alt: 'Memory 09',
     caption: 'Memory 09',
-    message: 'Memory 09 — And that\'s my favourite smile again!',
+    message: 'And that\'s my favourite smile again!',
     tiltDeg: -1.8
   },
   {
