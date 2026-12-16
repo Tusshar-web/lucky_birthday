@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/scenes.css">
   <link rel="stylesheet" href="./css/tableHeader.css">
+  <link rel="stylesheet" href="./css/dinnerTable.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -306,28 +307,99 @@
           <h1 class="table-heading" id="table-heading">For You, at Twenty</h1>
         </header>
 
-        <!-- Seated table surface with perspective -->
-        <div class="dinner-table-surface">
-          <div class="table-linen-runner" aria-hidden="true"></div>
+        <!-- Physical Seated-Perspective Dining Table Assembly -->
+        <div class="real-table-assembly">
+          <div class="dinner-table-surface">
+            <!-- Ivory/champagne tablecloth fabric texture, natural folds & perspective surface -->
+            <div class="tablecloth-surface-layer" aria-hidden="true">
+              <div class="tablecloth-folds"></div>
+              <div class="tablecloth-lace-border"></div>
+              <div class="table-linen-runner">
+                <div class="runner-lace-edge runner-lace-left"></div>
+                <div class="runner-lace-edge runner-lace-right"></div>
+                <div class="runner-embroidery"></div>
+              </div>
+              <div class="table-overhead-sheen"></div>
+            </div>
 
-          <!-- Atmospheric side taper candle -->
-          <div class="table-side-candle" aria-hidden="true">
-            <div class="side-candle-glow"></div>
-            <div class="side-candle-flame"></div>
-            <div class="side-candle-body"></div>
-            <div class="side-candle-holder"></div>
-          </div>
+            <!-- Upper Table Arrangement: Taper Candles, Floral Centerpiece, Birthday Card -->
+            <div class="table-decor-row" aria-hidden="true">
+              <div class="table-candle-unit table-candle-left">
+                <div class="side-candle-glow"></div>
+                <div class="side-candle-flame"></div>
+                <div class="side-candle-body"></div>
+                <div class="side-candle-holder"></div>
+                <div class="table-candle-pool"></div>
+              </div>
 
-          <!-- Centerpiece: matching slice of the birthday cake on an elegant plate -->
-          <div class="cake-slice-placing" aria-label="A slice of your three-layer strawberry birthday cake">
-            <div id="cake-slice-illustration" class="cake-slice-illustration">
-              <!-- Injected by cakeArtwork.js -->
+              <div class="table-floral-prop">
+                <img src="./assets/table-props/floral-centerpiece.svg" alt="" loading="lazy">
+              </div>
+
+              <div class="table-card-prop">
+                <img src="./assets/table-props/birthday-card.svg" alt="" loading="lazy">
+              </div>
+
+              <div class="table-candle-unit table-candle-right">
+                <div class="side-candle-glow"></div>
+                <div class="side-candle-flame"></div>
+                <div class="side-candle-body"></div>
+                <div class="side-candle-holder"></div>
+                <div class="table-candle-pool"></div>
+              </div>
+            </div>
+
+            <!-- Scattered Rose Petals, Luminous Pearls & Golden Accents -->
+            <div class="table-scatter-details" aria-hidden="true">
+              <span class="scatter-petal petal-1"></span>
+              <span class="scatter-petal petal-2"></span>
+              <span class="scatter-petal petal-3"></span>
+              <span class="scatter-petal petal-4"></span>
+              <span class="scatter-petal petal-5"></span>
+              <span class="scatter-pearl pearl-1"></span>
+              <span class="scatter-pearl pearl-2"></span>
+              <span class="scatter-pearl pearl-3"></span>
+              <span class="scatter-pearl pearl-4"></span>
+              <span class="scatter-gold-dot gold-1"></span>
+              <span class="scatter-gold-dot gold-2"></span>
+              <span class="scatter-gold-dot gold-3"></span>
+            </div>
+
+            <!-- Seated Place Setting: Dinner Plate, Cutlery, Napkin, Crystal Glass + Cake Slice -->
+            <div class="table-dining-centerpiece">
+              <div class="place-setting-prop" aria-hidden="true">
+                <img src="./assets/table-props/place-setting.svg" alt="" loading="lazy">
+              </div>
+
+              <div class="cake-slice-placing" aria-label="A slice of your three-layer strawberry birthday cake">
+                <div id="cake-slice-illustration" class="cake-slice-illustration">
+                  <!-- Injected by cakeArtwork.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 4: Three independently interactive 3D gift boxes seated on the table -->
+            <div class="gifts-grid" id="gifts-grid" role="region" aria-label="Three birthday gifts">
+              <!-- Gift cards generated dynamically from gifts.config.js -->
             </div>
           </div>
 
-          <!-- Scene 4: Three independently interactive gift boxes -->
-          <div class="gifts-grid" id="gifts-grid" role="region" aria-label="Three birthday gifts">
-            <!-- Gift cards generated dynamically from gifts.config.js -->
+          <!-- Visible Front Table Edge Thickness + Hanging Pleated Tablecloth Apron -->
+          <div class="table-front-overhang" aria-hidden="true">
+            <div class="table-wood-lip"></div>
+            <div class="tablecloth-front-drape">
+              <div class="drape-folds"></div>
+              <div class="drape-runner-drop"></div>
+              <div class="drape-lace-hem"></div>
+            </div>
+          </div>
+
+          <!-- Physical Table Legs & Floor Shadow Beneath Table -->
+          <div class="table-understructure" aria-hidden="true">
+            <div class="table-under-shadow"></div>
+            <div class="table-leg table-leg-left"></div>
+            <div class="table-leg table-leg-right"></div>
+            <div class="table-floor-shadow"></div>
           </div>
         </div>
 

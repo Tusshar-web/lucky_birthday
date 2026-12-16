@@ -1,0 +1,110 @@
+<svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="vaseCeramic" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFBF1"/>
+      <stop offset="55%" stop-color="#F2E4CB"/>
+      <stop offset="100%" stop-color="#C9B496"/>
+    </radialGradient>
+    <linearGradient id="vaseGoldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6A46A"/>
+      <stop offset="50%" stop-color="#FFF2D0"/>
+      <stop offset="100%" stop-color="#B99457"/>
+    </linearGradient>
+    <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EA684"/>
+      <stop offset="60%" stop-color="#4B7253"/>
+      <stop offset="100%" stop-color="#2D4A34"/>
+    </linearGradient>
+    <radialGradient id="rosePink" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFE6EB"/>
+      <stop offset="48%" stop-color="#FFB2B2"/>
+      <stop offset="100%" stop-color="#D4747D"/>
+    </radialGradient>
+    <radialGradient id="roseCoral" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFB2B2"/>
+      <stop offset="50%" stop-color="#E36A6A"/>
+      <stop offset="100%" stop-color="#A63B42"/>
+    </radialGradient>
+    <radialGradient id="roseIvory" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFBF1"/>
+      <stop offset="55%" stop-color="#FFF2D0"/>
+      <stop offset="100%" stop-color="#D8C29B"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft contact shadow on tablecloth -->
+  <ellipse cx="130" cy="202" rx="64" ry="12" fill="rgba(26, 15, 11, 0.42)"/>
+
+  <!-- Natural stems & foliage fan -->
+  <g stroke="#3F6447" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M130,145 Q110,98 86,68"/>
+    <path d="M130,145 Q132,90 130,52"/>
+    <path d="M130,145 Q152,96 176,68"/>
+    <path d="M126,145 Q92,110 64,96"/>
+    <path d="M134,145 Q168,110 198,96"/>
+  </g>
+
+  <!-- Leaves -->
+  <g fill="url(#leafSage)">
+    <path d="M84,116 C64,100 50,104 44,114 C60,124 72,124 84,116 Z"/>
+    <path d="M176,116 C196,100 210,104 216,114 C200,124 188,124 176,116 Z"/>
+    <path d="M100,82 C82,60 66,58 58,68 C74,82 86,86 100,82 Z"/>
+    <path d="M160,82 C178,60 194,58 202,68 C186,82 174,86 160,82 Z"/>
+    <path d="M130,72 C122,44 130,30 138,24 C144,44 140,60 130,72 Z"/>
+  </g>
+
+  <!-- Delicate baby's breath clusters -->
+  <g fill="#FFFBF1" opacity="0.92">
+    <circle cx="58" cy="86" r="3"/><circle cx="64" cy="78" r="2.4"/><circle cx="70" cy="88" r="2.2"/>
+    <circle cx="198" cy="84" r="3"/><circle cx="191" cy="76" r="2.4"/><circle cx="204" cy="92" r="2.2"/>
+    <circle cx="104" cy="48" r="2.8"/><circle cx="112" cy="42" r="2.2"/><circle cx="154" cy="46" r="2.8"/><circle cx="162" cy="52" r="2.2"/>
+  </g>
+
+  <!-- Pastel Roses -->
+  <!-- Left Coral Rose -->
+  <g transform="translate(84, 86)">
+    <circle r="22" fill="url(#roseCoral)"/>
+    <path d="M-14,-4 C-6,-16 10,-15 14,-3 C10,10 -8,12 -14,-4 Z" fill="none" stroke="#FFB2B2" stroke-width="1.6" opacity="0.72"/>
+    <path d="M-7,-2 C-2,-9 7,-8 8,0 C4,6 -5,6 -7,-2 Z" fill="none" stroke="#FFF2D0" stroke-width="1.3" opacity="0.65"/>
+  </g>
+
+  <!-- Right Ivory Rose -->
+  <g transform="translate(176, 86)">
+    <circle r="22" fill="url(#roseIvory)"/>
+    <path d="M-13,-3 C-5,-14 9,-13 13,-2 C9,9 -8,10 -13,-3 Z" fill="none" stroke="#E0CAA3" stroke-width="1.6" opacity="0.8"/>
+    <path d="M-6,-1 C-2,-8 6,-7 7,0 C3,5 -4,5 -6,-1 Z" fill="none" stroke="#C6A46A" stroke-width="1.2" opacity="0.65"/>
+  </g>
+
+  <!-- Top Center Soft Pink Rose -->
+  <g transform="translate(130, 62)">
+    <circle r="25" fill="url(#rosePink)"/>
+    <path d="M-16,-4 C-8,-18 11,-17 16,-3 C11,12 -10,13 -16,-4 Z" fill="none" stroke="#FFFBF1" stroke-width="1.7" opacity="0.78"/>
+    <path d="M-8,-2 C-3,-10 7,-9 9,0 C5,7 -6,7 -8,-2 Z" fill="none" stroke="#E36A6A" stroke-width="1.3" opacity="0.58"/>
+  </g>
+
+  <!-- Front Lower Roses -->
+  <g transform="translate(108, 108)">
+    <circle r="19" fill="url(#roseIvory)"/>
+    <path d="M-11,-3 C-4,-12 8,-11 11,-2 C7,8 -7,9 -11,-3 Z" fill="none" stroke="#D5BC94" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(152, 108)">
+    <circle r="19" fill="url(#rosePink)"/>
+    <path d="M-11,-3 C-4,-12 8,-11 11,-2 C7,8 -7,9 -11,-3 Z" fill="none" stroke="#FFFBF1" stroke-width="1.5" opacity="0.78"/>
+  </g>
+  <g transform="translate(130, 102)">
+    <circle r="16" fill="url(#roseCoral)"/>
+    <path d="M-9,-2 C-3,-10 7,-9 9,-1 C6,6 -6,7 -9,-2 Z" fill="none" stroke="#FFF2D0" stroke-width="1.3" opacity="0.72"/>
+  </g>
+
+  <!-- Fluted Champagne-Ivory Ceramic Vase -->
+  <g>
+    <path d="M84,126 C84,142 92,190 106,198 L154,198 C168,190 176,142 176,126 Z" fill="url(#vaseCeramic)"/>
+    <!-- Vase mouth & gilded rim -->
+    <ellipse cx="130" cy="126" rx="46" ry="8" fill="#B59E80"/>
+    <ellipse cx="130" cy="126" rx="46" ry="8" fill="none" stroke="url(#vaseGoldRim)" stroke-width="2.5"/>
+    <!-- Subtle porcelain highlight -->
+    <path d="M98,136 C98,156 104,178 112,192" stroke="#FFFBF1" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none"/>
+    <!-- Base foot -->
+    <ellipse cx="130" cy="198" rx="28" ry="5" fill="#C4AF92"/>
+  </g>
+</svg>

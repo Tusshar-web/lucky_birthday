@@ -29,6 +29,7 @@ function createGiftSlotElement(gift) {
   box3d.className = 'gift-box-3d';
   box3d.setAttribute('aria-hidden', 'true');
   box3d.innerHTML = `
+    <div class="gift-contact-shadow"></div>
     <div class="gift-inner-glow"></div>
     <div class="gift-bow">
       <span class="bow-loop bow-loop-left"></span>
@@ -36,8 +37,11 @@ function createGiftSlotElement(gift) {
       <span class="bow-knot"></span>
     </div>
     <div class="gift-lid">
+      <span class="gift-lid-top"></span>
+      <span class="gift-lid-side"></span>
       <span class="gift-ribbon-horizontal"></span>
     </div>
+    <div class="gift-base-side"></div>
     <div class="gift-base">
       <span class="gift-ribbon-vertical"></span>
     </div>

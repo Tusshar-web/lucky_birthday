@@ -1,0 +1,31 @@
+<svg viewBox="0 0 130 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="cardFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF1"/>
+      <stop offset="68%" stop-color="#FAF0DC"/>
+      <stop offset="100%" stop-color="#EADAC0"/>
+    </linearGradient>
+    <linearGradient id="cardBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFCEB1"/>
+      <stop offset="100%" stop-color="#C8B290"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Contact shadow on tablecloth -->
+  <polygon points="14,78 118,64 124,82 18,90" fill="rgba(22, 12, 8, 0.36)"/>
+
+  <!-- Folded back tent panel -->
+  <polygon points="22,20 104,10 116,68 28,78" fill="url(#cardBackGrad)"/>
+
+  <!-- Front upright tent panel -->
+  <polygon points="10,78 22,20 104,10 92,70" fill="url(#cardFrontGrad)" stroke="#D4B788" stroke-width="1"/>
+
+  <!-- Delicate inner gilt border -->
+  <polygon points="16,72 26,25 98,16 88,65" fill="none" stroke="#C9A86A" stroke-width="0.9" opacity="0.72"/>
+
+  <!-- Tiny heart seal & birthday text -->
+  <g transform="translate(56, 38) rotate(-7)">
+    <path d="M0 6 C0 6 -6 1.5 -6 -2.5 C-6 -4.8 -4.2 -6.5 -2.2 -6.5 C-0.9 -6.5 0 -5.6 0 -4.6 C0 -5.6 0.9 -6.5 2.2 -6.5 C4.2 -6.5 6 -4.8 6 -2.5 C6 1.5 0 6 0 6 Z" fill="#E36A6A"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#4A3028">Happy 20th</text>
+  </g>
+</svg>

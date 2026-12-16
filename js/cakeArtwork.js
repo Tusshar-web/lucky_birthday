@@ -268,20 +268,33 @@ export function buildCakeSVG() {
  */
 export function buildCakeSliceSVG() {
   return `
-    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A slice of the three-layer strawberry birthday cake on an ivory plate">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A slice of the three-layer strawberry birthday cake on an ivory ceramic dessert plate">
       <defs>
-        <radialGradient id="plateGrad" cx="48%" cy="42%" r="55%">
+        <radialGradient id="plateGrad" cx="46%" cy="40%" r="58%">
           <stop offset="0%" stop-color="#FFFBF1"/>
-          <stop offset="72%" stop-color="#F2E8D2"/>
-          <stop offset="100%" stop-color="#D5C7AC"/>
+          <stop offset="68%" stop-color="#F5EBD4"/>
+          <stop offset="88%" stop-color="#E3D4B7"/>
+          <stop offset="100%" stop-color="#C6B392"/>
+        </radialGradient>
+        <radialGradient id="plateWellGrad" cx="45%" cy="42%" r="60%">
+          <stop offset="0%" stop-color="#FFFBF1"/>
+          <stop offset="76%" stop-color="#F1E4CB"/>
+          <stop offset="100%" stop-color="#DECDAE"/>
         </radialGradient>
         <linearGradient id="spongeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#FFF2D0"/>
-          <stop offset="100%" stop-color="#EAD4A2"/>
+          <stop offset="55%" stop-color="#F4DFAD"/>
+          <stop offset="100%" stop-color="#DFC48B"/>
         </linearGradient>
         <linearGradient id="sliceFrostingBack" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#FFFBF1"/>
-          <stop offset="100%" stop-color="#EADEC4"/>
+          <stop offset="100%" stop-color="#E8D8BC"/>
+        </linearGradient>
+        <linearGradient id="dessertForkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#B9AC98"/>
+          <stop offset="40%" stop-color="#FFFBF1"/>
+          <stop offset="72%" stop-color="#E8DEC9"/>
+          <stop offset="100%" stop-color="#9A8C79"/>
         </linearGradient>
         <radialGradient id="sliceBerryGrad" cx="35%" cy="30%" r="70%">
           <stop offset="0%" stop-color="#FFB2B2"/>
@@ -290,34 +303,40 @@ export function buildCakeSliceSVG() {
         </radialGradient>
       </defs>
 
-      <!-- Plate shadow & porcelain rim -->
-      <ellipse cx="160" cy="176" rx="134" ry="30" fill="rgba(0,0,0,0.48)"/>
-      <ellipse cx="160" cy="166" rx="130" ry="30" fill="url(#plateGrad)"/>
-      <ellipse cx="160" cy="164" rx="126" ry="27" fill="none" stroke="#FFF2D0" stroke-width="1.5" opacity="0.85"/>
-      <ellipse cx="160" cy="165" rx="92" ry="18" fill="rgba(213,199,172,0.35)"/>
+      <!-- Soft contact shadow under ceramic dessert plate -->
+      <ellipse cx="160" cy="179" rx="136" ry="32" fill="rgba(22, 12, 8, 0.52)"/>
+      <ellipse cx="160" cy="174" rx="126" ry="26" fill="rgba(18, 9, 6, 0.34)"/>
 
-      <!-- Brushed pale-butter dessert fork beside plate -->
-      <g transform="translate(26, 178) rotate(-14)" opacity="0.86">
-        <rect x="0" y="0" width="54" height="3.5" rx="1.75" fill="#FFF2D0"/>
-        <path d="M52 -2.5 L68 -3.5 M52 0.5 L69 0.5 M52 3.5 L68 4.5" stroke="#FFFBF1" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Ceramic Dessert Plate with Visible Rim & Gilded Edge -->
+      <ellipse cx="160" cy="166" rx="132" ry="31" fill="url(#plateGrad)"/>
+      <ellipse cx="160" cy="164.5" rx="128" ry="28.5" fill="none" stroke="#D3B37B" stroke-width="1.5" opacity="0.86"/>
+      <ellipse cx="160" cy="165" rx="94" ry="19.5" fill="url(#plateWellGrad)" stroke="rgba(195, 174, 140, 0.45)" stroke-width="1"/>
+      <!-- Porcelain rim specular highlight -->
+      <path d="M58,154 C84,142 128,137 176,139" stroke="#FFFBF1" stroke-width="2" stroke-linecap="round" opacity="0.72" fill="none"/>
+
+      <!-- Brushed metallic dessert fork beside plate -->
+      <g transform="translate(22, 177) rotate(-14)">
+        <rect x="2" y="2" width="56" height="3.8" rx="1.9" fill="rgba(22, 12, 8, 0.25)"/>
+        <rect x="0" y="0" width="56" height="3.8" rx="1.9" fill="url(#dessertForkGrad)"/>
+        <path d="M54 -2.6 L70 -3.6 M54 0.6 L71 0.6 M54 3.8 L70 4.8" stroke="#FFFBF1" stroke-width="1.45" stroke-linecap="round"/>
       </g>
 
-      <!-- Slice shadow on plate -->
-      <polygon points="94,162 214,144 236,166 116,174" fill="rgba(42,24,18,0.22)"/>
+      <!-- Soft slice contact shadow on ceramic plate -->
+      <polygon points="94,162 214,144 238,167 114,175" fill="rgba(42,24,18,0.26)"/>
 
       <!-- Back frosting wall of the 3-layer wedge -->
       <path d="M192 66 L228 84 L228 156 L192 142 Z" fill="url(#sliceFrostingBack)"/>
       <!-- Soft pink glaze drip on back edge -->
       <path d="M192 66 L228 84 L228 102 C220 108 214 96 206 105 C200 112 196 100 192 104 Z" fill="#FFB2B2" opacity="0.92"/>
 
-      <!-- Cut face showing 3 distinct sponge layers + strawberry cream filling -->
+      <!-- Cut face showing 3 distinct sponge layers + cream filling -->
       <!-- Bottom sponge -->
       <polygon points="96,138 192,118 192,142 96,160" fill="url(#spongeGrad)"/>
-      <!-- Filling 1 -->
+      <!-- Filling 1 (Strawberry Cream) -->
       <polygon points="96,133 192,112 192,119 96,139" fill="#FFB2B2"/>
       <!-- Middle sponge -->
       <polygon points="96,115 192,92 192,113 96,134" fill="url(#spongeGrad)"/>
-      <!-- Filling 2 -->
+      <!-- Filling 2 (Vanilla Buttercream) -->
       <polygon points="96,109 192,86 192,93 96,116" fill="#FFFBF1"/>
       <!-- Top sponge -->
       <polygon points="96,92 192,68 192,87 96,110" fill="url(#spongeGrad)"/>
@@ -325,19 +344,23 @@ export function buildCakeSliceSVG() {
       <!-- Top buttercream & soft-pink strawberry glaze surface -->
       <polygon points="96,92 192,68 228,84 122,102" fill="#FFFBF1"/>
       <polygon points="103,91 190,70 220,83 125,99" fill="#FFB2B2" opacity="0.88"/>
-      <!-- Tiny piped buttercream swirl at back corner -->
-      <circle cx="204" cy="76" r="7" fill="#FFFBF1"/>
-      <circle cx="204" cy="73" r="4.5" fill="#FFF2D0"/>
+      <!-- Subtle gloss highlight across glaze -->
+      <path d="M114,91 L182,74" stroke="#FFFBF1" stroke-width="1.8" stroke-linecap="round" opacity="0.6" fill="none"/>
+      <!-- Piped buttercream rosette swirl at back corner -->
+      <circle cx="204" cy="76" r="7.5" fill="#FFFBF1"/>
+      <circle cx="204" cy="73" r="4.8" fill="#FFF2D0"/>
+      <circle cx="203" cy="71" r="2" fill="#FFFBF1"/>
 
       <!-- Matching Strawberry perched on the slice -->
       <g transform="translate(168, 72) rotate(-8)">
         <path d="M0 -13 C9 -13 13 -4 10 4 C7 12 2.5 16 0 16 C-2.5 16 -7 12 -10 4 C-13 -4 -9 -13 0 -13 Z" fill="url(#sliceBerryGrad)"/>
-        <ellipse cx="-3" cy="-5" rx="2.4" ry="5" fill="#FFB2B2" opacity="0.6" transform="rotate(-14 -3 -5)"/>
+        <ellipse cx="-3" cy="-5" rx="2.4" ry="5" fill="#FFB2B2" opacity="0.65" transform="rotate(-14 -3 -5)"/>
+        <ellipse cx="-3.6" cy="-6" rx="1" ry="2.4" fill="#FFFBF1" opacity="0.7" transform="rotate(-14 -3.6 -6)"/>
         <g fill="#FFF2D0" opacity="0.9">
           <circle cx="-4" cy="1" r="0.9"/><circle cx="3" cy="-2" r="0.9"/>
           <circle cx="3.5" cy="5" r="0.9"/><circle cx="-1" cy="8.5" r="0.9"/>
         </g>
-        <path d="M-6 -12 Q0 -8 6 -12 Q2.5 -15 0 -13 Q-2.5 -15 -6 -12 Z" fill="#FFF2D0" opacity="0.85"/>
+        <path d="M-6 -12 Q0 -8 6 -12 Q2.5 -15 0 -13 Q-2.5 -15 -6 -12 Z" fill="#FFF2D0" opacity="0.88"/>
       </g>
     </svg>
   `;
