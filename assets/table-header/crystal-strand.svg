@@ -1,0 +1,28 @@
+<svg viewBox="0 0 36 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF1" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#CFE8FF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#E2D4F8" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="prismSpark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBF1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFF2D0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fine silver-ivory thread -->
+  <line x1="18" y1="0" x2="18" y2="82" stroke="#FFFBF1" stroke-width="0.9" opacity="0.6"/>
+
+  <!-- Beaded crystal facets -->
+  <g fill="url(#prismGrad)" stroke="#FFFBF1" stroke-width="0.55">
+    <polygon points="18,12 22,18 18,24 14,18"/>
+    <polygon points="18,34 21.5,39 18,44 14.5,39"/>
+    <polygon points="18,54 22.5,60 18,66 13.5,60"/>
+  </g>
+
+  <!-- Teardrop prism pendant -->
+  <circle cx="18" cy="96" r="14" fill="url(#prismSpark)" opacity="0.55"/>
+  <polygon points="18,78 26,95 18,114 10,95" fill="url(#prismGrad)" stroke="#FFFBF1" stroke-width="0.75"/>
+  <line x1="18" y1="78" x2="18" y2="114" stroke="#FFFBF1" stroke-width="0.65" opacity="0.8"/>
+</svg>

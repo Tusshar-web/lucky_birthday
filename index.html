@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/scenes.css">
+  <link rel="stylesheet" href="./css/tableHeader.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -233,6 +234,70 @@
         <div class="bokeh bokeh-3"></div>
         <div class="bokeh bokeh-4"></div>
         <div class="table-warm-glow"></div>
+      </div>
+
+      <!-- Pastel Birthday Party Header (scoped to dinner-table scene only) -->
+      <div class="table-party-header" id="table-party-header">
+        <div class="party-decor-canopy">
+          <div class="party-crystals-layer" aria-hidden="true">
+            <div class="party-crystal-strand crystal-1"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-2"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-3"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-4"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-5"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-6"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+          </div>
+
+          <div class="party-swags-wrap" aria-hidden="true">
+            <img class="party-swags-img" src="./assets/table-header/ruffled-swags.svg" alt="">
+          </div>
+
+          <!-- Moving memory photo strip following the ruffled-swags scalloped path -->
+          <div class="memory-strip-section" aria-label="Memory photographs">
+            <svg
+              class="memory-line-cord-svg"
+              viewBox="0 0 1440 165"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0,46 Q180,150 360,46 Q540,150 720,46 Q900,150 1080,46 Q1260,150 1440,46"
+                fill="none"
+                stroke="#FFFBF1"
+                stroke-width="1.6"
+                stroke-opacity="0.6"
+              />
+            </svg>
+            <div class="memory-strip-viewport" id="memory-strip-viewport">
+              <div class="memory-strip-track" id="memory-strip-track">
+                <!-- Populated from TABLE_PHOTOS_CONFIG in js/gifts.config.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory photo lightbox/preview (shown on hover or click) -->
+      <div
+        id="memory-preview-overlay"
+        class="memory-preview-overlay"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="memory-preview-caption"
+        hidden
+      >
+        <div class="memory-preview-card" id="memory-preview-card">
+          <div class="memory-preview-frame">
+            <img id="memory-preview-img" class="memory-preview-img" src="" alt="">
+          </div>
+          <div class="memory-preview-copy">
+            <h2 id="memory-preview-caption" class="memory-preview-caption"></h2>
+            <p id="memory-preview-message" class="memory-preview-message"></p>
+            <button type="button" id="memory-preview-close" class="memory-preview-close">
+              Close
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="table-perspective-stage" id="table-parallax-stage">

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1440 165" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="swagIvory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF1"/>
+      <stop offset="68%" stop-color="#F9EED8"/>
+      <stop offset="100%" stop-color="#EADAC2"/>
+    </linearGradient>
+    <linearGradient id="swagPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6EC"/>
+      <stop offset="62%" stop-color="#FFD1DC"/>
+      <stop offset="100%" stop-color="#F2B6C6"/>
+    </linearGradient>
+    <linearGradient id="swagFoldShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(166, 114, 128, 0.24)"/>
+      <stop offset="100%" stop-color="rgba(166, 114, 128, 0)"/>
+    </linearGradient>
+    <filter id="swagDrop" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Back Pastel Pink Scalloped Drapes -->
+  <g filter="url(#swagDrop)">
+    <path d="M-10,0 L1450,0 L1450,48 Q1260,148 1080,44 Q900,148 720,44 Q540,148 360,44 Q180,148 -10,48 Z" fill="url(#swagPink)"/>
+    <!-- Delicate ruffled lower hem -->
+    <path d="M-10,48 Q38,80 85,78 Q132,115 180,104 Q228,118 275,78 Q318,74 360,44 Q405,78 450,80 Q495,118 540,104 Q585,118 630,80 Q675,78 720,44 Q765,78 810,80 Q855,118 900,104 Q945,118 990,80 Q1035,78 1080,44 Q1125,78 1170,80 Q1215,118 1260,104 Q1305,118 1350,78 Q1395,74 1450,48" fill="none" stroke="#FFFBF1" stroke-width="2" opacity="0.65"/>
+  </g>
+
+  <!-- Front Warm Ivory Layered Swag Folds -->
+  <g filter="url(#swagDrop)">
+    <path d="M-10,0 L1450,0 L1450,28 Q1260,118 1080,26 Q900,118 720,26 Q540,118 360,26 Q180,118 -10,28 Z" fill="url(#swagIvory)"/>
+    <!-- Subtle fabric pleat creases radiating from tie points -->
+    <g stroke="url(#swagFoldShadow)" stroke-width="2" fill="none" opacity="0.85">
+      <path d="M0,12 Q180,78 360,12"/>
+      <path d="M0,22 Q180,98 360,22"/>
+      <path d="M360,12 Q540,78 720,12"/>
+      <path d="M360,22 Q540,98 720,22"/>
+      <path d="M720,12 Q900,78 1080,12"/>
+      <path d="M720,22 Q900,98 1080,22"/>
+      <path d="M1080,12 Q1260,78 1440,12"/>
+      <path d="M1080,22 Q1260,98 1440,22"/>
+    </g>
+    <!-- Soft ruffled ivory edge -->
+    <path d="M0,28 Q45,58 90,56 Q135,84 180,74 Q225,84 270,56 Q315,58 360,26 Q405,58 450,56 Q495,84 540,74 Q585,84 630,56 Q675,58 720,26 Q765,58 810,56 Q855,84 900,74 Q945,84 990,56 Q1035,58 1080,26 Q1125,58 1170,56 Q1215,84 1260,74 Q1305,84 1350,56 Q1395,58 1440,28" fill="none" stroke="#FFFBF1" stroke-width="2.4" opacity="0.9"/>
+  </g>
+
+  <!-- Gathered Silk Ribbon Rosettes at Swag Anchor Points -->
+  <g fill="#FFD1DC" stroke="#FFFBF1" stroke-width="1.2">
+    <circle cx="360" cy="24" r="7"/>
+    <circle cx="720" cy="24" r="7"/>
+    <circle cx="1080" cy="24" r="7"/>
+  </g>
+</svg>
