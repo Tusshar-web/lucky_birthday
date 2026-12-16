@@ -54,6 +54,7 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
   const soundToggleBtn = document.getElementById('sound-toggle-btn');
 
   let finished = false;
+  let popPlayed = false;
   let errorFallbackTimer = null;
 
   // Keep page scroll locked and hide floating UI so video sits on pure #000000
@@ -64,7 +65,12 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
 
   populateVideoSources(videoEl);
   videoEl.controls = false;
-  videoEl.currentTime = 0;
+  videoEl.style.objectFit = '';
+  try {
+    videoEl.currentTime = 0;
+  } catch {
+    // Ignore seek error before metadata loads
+  }
   videoEl.style.opacity = '0';
   unmuteBtn.hidden = true;
 
@@ -72,25 +78,13 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
   sceneEl.hidden = false;
   sceneEl.setAttribute('aria-hidden', 'false');
 
-  // Adapt object-fit smoothly to viewport vs video aspect ratio without heavy cropping
-  const syncVideoFit = () => {
-    if (!videoEl.videoWidth || !videoEl.videoHeight) return;
-    const videoRatio = videoEl.videoWidth / videoEl.videoHeight;
-    const viewRatio = window.innerWidth / Math.max(1, window.innerHeight);
-    const ratioDiff = Math.max(videoRatio / viewRatio, viewRatio / videoRatio);
-    videoEl.style.objectFit = ratioDiff <= 1.38 ? 'cover' : 'contain';
-  };
-
   const cleanup = () => {
     if (errorFallbackTimer) {
       clearTimeout(errorFallbackTimer);
       errorFallbackTimer = null;
     }
-    videoEl.removeEventListener('loadedmetadata', syncVideoFit);
     videoEl.removeEventListener('ended', handleVideoEnded);
     videoEl.removeEventListener('error', handleVideoError);
-    window.removeEventListener('resize', syncVideoFit);
-    window.removeEventListener('orientationchange', syncVideoFit);
     unmuteBtn.removeEventListener('click', handleManualPlayOrUnmute);
   };
 
@@ -104,8 +98,9 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
     const finalizeHandoff = () => {
       try {
         videoEl.pause();
+        videoEl.currentTime = 0;
       } catch {
-        // Ignore pause errors
+        // Ignore pause/seek errors
       }
       sceneEl.hidden = true;
       sceneEl.setAttribute('aria-hidden', 'true');
@@ -162,23 +157,26 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
     }
   };
 
-  videoEl.addEventListener('loadedmetadata', syncVideoFit);
   videoEl.addEventListener('ended', handleVideoEnded);
   videoEl.addEventListener('error', handleVideoError);
-  window.addEventListener('resize', syncVideoFit, { passive: true });
-  window.addEventListener('orientationchange', syncVideoFit, { passive: true });
   unmuteBtn.addEventListener('click', handleManualPlayOrUnmute);
-  syncVideoFit();
 
-  // Orchestrate: Pure Black Hold -> pop.mp3 -> Surprise Video Playback
+  // Orchestrate: Complete Darkness -> Stop Background Music -> pop.mp3 -> Full-Screen Video
   (async () => {
-    // Hold complete darkness intentionally before pop.mp3
-    await waitMs(reducedMotion ? 220 : 420);
+    // Ensure main background music is completely stopped before pop.mp3 plays
+    await audioEngine.stopBackgroundMusic(reducedMotion ? 0.15 : 0.35);
     if (finished) return;
 
-    // Ensure Web Audio is active and play pop.mp3 in complete darkness
+    // Brief intentional pure-black pause
+    await waitMs(reducedMotion ? 160 : 320);
+    if (finished) return;
+
+    // Play pop.mp3 exactly once in complete darkness (without restarting background music)
     await audioEngine.unlock();
-    await audioEngine.playPartyPopper();
+    if (!popPlayed && !finished) {
+      popPlayed = true;
+      await audioEngine.playPartyPopper();
+    }
     if (finished) return;
 
     // Start playing song.mp4 centered in pure black

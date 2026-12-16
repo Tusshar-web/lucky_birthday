@@ -47,6 +47,8 @@ class CinematicAudioEngine {
     // Optional custom <audio> elements if user configures file paths
     this.customTracks = new Map();
     this.activeCustomAudio = null;
+    this.activeMusicNodes = new Set();
+    this.musicStopped = false;
 
     // Preloaded party-pop audio asset (pop.mp3)
     this.popRawBytes = null;
@@ -155,7 +157,13 @@ class CinematicAudioEngine {
     }
 
     this.unlocked = this.ctx.state === 'running';
-    if (this.unlocked && this.currentSceneCue && !this.loopTimer && !this.activeCustomAudio) {
+    if (
+      this.unlocked &&
+      !this.musicStopped &&
+      this.currentSceneCue &&
+      !this.loopTimer &&
+      !this.activeCustomAudio
+    ) {
       this.#startSceneLoop(this.currentSceneCue);
     }
     this.onStateChange?.(this.getStatus());
@@ -192,7 +200,8 @@ class CinematicAudioEngine {
    * 'ambientSuspense' | 'romantic' | 'finalEmotional'
    */
   setMusicCue(cueName, { fadeSeconds = 1.6 } = {}) {
-    if (this.currentSceneCue === cueName) return;
+    if (this.currentSceneCue === cueName && !this.musicStopped) return;
+    this.musicStopped = false;
     this.currentSceneCue = cueName;
     this.stepIndex = 0;
 
@@ -232,27 +241,79 @@ class CinematicAudioEngine {
   }
 
   /**
-   * Smoothly fades out background music (used before the surprise video blackout).
+   * Fades out and completely stops all background music sources (Web Audio loops
+   * and oscillators + custom <audio> tracks) so pop.mp3 and song.mp4 play cleanly.
    */
-  pauseMusic(fadeSeconds = 1.0) {
+  async stopBackgroundMusic(fadeSeconds = 0.85) {
+    this.musicStopped = true;
+    this.currentSceneCue = null;
     this.#stopLoop();
+
     if (this.musicBus && this.ctx) {
       const now = this.ctx.currentTime;
       this.musicBus.gain.cancelScheduledValues(now);
-      this.musicBus.gain.setTargetAtTime(0.0001, now, Math.max(0.08, fadeSeconds / 3));
+      this.musicBus.gain.setTargetAtTime(0.0001, now, Math.max(0.04, fadeSeconds / 4));
     }
-    if (this.activeCustomAudio) {
-      this.#stopCustomTrack(fadeSeconds);
+
+    const customPromise = this.activeCustomAudio
+      ? this.#stopCustomTrack(fadeSeconds)
+      : Promise.resolve();
+
+    const waitMs = Math.max(80, Math.round(fadeSeconds * 550));
+    await Promise.all([
+      customPromise,
+      new Promise((resolve) => window.setTimeout(resolve, waitMs))
+    ]);
+
+    // Stop and disconnect every scheduled background oscillator node
+    this.activeMusicNodes.forEach((node) => {
+      try {
+        node.stop();
+      } catch {
+        // Ignore already-stopped nodes
+      }
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+    });
+    this.activeMusicNodes.clear();
+
+    if (this.musicBus && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.musicBus.gain.cancelScheduledValues(now);
+      this.musicBus.gain.setValueAtTime(0.0001, now);
     }
+  }
+
+  /**
+   * Smoothly fades out and stops background music (delegates to stopBackgroundMusic).
+   */
+  pauseMusic(fadeSeconds = 1.0) {
+    return this.stopBackgroundMusic(fadeSeconds);
   }
 
   /**
    * Resumes background music smoothly after the surprise video finishes.
    */
-  resumeMusic(cueName = this.currentSceneCue || 'romantic', fadeSeconds = 1.4) {
+  resumeMusic(cueName = 'romantic', fadeSeconds = 1.4) {
+    this.musicStopped = false;
     this.currentSceneCue = null; // Force re-start cleanly
     this.isDucked = false;
     this.setMusicCue(cueName, { fadeSeconds });
+  }
+
+  #trackMusicNode(node) {
+    this.activeMusicNodes.add(node);
+    node.onended = () => {
+      this.activeMusicNodes.delete(node);
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore
+      }
+    };
   }
 
   #stopLoop() {
@@ -321,6 +382,8 @@ class CinematicAudioEngine {
     filter.connect(env);
     env.connect(this.musicBus);
 
+    this.#trackMusicNode(oscMain);
+    this.#trackMusicNode(oscHarm);
     oscMain.start(t);
     oscHarm.start(t);
     oscMain.stop(t + duration + 0.05);
@@ -350,6 +413,7 @@ class CinematicAudioEngine {
       osc.frequency.setValueAtTime(MIDI_TO_HZ(midi), t);
       osc.detune.setValueAtTime((idx - 1) * 4.5, t);
       osc.connect(filter);
+      this.#trackMusicNode(osc);
       osc.start(t);
       osc.stop(t + duration + 0.06);
     });
@@ -384,6 +448,8 @@ class CinematicAudioEngine {
     filter.connect(env);
     env.connect(this.musicBus);
 
+    this.#trackMusicNode(osc);
+    this.#trackMusicNode(oscSub);
     osc.start(t);
     oscSub.start(t);
     osc.stop(t + duration + 0.04);
@@ -796,19 +862,27 @@ class CinematicAudioEngine {
 
   #stopCustomTrack(fadeSeconds = 0.8) {
     const prev = this.activeCustomAudio;
-    if (!prev) return;
+    if (!prev) return Promise.resolve();
     this.activeCustomAudio = null;
     const startVol = prev.volume;
     const steps = 12;
     let count = 0;
-    const timer = window.setInterval(() => {
-      count += 1;
-      prev.volume = Math.max(0, startVol * (1 - count / steps));
-      if (count >= steps) {
-        clearInterval(timer);
-        prev.pause();
-      }
-    }, Math.max(20, (fadeSeconds * 1000) / steps));
+    return new Promise((resolve) => {
+      const timer = window.setInterval(() => {
+        count += 1;
+        prev.volume = Math.max(0, startVol * (1 - count / steps));
+        if (count >= steps) {
+          clearInterval(timer);
+          prev.pause();
+          try {
+            prev.currentTime = 0;
+          } catch {
+            // Ignore seek errors if not loaded
+          }
+          resolve();
+        }
+      }, Math.max(15, (fadeSeconds * 1000) / steps));
+    });
   }
 }
 
