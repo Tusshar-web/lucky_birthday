@@ -62,126 +62,126 @@ export const TABLE_PHOTOS_CONFIG = [
     src: './assets/table-photos/photo-01.jpg',
     alt: 'Memory 01',
     caption: 'Memory 01',
-    message: 'Memory 01 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 01 — My favourite human being, obviously.',
     tiltDeg: -3.2
   },
   {
     src: './assets/table-photos/photo-02.jpg',
     alt: 'Memory 02',
     caption: 'Memory 02',
-    message: 'Memory 02 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 02 — Certified heart-stealer.',
     tiltDeg: 2.6
   },
   {
     src: './assets/table-photos/photo-03.jpg',
     alt: 'Memory 03',
     caption: 'Memory 03',
-    message: 'Memory 03 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 03 — If happiness had a photograph, it\'d look like this.',
     tiltDeg: -2.1
   },
   {
     src: './assets/table-photos/photo-04.jpg',
     alt: 'Memory 04',
     caption: 'Memory 04',
-    message: 'Memory 04 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 04 — One of my favourite little moments.',
     tiltDeg: 3.4
   },
   {
     src: './assets/table-photos/photo-05.jpg',
     alt: 'Memory 05',
     caption: 'Memory 05',
-    message: 'Memory 05 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 05 — A thousand little reasons to smile.',
     tiltDeg: -2.8
   },
   {
     src: './assets/table-photos/photo-06.jpg',
     alt: 'Memory 06',
     caption: 'Memory 06',
-    message: 'Memory 06 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 06 — How can someone be this photogenic?',
     tiltDeg: 1.9
   },
   {
     src: './assets/table-photos/photo-07.jpg',
     alt: 'Memory 07',
     caption: 'Memory 07',
-    message: 'Memory 07 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 07 — HeheheHAHHHHH.',
     tiltDeg: -2.5
   },
   {
     src: './assets/table-photos/photo-08.jpg',
     alt: 'Memory 08',
     caption: 'Memory 08',
-    message: 'Memory 08 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 08 — Bombastic Side Eye! (Mafiiiiiiiiii)',
     tiltDeg: 3.1
   },
   {
     src: './assets/table-photos/photo-09.jpg',
     alt: 'Memory 09',
     caption: 'Memory 09',
-    message: 'Memory 09 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 09 — And that\'s my favourite smile again!',
     tiltDeg: -1.8
   },
   {
     src: './assets/table-photos/photo-10.jpg',
     alt: 'Memory 10',
     caption: 'Memory 10',
-    message: 'Memory 10 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 10 — Two beautiful ladies in a single frame.',
     tiltDeg: 2.9
   },
   {
     src: './assets/table-photos/photo-11.jpg',
     alt: 'Memory 11',
     caption: 'Memory 11',
-    message: 'Memory 11 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 11 — The SUN to my SUNFLOWERS.',
     tiltDeg: -3.4
   },
   {
     src: './assets/table-photos/photo-12.jpg',
     alt: 'Memory 12',
     caption: 'Memory 12',
-    message: 'Memory 12 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 12 — Proof that you\'re effortlessly adorable..',
     tiltDeg: 2.2
   },
   {
     src: './assets/table-photos/photo-13.jpg',
     alt: 'Memory 13',
     caption: 'Memory 13',
-    message: 'Memory 13 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 13 — Still not over this moment..',
     tiltDeg: -2.6
   },
   {
     src: './assets/table-photos/photo-14.jpg',
     alt: 'Memory 14',
     caption: 'Memory 14',
-    message: 'Memory 14 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 14 — One picture, approximately a million memories.',
     tiltDeg: 3.0
   },
   {
     src: './assets/table-photos/photo-15.jpg',
     alt: 'Memory 15',
     caption: 'Memory 15',
-    message: 'Memory 15 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 15 — My heart just skipped a beat.',
     tiltDeg: -1.9
   },
   {
     src: './assets/table-photos/photo-16.jpg',
     alt: 'Memory 16',
     caption: 'Memory 16',
-    message: 'Memory 16 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 16 — The smile I\'ll never stop falling for.',
     tiltDeg: 2.7
   },
   {
     src: './assets/table-photos/photo-17.jpg',
     alt: 'Memory 17',
     caption: 'Memory 17',
-    message: 'Memory 17 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 17 — Baprehhh Madam ziii ko SHY arai.',
     tiltDeg: -3.1
   },
   {
     src: './assets/table-photos/photo-18.jpg',
     alt: 'Memory 18',
     caption: 'Memory 18',
-    message: 'Memory 18 — edit this message in js/gifts.config.js to share the story behind this photo.',
+    message: 'Memory 18 — Durga Puja ka DON ayooo!!!.',
     tiltDeg: 2.4
   }
 ];
