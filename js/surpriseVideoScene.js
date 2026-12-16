@@ -31,6 +31,7 @@ function populateVideoSources(videoEl) {
  * starts instantaneously after the party-popper SFX.
  */
 export function preloadSurpriseVideo() {
+  audioEngine.preloadPartyPop();
   const videoEl = document.getElementById('surprise-video');
   if (!videoEl) return;
   populateVideoSources(videoEl);
@@ -62,6 +63,7 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
   }
 
   populateVideoSources(videoEl);
+  videoEl.controls = false;
   videoEl.currentTime = 0;
   videoEl.style.opacity = '0';
   unmuteBtn.hidden = true;
@@ -70,13 +72,25 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
   sceneEl.hidden = false;
   sceneEl.setAttribute('aria-hidden', 'false');
 
+  // Adapt object-fit smoothly to viewport vs video aspect ratio without heavy cropping
+  const syncVideoFit = () => {
+    if (!videoEl.videoWidth || !videoEl.videoHeight) return;
+    const videoRatio = videoEl.videoWidth / videoEl.videoHeight;
+    const viewRatio = window.innerWidth / Math.max(1, window.innerHeight);
+    const ratioDiff = Math.max(videoRatio / viewRatio, viewRatio / videoRatio);
+    videoEl.style.objectFit = ratioDiff <= 1.38 ? 'cover' : 'contain';
+  };
+
   const cleanup = () => {
     if (errorFallbackTimer) {
       clearTimeout(errorFallbackTimer);
       errorFallbackTimer = null;
     }
+    videoEl.removeEventListener('loadedmetadata', syncVideoFit);
     videoEl.removeEventListener('ended', handleVideoEnded);
     videoEl.removeEventListener('error', handleVideoError);
+    window.removeEventListener('resize', syncVideoFit);
+    window.removeEventListener('orientationchange', syncVideoFit);
     unmuteBtn.removeEventListener('click', handleManualPlayOrUnmute);
   };
 
@@ -148,22 +162,23 @@ export function enterSurpriseVideoScene({ reducedMotion, onComplete }) {
     }
   };
 
+  videoEl.addEventListener('loadedmetadata', syncVideoFit);
   videoEl.addEventListener('ended', handleVideoEnded);
   videoEl.addEventListener('error', handleVideoError);
+  window.addEventListener('resize', syncVideoFit, { passive: true });
+  window.addEventListener('orientationchange', syncVideoFit, { passive: true });
   unmuteBtn.addEventListener('click', handleManualPlayOrUnmute);
+  syncVideoFit();
 
-  // Orchestrate: Pure Black Hold -> Party Popper SFX -> Surprise Video Playback
+  // Orchestrate: Pure Black Hold -> pop.mp3 -> Surprise Video Playback
   (async () => {
-    // Hold complete darkness intentionally before the popper
-    await waitMs(reducedMotion ? 250 : 520);
+    // Hold complete darkness intentionally before pop.mp3
+    await waitMs(reducedMotion ? 220 : 420);
     if (finished) return;
 
-    // Ensure Web Audio is active and fire the party-popper burst in the dark
+    // Ensure Web Audio is active and play pop.mp3 in complete darkness
     await audioEngine.unlock();
-    audioEngine.playPartyPopper();
-
-    // Keep screen pure black while the pop & confetti crackle burst plays
-    await waitMs(reducedMotion ? 450 : 720);
+    await audioEngine.playPartyPopper();
     if (finished) return;
 
     // Start playing song.mp4 centered in pure black

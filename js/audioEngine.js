@@ -48,6 +48,12 @@ class CinematicAudioEngine {
     this.customTracks = new Map();
     this.activeCustomAudio = null;
 
+    // Preloaded party-pop audio asset (pop.mp3)
+    this.popRawBytes = null;
+    this.popBuffer = null;
+    this.popResolvedUrl = null;
+    this.popPreloadPromise = null;
+
     this.onStateChange = null;
   }
 
@@ -617,77 +623,100 @@ class CinematicAudioEngine {
   }
 
   /**
-   * Energetic Web Audio party-popper sound: sharp pop + confetti-like crackle.
+   * Preloads pop.mp3 into memory during the cake scene so it fires instantaneously
+   * in complete darkness after the candles extinguish.
    */
-  playPartyPopper() {
+  preloadPartyPop() {
+    if (this.popPreloadPromise) return this.popPreloadPromise;
+
+    const sources = AUDIO_CONFIG?.popSoundSources || ['./pop.mp3', './assets/pop.mp3'];
+    this.popPreloadPromise = (async () => {
+      for (const src of sources) {
+        try {
+          const resp = await fetch(src);
+          if (!resp.ok) continue;
+          const bytes = await resp.arrayBuffer();
+          this.popRawBytes = bytes;
+          this.popResolvedUrl = src;
+          if (this.ctx) {
+            try {
+              this.popBuffer = await this.ctx.decodeAudioData(bytes.slice(0));
+            } catch {
+              // Decode can retry later when ctx is running
+            }
+          }
+          return true;
+        } catch {
+          // Try next candidate path
+        }
+      }
+      return false;
+    })();
+
+    return this.popPreloadPromise;
+  }
+
+  /**
+   * Plays pop.mp3 once when the screen goes black after candles extinguish.
+   * Resolves once the pop sound finishes (or after a safe fallback timeout).
+   */
+  async playPartyPopper() {
     if (this.muted) return;
-    if (!this.#ensureContext() || this.ctx.state !== 'running') return;
 
-    const t = this.ctx.currentTime;
+    await this.preloadPartyPop();
+    const canUseWebAudio = this.#ensureContext();
 
-    // 1. Sharp acoustic cork/popper punch (rapid pitch drop)
-    const popOsc = this.ctx.createOscillator();
-    popOsc.type = 'triangle';
-    popOsc.frequency.setValueAtTime(340, t);
-    popOsc.frequency.exponentialRampToValueAtTime(62, t + 0.055);
+    if (canUseWebAudio && this.ctx.state === 'running' && this.popRawBytes) {
+      try {
+        if (!this.popBuffer) {
+          this.popBuffer = await this.ctx.decodeAudioData(this.popRawBytes.slice(0));
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.popBuffer;
 
-    const popEnv = this.ctx.createGain();
-    popEnv.gain.setValueAtTime(0.0001, t);
-    popEnv.gain.linearRampToValueAtTime(0.32, t + 0.004);
-    popEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+        const gainNode = this.ctx.createGain();
+        gainNode.gain.value = 0.85;
 
-    popOsc.connect(popEnv);
-    popEnv.connect(this.sfxBus);
-    popOsc.start(t);
-    popOsc.stop(t + 0.09);
+        src.connect(gainNode);
+        gainNode.connect(this.sfxBus);
 
-    if (!this.noiseBuffer) return;
+        await new Promise((resolve) => {
+          const durationMs = Math.min(1800, Math.max(450, Math.round(this.popBuffer.duration * 1000)));
+          const timer = window.setTimeout(resolve, durationMs);
+          src.onended = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          src.start(this.ctx.currentTime);
+        });
+        return;
+      } catch {
+        // Fall through to HTMLAudioElement playback
+      }
+    }
 
-    // 2. Crisp paper-snap transient + rushing air burst
-    const snapSrc = this.ctx.createBufferSource();
-    snapSrc.buffer = this.noiseBuffer;
-
-    const snapFilter = this.ctx.createBiquadFilter();
-    snapFilter.type = 'bandpass';
-    snapFilter.Q.value = 0.85;
-    snapFilter.frequency.setValueAtTime(1600, t);
-    snapFilter.frequency.exponentialRampToValueAtTime(850, t + 0.24);
-
-    const snapEnv = this.ctx.createGain();
-    snapEnv.gain.setValueAtTime(0.0001, t);
-    snapEnv.gain.linearRampToValueAtTime(0.28, t + 0.004);
-    snapEnv.gain.exponentialRampToValueAtTime(0.04, t + 0.09);
-    snapEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-
-    snapSrc.connect(snapFilter);
-    snapFilter.connect(snapEnv);
-    snapEnv.connect(this.sfxBus);
-    snapSrc.start(t);
-    snapSrc.stop(t + 0.36);
-
-    // 3. Subtle celebratory confetti-like crackle tail
-    for (let i = 0; i < 16; i += 1) {
-      const offset = 0.03 + i * 0.028 + Math.random() * 0.018;
-      const tickTime = t + offset;
-      const crackleSrc = this.ctx.createBufferSource();
-      crackleSrc.buffer = this.noiseBuffer;
-
-      const crackleFilter = this.ctx.createBiquadFilter();
-      crackleFilter.type = 'bandpass';
-      crackleFilter.Q.value = 3.2;
-      crackleFilter.frequency.setValueAtTime(2100 + Math.random() * 2800, tickTime);
-
-      const crackleEnv = this.ctx.createGain();
-      const peak = (0.055 + Math.random() * 0.045) * (1 - i / 20);
-      crackleEnv.gain.setValueAtTime(0.0001, tickTime);
-      crackleEnv.gain.linearRampToValueAtTime(peak, tickTime + 0.003);
-      crackleEnv.gain.exponentialRampToValueAtTime(0.0001, tickTime + 0.025);
-
-      crackleSrc.connect(crackleFilter);
-      crackleFilter.connect(crackleEnv);
-      crackleEnv.connect(this.sfxBus);
-      crackleSrc.start(tickTime, Math.random() * 0.5, 0.04);
-      crackleSrc.stop(tickTime + 0.04);
+    // HTMLAudioElement fallback if Web Audio context/decode was unavailable
+    const url = this.popResolvedUrl || (AUDIO_CONFIG?.popSoundSources?.[0] ?? './pop.mp3');
+    try {
+      const popAudio = new Audio(url);
+      popAudio.volume = 0.85;
+      await new Promise((resolve) => {
+        const timer = window.setTimeout(resolve, 1400);
+        popAudio.addEventListener('ended', () => {
+          clearTimeout(timer);
+          resolve();
+        }, { once: true });
+        popAudio.addEventListener('error', () => {
+          clearTimeout(timer);
+          resolve();
+        }, { once: true });
+        popAudio.play().catch(() => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    } catch {
+      // Ignore audio errors if blocked
     }
   }
 

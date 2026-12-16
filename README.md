@@ -7,7 +7,7 @@ An intimate, single-page interactive birthday experience built with semantic HTM
 1. **Scene 1 — Age Transition (`19 → 20`)**: Opens on a pure black screen (`#000000`) with `19` centred. Scrolling down reveals a dedicated full-screen `20` page featuring *"Happy Birthday Madam Jii"* and a celebratory particle burst.
 2. **Interactive Birthday Wish Letter**: Displays the preparation intro, an interactive ivory stationery letter with an in-memory multiline wish textarea, a 3D folding/heart-seal envelope animation, and the promise message before handing off to the cake.
 3. **Scene 2 — Three-Layer Cake & Candles**: Reveals a spotlighted three-layer cake with strawberries and five candles that light sequentially, followed by the prompts *"Make a wish and blow out the candles."* and *"Come on, blow harder!"*. Web Audio microphone blowing detection fills the breath meter and extinguishes the flames with rising smoke wisps once sustained breath reaches 100%.
-4. **Surprise Video Sequence**: After the candles go out, the room fades into pure black (`#000000`), plays a Web Audio party-popper burst, and plays `song.mp4` full-screen centered (`object-fit: contain`) before transitioning to the dinner table.
+4. **Surprise Video Sequence**: After the candles go out, the room fades into pure black (`#000000`), plays `pop.mp3`, and plays `song.mp4` full-screen (`100vw × 100dvh`) before transitioning to the dinner table.
 5. **Scene 3 & 4 — Dinner Table & Three Interactive Gifts**: Transitions to a candlelit dinner table with a matching slice of the birthday cake on a porcelain plate and three independently clickable gift boxes. Each gift unties its ribbon, lifts its lid, and keeps its reveal open until closed by the visitor.
 
 ## Colour Palette
@@ -26,6 +26,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
 ├── flowers.py              # Python 3D ASCII rose bouquet source
 ├── export_bouquet.py       # Exports flowers.py artwork into browser assets/
 ├── requirements.txt        # Python dependencies for bouquet generation
+├── pop.mp3                 # Party-popper audio effect played before song.mp4
 ├── song.mp4                # Surprise video played after candles blow out
 ├── README.md               # Setup, customisation, and deployment guide
 ├── assets/
@@ -43,7 +44,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
     ├── scrollScene.js      # Scene 1 GSAP ScrollTrigger orchestration (+ native fallback)
     ├── wishLetterScene.js  # Wish intro, interactive stationery letter, 3D fold, promise
     ├── candleScene.js      # Scene 2 cake reveal, prompts, and breath extinguish
-    ├── surpriseVideoScene.js # Blackout -> party-popper SFX -> song.mp4 playback
+    ├── surpriseVideoScene.js # Blackout -> pop.mp3 -> full-screen song.mp4 playback
     ├── bouquetScene.js       # Gift 1 Python-exported ASCII bouquet canvas player
     ├── tableGiftsScene.js  # Scene 3 & 4 dinner table parallax & independent gift logic
     └── main.js             # Experience state coordinator

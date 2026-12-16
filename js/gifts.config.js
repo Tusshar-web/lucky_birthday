@@ -33,7 +33,8 @@ export const AUDIO_CONFIG = {
     ambientSuspense: '', // e.g., './assets/audio/19-to-20-piano.mp3'
     romantic: '',        // e.g., './assets/audio/romantic-instrumental.mp3'
     finalEmotional: ''   // e.g., './assets/audio/final-emotional-piano.mp3'
-  }
+  },
+  popSoundSources: ['./pop.mp3', './assets/pop.mp3']
 };
 
 /**
