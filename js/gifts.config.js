@@ -187,6 +187,26 @@ export const TABLE_PHOTOS_CONFIG = [
 ];
 
 /**
+ * Gift 2 video wishes file location.
+ * Place your video file at assets/wishes.mp4.
+ */
+export const WISHES_VIDEO_CONFIG = {
+  sources: ['./assets/wishes.mp4']
+};
+
+/**
+ * Google Apps Script Web App endpoint for saving gift reactions & final notes.
+ * Paste ONLY your deployed Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
+ * into endpointUrl below. Do not put any API keys or private credentials here.
+ */
+export const REACTION_BACKEND_CONFIG = {
+  endpointUrl: '',
+  reactionPrompt: 'Now tell me what you think! ♡',
+  sendButtonLabel: 'Send to me ♡',
+  finalReactionSubtitle: 'You opened all three gifts — leave a final birthday message whenever you want.'
+};
+
+/**
  * Three interactive gifts displayed on the dinner table.
  * - id: Unique identifier ('gift-1', 'gift-2', 'gift-3')
  * - label: Text shown on the gift box button before opening
@@ -211,11 +231,13 @@ export const GIFTS_CONFIG = [
   {
     id: 'gift-2',
     label: 'Gift 2',
-    title: 'SURPRISE 2',
-    message: 'Placeholder for Gift 2 — replace this message in js/gifts.config.js with your personal surprise.',
+    title: 'People are waiting to tell you something >3',
+    message: 'A few special voices gathered just to wish you a happy twentieth birthday.',
+    playButtonLabel: 'Play your wishes ♡',
     image: '',
     imageAlt: '',
-    theme: 'pink'
+    theme: 'pink',
+    specialScene: 'wishesVideo'
   },
   {
     id: 'gift-3',

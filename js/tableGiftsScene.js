@@ -8,10 +8,84 @@
  * ============================================================================
  */
 
-import { GIFTS_CONFIG, PERSONALISATION } from './gifts.config.js';
+import { GIFTS_CONFIG, PERSONALISATION, REACTION_BACKEND_CONFIG } from './gifts.config.js';
 import { buildCakeSliceSVG } from './cakeArtwork.js';
 import { audioEngine } from './audioEngine.js';
 import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
+import { openWishesVideoScene } from './giftWishesVideo.js';
+import { createSubmissionId, submitGiftReaction } from './giftMessagesService.js';
+
+/**
+ * Attaches loading, success, error, and duplicate-prevention logic to any
+ * gift reaction or final message form.
+ */
+function wireReactionForm({ textarea, sendBtn, statusEl, giftType, giftName }) {
+  let submissionId = createSubmissionId(giftType.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+  let isSending = false;
+  let lastSentMessage = '';
+
+  const defaultBtnText = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
+
+  const setStatus = (text, stateClass = '') => {
+    statusEl.textContent = text;
+    statusEl.className = `gift-reaction-status${stateClass ? ` ${stateClass}` : ''}`;
+  };
+
+  textarea.addEventListener('click', (e) => e.stopPropagation());
+  textarea.addEventListener('input', () => {
+    const trimmed = textarea.value.trim();
+    if (lastSentMessage && trimmed !== lastSentMessage) {
+      lastSentMessage = '';
+      submissionId = createSubmissionId(giftType.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      sendBtn.disabled = false;
+      sendBtn.textContent = defaultBtnText;
+      setStatus('');
+    } else if (!lastSentMessage && statusEl.classList.contains('is-error')) {
+      setStatus('');
+    }
+  });
+
+  sendBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (isSending) return;
+
+    const clean = textarea.value.trim();
+    if (!clean) {
+      setStatus('Write a little note first if you want to send one.', 'is-error');
+      textarea.focus();
+      return;
+    }
+
+    if (lastSentMessage && clean === lastSentMessage) {
+      return;
+    }
+
+    isSending = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Sending...';
+    setStatus('Sending your message...', 'is-loading');
+
+    const result = await submitGiftReaction({
+      giftType,
+      giftName,
+      message: clean,
+      submissionId
+    });
+
+    isSending = false;
+
+    if (result.ok) {
+      lastSentMessage = clean;
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sent ♡';
+      setStatus('Message sent! Thank you ♡', 'is-success');
+    } else {
+      sendBtn.disabled = false;
+      sendBtn.textContent = defaultBtnText;
+      setStatus(result.error || 'Could not send message. Please try again.', 'is-error');
+    }
+  });
+}
 
 function createGiftSlotElement(gift) {
   const slot = document.createElement('article');
@@ -57,18 +131,29 @@ function createGiftSlotElement(gift) {
   // Reveal card — stays independently open until visitor closes it
   const revealCard = document.createElement('div');
   revealCard.id = `reveal-${gift.id}`;
-  revealCard.className = 'gift-reveal-card';
+  revealCard.className = gift.specialScene === 'wishesVideo'
+    ? 'gift-reveal-card gift-wishes-card'
+    : 'gift-reveal-card';
   revealCard.hidden = true;
 
   const tag = document.createElement('span');
   tag.className = 'gift-card-tag';
   tag.textContent = gift.label;
+  revealCard.appendChild(tag);
+
+  if (gift.specialScene === 'wishesVideo') {
+    const heartIcon = document.createElement('span');
+    heartIcon.className = 'gift-wishes-heart';
+    heartIcon.setAttribute('aria-hidden', 'true');
+    heartIcon.textContent = '♡';
+    revealCard.appendChild(heartIcon);
+  }
 
   const title = document.createElement('h2');
-  title.className = 'gift-card-title';
+  title.className = gift.specialScene === 'wishesVideo'
+    ? 'gift-wishes-prompt'
+    : 'gift-card-title';
   title.textContent = gift.title;
-
-  revealCard.appendChild(tag);
   revealCard.appendChild(title);
 
   // Optional lazy-loaded media slot (image src assigned only upon first open)
@@ -89,6 +174,46 @@ function createGiftSlotElement(gift) {
   message.textContent = gift.message;
   revealCard.appendChild(message);
 
+  // Optional reaction submission box inside each opened gift card
+  const reactionBox = document.createElement('div');
+  reactionBox.className = 'gift-reaction-box';
+
+  const reactionPrompt = document.createElement('label');
+  reactionPrompt.className = 'gift-reaction-prompt';
+  reactionPrompt.setAttribute('for', `reaction-input-${gift.id}`);
+  reactionPrompt.textContent = REACTION_BACKEND_CONFIG?.reactionPrompt || 'Now tell me what you think! ♡';
+
+  const reactionTextarea = document.createElement('textarea');
+  reactionTextarea.id = `reaction-input-${gift.id}`;
+  reactionTextarea.className = 'gift-reaction-textarea';
+  reactionTextarea.rows = 2;
+  reactionTextarea.maxLength = 1000;
+  reactionTextarea.placeholder = 'Write your reaction or note...';
+
+  const reactionSendBtn = document.createElement('button');
+  reactionSendBtn.type = 'button';
+  reactionSendBtn.className = 'gift-reaction-send-btn';
+  reactionSendBtn.textContent = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
+
+  const reactionStatus = document.createElement('p');
+  reactionStatus.className = 'gift-reaction-status';
+  reactionStatus.setAttribute('role', 'status');
+  reactionStatus.setAttribute('aria-live', 'polite');
+
+  reactionBox.appendChild(reactionPrompt);
+  reactionBox.appendChild(reactionTextarea);
+  reactionBox.appendChild(reactionSendBtn);
+  reactionBox.appendChild(reactionStatus);
+  revealCard.appendChild(reactionBox);
+
+  wireReactionForm({
+    textarea: reactionTextarea,
+    sendBtn: reactionSendBtn,
+    statusEl: reactionStatus,
+    giftType: gift.label,
+    giftName: gift.title
+  });
+
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'gift-card-close';
@@ -96,6 +221,8 @@ function createGiftSlotElement(gift) {
   closeBtn.setAttribute('aria-label', `Close ${gift.label}`);
 
   let reopenBtn = null;
+  let playWishesBtn = null;
+
   if (gift.specialScene === 'bouquet') {
     const actionsRow = document.createElement('div');
     actionsRow.className = 'gift-card-actions-row';
@@ -109,6 +236,14 @@ function createGiftSlotElement(gift) {
     actionsRow.appendChild(reopenBtn);
     actionsRow.appendChild(closeBtn);
     revealCard.appendChild(actionsRow);
+  } else if (gift.specialScene === 'wishesVideo') {
+    playWishesBtn = document.createElement('button');
+    playWishesBtn.type = 'button';
+    playWishesBtn.className = 'btn-coral gift-wishes-play-btn';
+    playWishesBtn.textContent = gift.playButtonLabel || 'Play your wishes ♡';
+
+    revealCard.appendChild(playWishesBtn);
+    revealCard.appendChild(closeBtn);
   } else {
     revealCard.appendChild(closeBtn);
   }
@@ -116,7 +251,7 @@ function createGiftSlotElement(gift) {
   slot.appendChild(triggerBtn);
   slot.appendChild(revealCard);
 
-  return { slot, triggerBtn, revealCard, closeBtn, reopenBtn, mediaContainer };
+  return { slot, triggerBtn, revealCard, closeBtn, reopenBtn, playWishesBtn, mediaContainer };
 }
 
 export function enterTableGiftsScene({ reducedMotion }) {
@@ -129,6 +264,34 @@ export function enterTableGiftsScene({ reducedMotion }) {
   const footerEl = document.getElementById('table-footer');
   const finalNoteTitleEl = document.getElementById('final-note-title');
   const finalNoteEl = document.getElementById('final-note-text');
+  const finalReactionSection = document.getElementById('final-reaction-section');
+  const finalReactionTitle = document.getElementById('final-reaction-title');
+  const finalReactionSubtitle = document.getElementById('final-reaction-subtitle');
+  const finalReactionTextarea = document.getElementById('final-reaction-textarea');
+  const finalReactionSendBtn = document.getElementById('final-reaction-send-btn');
+  const finalReactionStatus = document.getElementById('final-reaction-status');
+
+  if (finalReactionSection && finalReactionTextarea && finalReactionSendBtn && finalReactionStatus) {
+    finalReactionSection.hidden = true;
+    if (finalReactionTitle) {
+      finalReactionTitle.textContent =
+        REACTION_BACKEND_CONFIG?.reactionPrompt || 'Now tell me what you think! ♡';
+    }
+    if (finalReactionSubtitle) {
+      finalReactionSubtitle.textContent =
+        REACTION_BACKEND_CONFIG?.finalReactionSubtitle ||
+        'You opened all three gifts — leave a final birthday message whenever you want.';
+    }
+    finalReactionSendBtn.textContent = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
+
+    wireReactionForm({
+      textarea: finalReactionTextarea,
+      sendBtn: finalReactionSendBtn,
+      statusEl: finalReactionStatus,
+      giftType: 'Final Message',
+      giftName: 'After All Three Gifts'
+    });
+  }
 
   // Dinner table: romantic instrumental continues smoothly at normal listening level
   audioEngine.setMusicCue('romantic', { fadeSeconds: 1.5 });
@@ -176,13 +339,23 @@ export function enterTableGiftsScene({ reducedMotion }) {
   let bouquetActive = false;
   let bouquetTransitionTimer = null;
   let cleanupBouquet = null;
+  let wishesVideoActive = false;
+  let cleanupWishesVideo = null;
 
   GIFTS_CONFIG.forEach((gift, giftIndex) => {
     openState.set(gift.id, false);
-    const { slot, triggerBtn, revealCard, closeBtn, reopenBtn, mediaContainer } = createGiftSlotElement(gift);
+    const {
+      slot,
+      triggerBtn,
+      revealCard,
+      closeBtn,
+      reopenBtn,
+      playWishesBtn,
+      mediaContainer
+    } = createGiftSlotElement(gift);
 
     const launchBouquet = () => {
-      if (bouquetActive) return;
+      if (bouquetActive || wishesVideoActive) return;
       bouquetActive = true;
       cleanupBouquet = openBouquetScene({
         gift,
@@ -192,6 +365,26 @@ export function enterTableGiftsScene({ reducedMotion }) {
           cleanupBouquet = null;
           document.body.className = 'state-scene-3';
           triggerBtn.focus();
+        }
+      });
+    };
+
+    const launchWishesVideo = () => {
+      if (wishesVideoActive || bouquetActive) return;
+      wishesVideoActive = true;
+      if (playWishesBtn) {
+        playWishesBtn.disabled = true;
+      }
+      cleanupWishesVideo = openWishesVideoScene({
+        reducedMotion,
+        onReturn: () => {
+          wishesVideoActive = false;
+          cleanupWishesVideo = null;
+          if (playWishesBtn) {
+            playWishesBtn.disabled = false;
+            playWishesBtn.focus();
+          }
+          document.body.className = 'state-scene-3';
         }
       });
     };
@@ -236,9 +429,21 @@ export function enterTableGiftsScene({ reducedMotion }) {
         }, reducedMotion ? 160 : 640);
       }
 
-      // Transition to emotional piano/acoustic once all gifts have been opened
-      if (openedOnceSet.size === GIFTS_CONFIG.length && !footerEl.hidden && !finalMusicTriggered) {
-        finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
+      // Reveal final optional reaction section & emotional music once all 3 gifts have opened
+      if (openedOnceSet.size === GIFTS_CONFIG.length) {
+        if (finalReactionSection && finalReactionSection.hidden) {
+          finalReactionSection.hidden = false;
+          if (typeof window.gsap !== 'undefined' && !reducedMotion) {
+            window.gsap.fromTo(
+              finalReactionSection,
+              { opacity: 0, y: 18 },
+              { opacity: 1, y: 0, duration: 0.75, delay: 0.35, ease: 'power2.out' }
+            );
+          }
+        }
+        if (!footerEl.hidden && !finalMusicTriggered) {
+          finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
+        }
       }
     };
 
@@ -283,6 +488,13 @@ export function enterTableGiftsScene({ reducedMotion }) {
       reopenBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         launchBouquet();
+      });
+    }
+
+    if (playWishesBtn) {
+      playWishesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        launchWishesVideo();
       });
     }
 
@@ -364,6 +576,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
   return () => {
     if (bouquetTransitionTimer) clearTimeout(bouquetTransitionTimer);
     cleanupBouquet?.();
+    cleanupWishesVideo?.();
     if (finalMusicTimer) clearTimeout(finalMusicTimer);
     if (footerObserver) footerObserver.disconnect();
     if (pointerHandler) {

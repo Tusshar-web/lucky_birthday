@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="./css/scenes.css">
   <link rel="stylesheet" href="./css/tableHeader.css">
   <link rel="stylesheet" href="./css/dinnerTable.css">
+  <link rel="stylesheet" href="./css/giftWishesVideo.css">
+  <link rel="stylesheet" href="./css/giftReactions.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -403,6 +405,32 @@
           </div>
         </div>
 
+        <!-- Optional Final Message Submission (shown after all 3 gifts are opened) -->
+        <section
+          id="final-reaction-section"
+          class="final-reaction-section"
+          aria-label="Send a final birthday message"
+          hidden
+        >
+          <div class="final-reaction-card">
+            <span class="final-reaction-eyebrow">All Gifts Opened</span>
+            <h2 class="final-reaction-title" id="final-reaction-title">Now tell me what you think! &#9825;</h2>
+            <p class="final-reaction-subtitle" id="final-reaction-subtitle"></p>
+            <textarea
+              id="final-reaction-textarea"
+              class="gift-reaction-textarea"
+              rows="3"
+              maxlength="1000"
+              placeholder="Write your birthday thoughts or message here..."
+              aria-label="Write your final birthday message"
+            ></textarea>
+            <button type="button" id="final-reaction-send-btn" class="gift-reaction-send-btn">
+              Send to me &#9825;
+            </button>
+            <p id="final-reaction-status" class="gift-reaction-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
         <!-- Final personalized birthday message (triggers emotional piano/acoustic score) -->
         <footer class="table-footer" id="table-footer" hidden>
           <div class="final-note-card" id="final-note-card">
@@ -449,6 +477,62 @@
           </button>
           <button type="button" id="bouquet-back-btn" class="btn-coral bouquet-back-btn">
             Back to Dinner Table
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GIFT 2 — BIRTHDAY WISHES VIDEO VIEWER (assets/wishes.mp4)
+         Pure black screen, object-fit: contain, original audio,
+         loading spinner, retry handling, and post-ended buttons.
+         ========================================================= -->
+    <section
+      id="scene-wishes-video"
+      class="scene-wishes-video"
+      aria-label="Birthday wishes video"
+      aria-hidden="true"
+      hidden
+    >
+      <video
+        id="wishes-video-el"
+        class="wishes-video-el"
+        playsinline
+        webkit-playsinline
+        preload="none"
+      ></video>
+
+      <!-- Loading state -->
+      <div id="wishes-video-status" class="wishes-video-status" aria-live="polite" hidden>
+        <div class="wishes-spinner" aria-hidden="true"></div>
+        <p class="wishes-status-text">Loading your wishes...</p>
+      </div>
+
+      <!-- Post-completion actions (shown ONLY after video ends) -->
+      <div id="wishes-ended-actions" class="wishes-video-overlay-actions" hidden>
+        <p class="wishes-overlay-heading">Every wish, just for you &#9825;</p>
+        <div class="wishes-buttons-row">
+          <button type="button" id="wishes-replay-btn" class="btn-coral">
+            Replay video &#9825;
+          </button>
+          <button type="button" id="wishes-back-btn" class="wishes-secondary-btn">
+            Back to birthday table
+          </button>
+        </div>
+      </div>
+
+      <!-- Graceful error fallback -->
+      <div id="wishes-error-actions" class="wishes-video-overlay-actions" hidden>
+        <p class="wishes-overlay-heading">Couldn't load the wishes video</p>
+        <p class="wishes-overlay-subtext">
+          Please check that <code>assets/wishes.mp4</code> is available and try again.
+        </p>
+        <div class="wishes-buttons-row">
+          <button type="button" id="wishes-retry-btn" class="btn-coral">
+            Retry
+          </button>
+          <button type="button" id="wishes-error-back-btn" class="wishes-secondary-btn">
+            Back to birthday table
           </button>
         </div>
       </div>
