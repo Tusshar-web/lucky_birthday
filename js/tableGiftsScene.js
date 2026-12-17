@@ -13,6 +13,7 @@ import { buildCakeSliceSVG } from './cakeArtwork.js';
 import { audioEngine } from './audioEngine.js';
 import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
 import { openWishesVideoScene } from './giftWishesVideo.js';
+import { initFinalCard } from './finalCardScene.js';
 
 function createGiftSlotElement(gift) {
   const slot = document.createElement('article');
@@ -176,13 +177,12 @@ export function enterTableGiftsScene({ reducedMotion }) {
     headingEl.textContent = PERSONALISATION.tableHeading || 'Twenty Looks Beautiful on You';
   }
 
+  // Final birthday letter lives inside the unlocked left-side table card
   if (PERSONALISATION.finalNote) {
     finalNoteTitleEl.textContent = PERSONALISATION.finalNoteTitle || 'A Final Birthday Note';
     finalNoteEl.textContent = PERSONALISATION.finalNote;
-    footerEl.hidden = false;
-  } else {
-    footerEl.hidden = true;
   }
+  footerEl.hidden = true;
 
   // Render matching cake slice on plate
   sliceContainer.innerHTML = buildCakeSliceSVG();
@@ -193,6 +193,8 @@ export function enterTableGiftsScene({ reducedMotion }) {
   // Build the 3 independent gift slots
   giftsGrid.innerHTML = '';
   const openState = new Map();
+
+  const finalCard = initFinalCard({ reducedMotion });
 
   const openedOnceSet = new Set();
   let bouquetActive = false;
@@ -216,6 +218,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     const launchBouquet = () => {
       if (bouquetActive || wishesVideoActive) return;
       bouquetActive = true;
+      finalCard.markGiftOpened(gift.id);
       cleanupBouquet = openBouquetScene({
         gift,
         reducedMotion,
@@ -231,6 +234,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     const launchWishesVideo = () => {
       if (wishesVideoActive || bouquetActive) return;
       wishesVideoActive = true;
+      finalCard.markGiftOpened(gift.id);
       if (playWishesBtn) {
         playWishesBtn.disabled = true;
       }
@@ -278,6 +282,12 @@ export function enterTableGiftsScene({ reducedMotion }) {
         );
       }
 
+      // Regular gift cards (e.g. Gift 3) count as opened once their reveal card opens;
+      // special scenes (bouquet, wishes video) count only when their scene actually opens.
+      if (!gift.specialScene) {
+        finalCard.markGiftOpened(gift.id);
+      }
+
       // Gift 1 transitions smoothly after box-open animation into the bouquet scene
       if (gift.specialScene === 'bouquet') {
         bouquetActive = true;
@@ -286,11 +296,6 @@ export function enterTableGiftsScene({ reducedMotion }) {
           bouquetActive = false;
           launchBouquet();
         }, reducedMotion ? 160 : 640);
-      }
-
-      // Transition to emotional piano/acoustic once all gifts have been opened
-      if (openedOnceSet.size === GIFTS_CONFIG.length && !footerEl.hidden && !finalMusicTriggered) {
-        finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
       }
     };
 
@@ -424,6 +429,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     if (bouquetTransitionTimer) clearTimeout(bouquetTransitionTimer);
     cleanupBouquet?.();
     cleanupWishesVideo?.();
+    finalCard.cleanup();
     if (finalMusicTimer) clearTimeout(finalMusicTimer);
     if (footerObserver) footerObserver.disconnect();
     if (pointerHandler) {

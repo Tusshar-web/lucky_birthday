@@ -38,18 +38,6 @@
   <ellipse cx="176" cy="148" rx="108" ry="44" fill="rgba(22, 12, 8, 0.44)"/>
   <ellipse cx="296" cy="120" rx="22" ry="8" fill="rgba(22, 12, 8, 0.36)"/>
 
-  <!-- Folded Cloth Napkin + Ribbon Ring (Left side) -->
-  <g transform="translate(24, 96) rotate(-5)">
-    <rect x="2" y="4" width="44" height="72" rx="4" fill="rgba(22, 12, 8, 0.28)"/>
-    <rect x="0" y="0" width="44" height="72" rx="4" fill="url(#napkinCloth)"/>
-    <!-- Subtle fabric crease fold -->
-    <line x1="22" y1="2" x2="22" y2="70" stroke="rgba(165, 92, 98, 0.28)" stroke-width="1.5"/>
-    <line x1="23.5" y1="2" x2="23.5" y2="70" stroke="rgba(255, 251, 241, 0.38)" stroke-width="1"/>
-    <!-- Decorative champagne-gold napkin ring -->
-    <rect x="-2" y="30" width="48" height="10" rx="4" fill="#FFF2D0" stroke="#C6A46A" stroke-width="1.2"/>
-    <ellipse cx="22" cy="35" rx="5" ry="3.5" fill="#E36A6A"/>
-  </g>
-
   <!-- Metallic Dinner Fork (Left of plate) -->
   <g transform="translate(76, 86)">
     <!-- Drop shadow -->

@@ -43,7 +43,8 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
 │   ├── scenes.css            # Scene layouts, 3D gift boxes, and responsive breakpoints
 │   ├── tableHeader.css       # Dinner-table pastel party header & photo strip styles
 │   ├── dinnerTable.css       # Physical tabletop, tablecloth, legs, props & 3D gifts
-│   └── giftWishesVideo.css   # Gift 2 wishes prompt card & full-viewport video styles
+│   ├── giftWishesVideo.css   # Gift 2 wishes prompt card & full-viewport video styles
+│   └── finalCard.css         # Reused left table card, date puzzle & unfolding note styles
 └── js/
     ├── gifts.config.js     # Personalisation, audio overrides, and gift configuration
     ├── audioEngine.js      # Scene-synced Web Audio music & sound effects engine
@@ -56,6 +57,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
     ├── bouquetScene.js       # Gift 1 Python-exported ASCII bouquet canvas player
     ├── giftWishesVideo.js    # Gift 2 wishes video player (assets/wishes.mp4)
     ├── giftMessagesService.js # Google Apps Script submission client for wish letter
+    ├── finalCardScene.js     # Unlocks existing left table card after 3 gifts & unfolds note
     ├── tableHeaderScene.js   # Dinner-table pastel header & left-to-right photo strip
     ├── tableGiftsScene.js  # Scene 3 & 4 dinner table parallax & independent gift logic
     └── main.js             # Experience state coordinator
@@ -94,7 +96,7 @@ Edit [`js/gifts.config.js`](js/gifts.config.js) without modifying any scene or a
 
 - `PERSONALISATION.recipientName` — Girlfriend's name (updates the dinner table heading).
 - `PERSONALISATION.birthdayDate` — Optional date shown above the table heading.
-- `PERSONALISATION.finalNote` — Closing birthday letter displayed beneath the table.
+- `PERSONALISATION.finalNote` — Closing birthday letter revealed inside the left-side table card once all three gifts have been opened and the card's date puzzle is solved.
 - `AUDIO_CONFIG.tracks` — Optional custom MP3/audio file paths per cue (`ambientSuspense`, `romantic`, `finalEmotional`). Leave empty to use the built-in Web Audio felt-piano, romantic instrumental, acoustic score, and SFX.
 - `TABLE_PHOTOS_CONFIG` — Memory-line photographs (`src`, `alt`, `caption`, `message`, `tiltDeg`) displayed along the scalloped swag path above the dinner table (`assets/table-photos/photo-01.jpg` through `photo-18.jpg`).
 - `REACTION_BACKEND_CONFIG.endpointUrl` — Your deployed Google Apps Script Web App URL for saving her birthday wish from the wish letter (`wishLetterScene.js`).

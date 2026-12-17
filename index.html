@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#000000">
   <title>Happy 20th Birthday</title>
 
-  <!-- Refined editorial display & clean sans-serif typography -->
+  <!-- Refined editorial display, handwritten letter & clean sans-serif typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Modular stylesheets -->
   <link rel="stylesheet" href="./css/tokens.css">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./css/tableHeader.css">
   <link rel="stylesheet" href="./css/dinnerTable.css">
   <link rel="stylesheet" href="./css/giftWishesVideo.css">
+  <link rel="stylesheet" href="./css/finalCard.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -366,10 +367,37 @@
               <span class="scatter-gold-dot gold-3"></span>
             </div>
 
-            <!-- Seated Place Setting: Dinner Plate, Cutlery, Napkin, Crystal Glass + Cake Slice -->
+            <!-- Seated Place Setting: Dinner Plate, Cutlery, Napkin/Card (Left), Crystal Glass + Cake Slice -->
             <div class="table-dining-centerpiece">
-              <div class="place-setting-prop" aria-hidden="true">
-                <img src="./assets/table-props/place-setting.svg" alt="" loading="lazy">
+              <div class="place-setting-prop">
+                <img src="./assets/table-props/place-setting.svg" alt="" aria-hidden="true" loading="lazy">
+                <button
+                  type="button"
+                  id="final-card-trigger"
+                  class="final-card-trigger is-locked"
+                  aria-disabled="true"
+                  aria-label="Birthday note card beside the cake — open all three gifts first to unlock"
+                >
+                  <span class="final-card-aura" aria-hidden="true"></span>
+                  <span class="final-card-sparkle" aria-hidden="true">&#9825;</span>
+                  <svg class="final-card-svg" viewBox="0 0 60 88" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="leftCardClothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFE4E8"/>
+                        <stop offset="55%" stop-color="#FFB2B2"/>
+                        <stop offset="100%" stop-color="#DC8D92"/>
+                      </linearGradient>
+                    </defs>
+                    <g transform="translate(6, 7) rotate(-5)">
+                      <rect x="2" y="4" width="44" height="72" rx="4" fill="rgba(22, 12, 8, 0.28)"/>
+                      <rect x="0" y="0" width="44" height="72" rx="4" fill="url(#leftCardClothGrad)"/>
+                      <line x1="22" y1="2" x2="22" y2="70" stroke="rgba(165, 92, 98, 0.28)" stroke-width="1.5"/>
+                      <line x1="23.5" y1="2" x2="23.5" y2="70" stroke="rgba(255, 251, 241, 0.38)" stroke-width="1"/>
+                      <rect x="-2" y="30" width="48" height="10" rx="4" fill="#FFF2D0" stroke="#C6A46A" stroke-width="1.2"/>
+                      <ellipse cx="22" cy="35" rx="5" ry="3.5" fill="#E36A6A"/>
+                    </g>
+                  </svg>
+                </button>
               </div>
 
               <div class="cake-slice-placing" aria-label="A slice of your three-layer strawberry birthday cake">
@@ -508,6 +536,137 @@
             Back to birthday table
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL TABLE CARD — DATE CHALLENGE POPUP
+         Shown when the unlocked left-side table card is clicked.
+         ========================================================= -->
+    <section
+      id="scene-card-challenge"
+      class="scene-card-challenge"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="card-challenge-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div id="card-challenge-modal" class="card-challenge-modal">
+        <button
+          type="button"
+          id="card-challenge-close-btn"
+          class="card-challenge-close"
+          aria-label="Close date puzzle"
+        >
+          &times;
+        </button>
+
+        <div class="card-challenge-seal" aria-hidden="true">&#9825;</div>
+        <h2 id="card-challenge-title" class="card-challenge-title">
+          Before you open this...
+        </h2>
+        <p class="card-challenge-hint">Hmmmmm Cyaaaaaa ho saktai??</p>
+
+        <form id="card-challenge-form" class="card-challenge-form" novalidate>
+          <div class="card-date-grid">
+            <label class="card-date-field">
+              <span class="card-date-label">Day</span>
+              <input
+                type="text"
+                id="card-date-day"
+                name="day"
+                inputmode="numeric"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="DD"
+                class="card-date-input"
+              >
+            </label>
+
+            <label class="card-date-field">
+              <span class="card-date-label">Month</span>
+              <input
+                type="text"
+                id="card-date-month"
+                name="month"
+                maxlength="16"
+                autocomplete="off"
+                placeholder="Month"
+                class="card-date-input"
+              >
+            </label>
+
+            <label class="card-date-field">
+              <span class="card-date-label">Year</span>
+              <input
+                type="text"
+                id="card-date-year"
+                name="year"
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="off"
+                placeholder="YYYY"
+                class="card-date-input"
+              >
+            </label>
+          </div>
+
+          <p
+            id="card-challenge-error"
+            class="card-challenge-error"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <button type="submit" id="card-challenge-submit-btn" class="card-challenge-submit">
+            Open the Card &#9825;
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL SURPRISE — UNFOLDED LEFT TABLE CARD MESSAGE
+         Expands out of the existing card beside the cake.
+         ========================================================= -->
+    <section
+      id="scene-final-card"
+      class="scene-final-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="final-card-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div id="final-card-stage" class="final-card-stage">
+        <div id="final-card-cover-flap" class="final-card-cover-flap" aria-hidden="true">
+          <div class="cover-flap-band">
+            <span class="cover-flap-seal">&#9825;</span>
+          </div>
+        </div>
+
+        <article class="final-card-paper">
+          <div id="final-card-content" class="final-card-content">
+            <div class="final-card-floral-accent" aria-hidden="true">
+              <svg viewBox="0 0 120 28" width="108" height="26" focusable="false">
+                <path d="M8 14 C24 14 34 6 48 14 C34 22 24 14 8 14 Z" fill="none" stroke="#C6A46A" stroke-width="1.2" opacity="0.72"/>
+                <path d="M112 14 C96 14 86 6 72 14 C86 22 96 14 112 14 Z" fill="none" stroke="#C6A46A" stroke-width="1.2" opacity="0.72"/>
+                <circle cx="60" cy="14" r="9" fill="#FFE4E8" stroke="#E36A6A" stroke-width="1.1"/>
+                <path d="M60 18.2 C57.2 15.8 55.5 14.1 55.5 12.2 C55.5 10.9 56.6 9.9 57.8 9.9 C58.7 9.9 59.5 10.4 60 11.2 C60.5 10.4 61.3 9.9 62.2 9.9 C63.4 9.9 64.5 10.9 64.5 12.2 C64.5 14.1 62.8 15.8 60 18.2 Z" fill="#E36A6A"/>
+              </svg>
+            </div>
+            <p class="final-card-eyebrow">For Your 20th Birthday</p>
+            <h2 id="final-card-title" class="final-card-title">A Final Birthday Note</h2>
+            <div class="final-card-divider" aria-hidden="true"></div>
+            <p id="final-card-body" class="final-card-body"></p>
+            <p id="final-card-signature" class="final-card-signature"></p>
+            <button type="button" id="final-card-close-btn" class="final-card-close-btn">
+              Close Card &#9825;
+            </button>
+          </div>
+        </article>
       </div>
     </section>
 
