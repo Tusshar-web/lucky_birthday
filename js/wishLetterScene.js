@@ -5,12 +5,13 @@
  * Runs immediately after Scene 1 (19 -> 20) and hands off seamlessly into the
  * existing Scene 2 (enterCandleScene).
  *
- * Privacy guarantee: The wish text exists strictly in local memory during this
- * interaction and is never transmitted, logged, or persisted.
+ * Submits the written birthday wish once via giftMessagesService.js when the
+ * user clicks "That's all ♡", without blocking the folding or cake transitions.
  * ============================================================================
  */
 
 import { audioEngine } from './audioEngine.js';
+import { createSubmissionId, submitGiftReaction } from './giftMessagesService.js';
 
 const PARTICLE_PALETTE = ['#FFFBF1', '#FFF2D0', '#FFB2B2'];
 
@@ -190,6 +191,7 @@ export function enterWishLetterScene({ reducedMotion, onComplete }) {
   let destroyed = false;
   let submitting = false;
   let wishInMemory = '';
+  const wishSubmissionId = createSubmissionId('wish');
 
   const particles = new WishParticleField(particlesCanvas);
 
@@ -325,6 +327,14 @@ export function enterWishLetterScene({ reducedMotion, onComplete }) {
 
     submitting = true;
     wishInMemory = trimmed;
+
+    // Send the birthday wish to the configured Google Apps Script endpoint in the background
+    submitGiftReaction({
+      giftType: 'Birthday Wish',
+      giftName: 'Wish Letter',
+      message: trimmed,
+      submissionId: wishSubmissionId
+    }).catch(() => {});
 
     // Step 3.1: Disable further editing & dismiss keyboard cleanly
     textarea.blur();

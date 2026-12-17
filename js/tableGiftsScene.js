@@ -8,84 +8,11 @@
  * ============================================================================
  */
 
-import { GIFTS_CONFIG, PERSONALISATION, REACTION_BACKEND_CONFIG } from './gifts.config.js';
+import { GIFTS_CONFIG, PERSONALISATION } from './gifts.config.js';
 import { buildCakeSliceSVG } from './cakeArtwork.js';
 import { audioEngine } from './audioEngine.js';
 import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
 import { openWishesVideoScene } from './giftWishesVideo.js';
-import { createSubmissionId, submitGiftReaction } from './giftMessagesService.js';
-
-/**
- * Attaches loading, success, error, and duplicate-prevention logic to any
- * gift reaction or final message form.
- */
-function wireReactionForm({ textarea, sendBtn, statusEl, giftType, giftName }) {
-  let submissionId = createSubmissionId(giftType.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-  let isSending = false;
-  let lastSentMessage = '';
-
-  const defaultBtnText = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
-
-  const setStatus = (text, stateClass = '') => {
-    statusEl.textContent = text;
-    statusEl.className = `gift-reaction-status${stateClass ? ` ${stateClass}` : ''}`;
-  };
-
-  textarea.addEventListener('click', (e) => e.stopPropagation());
-  textarea.addEventListener('input', () => {
-    const trimmed = textarea.value.trim();
-    if (lastSentMessage && trimmed !== lastSentMessage) {
-      lastSentMessage = '';
-      submissionId = createSubmissionId(giftType.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-      sendBtn.disabled = false;
-      sendBtn.textContent = defaultBtnText;
-      setStatus('');
-    } else if (!lastSentMessage && statusEl.classList.contains('is-error')) {
-      setStatus('');
-    }
-  });
-
-  sendBtn.addEventListener('click', async (e) => {
-    e.stopPropagation();
-    if (isSending) return;
-
-    const clean = textarea.value.trim();
-    if (!clean) {
-      setStatus('Write a little note first if you want to send one.', 'is-error');
-      textarea.focus();
-      return;
-    }
-
-    if (lastSentMessage && clean === lastSentMessage) {
-      return;
-    }
-
-    isSending = true;
-    sendBtn.disabled = true;
-    sendBtn.textContent = 'Sending...';
-    setStatus('Sending your message...', 'is-loading');
-
-    const result = await submitGiftReaction({
-      giftType,
-      giftName,
-      message: clean,
-      submissionId
-    });
-
-    isSending = false;
-
-    if (result.ok) {
-      lastSentMessage = clean;
-      sendBtn.disabled = true;
-      sendBtn.textContent = 'Sent ♡';
-      setStatus('Message sent! Thank you ♡', 'is-success');
-    } else {
-      sendBtn.disabled = false;
-      sendBtn.textContent = defaultBtnText;
-      setStatus(result.error || 'Could not send message. Please try again.', 'is-error');
-    }
-  });
-}
 
 function createGiftSlotElement(gift) {
   const slot = document.createElement('article');
@@ -174,46 +101,6 @@ function createGiftSlotElement(gift) {
   message.textContent = gift.message;
   revealCard.appendChild(message);
 
-  // Optional reaction submission box inside each opened gift card
-  const reactionBox = document.createElement('div');
-  reactionBox.className = 'gift-reaction-box';
-
-  const reactionPrompt = document.createElement('label');
-  reactionPrompt.className = 'gift-reaction-prompt';
-  reactionPrompt.setAttribute('for', `reaction-input-${gift.id}`);
-  reactionPrompt.textContent = REACTION_BACKEND_CONFIG?.reactionPrompt || 'Now tell me what you think! ♡';
-
-  const reactionTextarea = document.createElement('textarea');
-  reactionTextarea.id = `reaction-input-${gift.id}`;
-  reactionTextarea.className = 'gift-reaction-textarea';
-  reactionTextarea.rows = 2;
-  reactionTextarea.maxLength = 1000;
-  reactionTextarea.placeholder = 'Write your reaction or note...';
-
-  const reactionSendBtn = document.createElement('button');
-  reactionSendBtn.type = 'button';
-  reactionSendBtn.className = 'gift-reaction-send-btn';
-  reactionSendBtn.textContent = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
-
-  const reactionStatus = document.createElement('p');
-  reactionStatus.className = 'gift-reaction-status';
-  reactionStatus.setAttribute('role', 'status');
-  reactionStatus.setAttribute('aria-live', 'polite');
-
-  reactionBox.appendChild(reactionPrompt);
-  reactionBox.appendChild(reactionTextarea);
-  reactionBox.appendChild(reactionSendBtn);
-  reactionBox.appendChild(reactionStatus);
-  revealCard.appendChild(reactionBox);
-
-  wireReactionForm({
-    textarea: reactionTextarea,
-    sendBtn: reactionSendBtn,
-    statusEl: reactionStatus,
-    giftType: gift.label,
-    giftName: gift.title
-  });
-
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'gift-card-close';
@@ -264,34 +151,6 @@ export function enterTableGiftsScene({ reducedMotion }) {
   const footerEl = document.getElementById('table-footer');
   const finalNoteTitleEl = document.getElementById('final-note-title');
   const finalNoteEl = document.getElementById('final-note-text');
-  const finalReactionSection = document.getElementById('final-reaction-section');
-  const finalReactionTitle = document.getElementById('final-reaction-title');
-  const finalReactionSubtitle = document.getElementById('final-reaction-subtitle');
-  const finalReactionTextarea = document.getElementById('final-reaction-textarea');
-  const finalReactionSendBtn = document.getElementById('final-reaction-send-btn');
-  const finalReactionStatus = document.getElementById('final-reaction-status');
-
-  if (finalReactionSection && finalReactionTextarea && finalReactionSendBtn && finalReactionStatus) {
-    finalReactionSection.hidden = true;
-    if (finalReactionTitle) {
-      finalReactionTitle.textContent =
-        REACTION_BACKEND_CONFIG?.reactionPrompt || 'Now tell me what you think! ♡';
-    }
-    if (finalReactionSubtitle) {
-      finalReactionSubtitle.textContent =
-        REACTION_BACKEND_CONFIG?.finalReactionSubtitle ||
-        'You opened all three gifts — leave a final birthday message whenever you want.';
-    }
-    finalReactionSendBtn.textContent = REACTION_BACKEND_CONFIG?.sendButtonLabel || 'Send to me ♡';
-
-    wireReactionForm({
-      textarea: finalReactionTextarea,
-      sendBtn: finalReactionSendBtn,
-      statusEl: finalReactionStatus,
-      giftType: 'Final Message',
-      giftName: 'After All Three Gifts'
-    });
-  }
 
   // Dinner table: romantic instrumental continues smoothly at normal listening level
   audioEngine.setMusicCue('romantic', { fadeSeconds: 1.5 });
@@ -429,21 +288,9 @@ export function enterTableGiftsScene({ reducedMotion }) {
         }, reducedMotion ? 160 : 640);
       }
 
-      // Reveal final optional reaction section & emotional music once all 3 gifts have opened
-      if (openedOnceSet.size === GIFTS_CONFIG.length) {
-        if (finalReactionSection && finalReactionSection.hidden) {
-          finalReactionSection.hidden = false;
-          if (typeof window.gsap !== 'undefined' && !reducedMotion) {
-            window.gsap.fromTo(
-              finalReactionSection,
-              { opacity: 0, y: 18 },
-              { opacity: 1, y: 0, duration: 0.75, delay: 0.35, ease: 'power2.out' }
-            );
-          }
-        }
-        if (!footerEl.hidden && !finalMusicTriggered) {
-          finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
-        }
+      // Transition to emotional piano/acoustic once all gifts have been opened
+      if (openedOnceSet.size === GIFTS_CONFIG.length && !footerEl.hidden && !finalMusicTriggered) {
+        finalMusicTimer = window.setTimeout(triggerFinalEmotionalMusic, 1100);
       }
     };
 

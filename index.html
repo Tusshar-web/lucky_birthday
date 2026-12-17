@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="./css/tableHeader.css">
   <link rel="stylesheet" href="./css/dinnerTable.css">
   <link rel="stylesheet" href="./css/giftWishesVideo.css">
-  <link rel="stylesheet" href="./css/giftReactions.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -404,32 +403,6 @@
             <div class="table-floor-shadow"></div>
           </div>
         </div>
-
-        <!-- Optional Final Message Submission (shown after all 3 gifts are opened) -->
-        <section
-          id="final-reaction-section"
-          class="final-reaction-section"
-          aria-label="Send a final birthday message"
-          hidden
-        >
-          <div class="final-reaction-card">
-            <span class="final-reaction-eyebrow">All Gifts Opened</span>
-            <h2 class="final-reaction-title" id="final-reaction-title">Now tell me what you think! &#9825;</h2>
-            <p class="final-reaction-subtitle" id="final-reaction-subtitle"></p>
-            <textarea
-              id="final-reaction-textarea"
-              class="gift-reaction-textarea"
-              rows="3"
-              maxlength="1000"
-              placeholder="Write your birthday thoughts or message here..."
-              aria-label="Write your final birthday message"
-            ></textarea>
-            <button type="button" id="final-reaction-send-btn" class="gift-reaction-send-btn">
-              Send to me &#9825;
-            </button>
-            <p id="final-reaction-status" class="gift-reaction-status" role="status" aria-live="polite"></p>
-          </div>
-        </section>
 
         <!-- Final personalized birthday message (triggers emotional piano/acoustic score) -->
         <footer class="table-footer" id="table-footer" hidden>

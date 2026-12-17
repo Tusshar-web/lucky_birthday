@@ -43,8 +43,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
 │   ├── scenes.css            # Scene layouts, 3D gift boxes, and responsive breakpoints
 │   ├── tableHeader.css       # Dinner-table pastel party header & photo strip styles
 │   ├── dinnerTable.css       # Physical tabletop, tablecloth, legs, props & 3D gifts
-│   ├── giftWishesVideo.css   # Gift 2 wishes prompt card & full-viewport video styles
-│   └── giftReactions.css     # Per-gift & final reaction submission card styles
+│   └── giftWishesVideo.css   # Gift 2 wishes prompt card & full-viewport video styles
 └── js/
     ├── gifts.config.js     # Personalisation, audio overrides, and gift configuration
     ├── audioEngine.js      # Scene-synced Web Audio music & sound effects engine
@@ -56,7 +55,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
     ├── surpriseVideoScene.js # Blackout -> pop.mp3 -> full-screen song.mp4 playback
     ├── bouquetScene.js       # Gift 1 Python-exported ASCII bouquet canvas player
     ├── giftWishesVideo.js    # Gift 2 wishes video player (assets/wishes.mp4)
-    ├── giftMessagesService.js # Google Apps Script reaction submission client
+    ├── giftMessagesService.js # Google Apps Script submission client for wish letter
     ├── tableHeaderScene.js   # Dinner-table pastel header & left-to-right photo strip
     ├── tableGiftsScene.js  # Scene 3 & 4 dinner table parallax & independent gift logic
     └── main.js             # Experience state coordinator
@@ -98,10 +97,10 @@ Edit [`js/gifts.config.js`](js/gifts.config.js) without modifying any scene or a
 - `PERSONALISATION.finalNote` — Closing birthday letter displayed beneath the table.
 - `AUDIO_CONFIG.tracks` — Optional custom MP3/audio file paths per cue (`ambientSuspense`, `romantic`, `finalEmotional`). Leave empty to use the built-in Web Audio felt-piano, romantic instrumental, acoustic score, and SFX.
 - `TABLE_PHOTOS_CONFIG` — Memory-line photographs (`src`, `alt`, `caption`, `message`, `tiltDeg`) displayed along the scalloped swag path above the dinner table (`assets/table-photos/photo-01.jpg` through `photo-18.jpg`).
-- `REACTION_BACKEND_CONFIG.endpointUrl` — Your deployed Google Apps Script Web App URL for saving her gift reactions & final message.
+- `REACTION_BACKEND_CONFIG.endpointUrl` — Your deployed Google Apps Script Web App URL for saving her birthday wish from the wish letter (`wishLetterScene.js`).
 - `GIFTS_CONFIG` — Array of the 3 gifts (`id`, `label`, `title`, `message`, optional `image` path, `imageAlt`, and wrapping `theme`). Gift images are lazy-loaded only when a box is opened.
 
-## Google Sheets & Apps Script Backend (Gift Reactions)
+## Google Sheets & Apps Script Backend (Birthday Wish Letter)
 
 1. Create a Google Sheet, open **Extensions → Apps Script**, and paste the contents of [`Code.gs`](Code.gs).
 2. Optionally set `CONFIG.NOTIFY_EMAIL` inside `Code.gs` for email alerts.

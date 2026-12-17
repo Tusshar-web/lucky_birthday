@@ -195,15 +195,12 @@ export const WISHES_VIDEO_CONFIG = {
 };
 
 /**
- * Google Apps Script Web App endpoint for saving gift reactions & final notes.
+ * Google Apps Script Web App endpoint for saving the wish written in the wish letter.
  * Paste ONLY your deployed Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
  * into endpointUrl below. Do not put any API keys or private credentials here.
  */
 export const REACTION_BACKEND_CONFIG = {
-  endpointUrl: '',
-  reactionPrompt: 'Now tell me what you think! ♡',
-  sendButtonLabel: 'Send to me ♡',
-  finalReactionSubtitle: 'You opened all three gifts — leave a final birthday message whenever you want.'
+  endpointUrl: 'https://script.google.com/macros/s/AKfycbzD3ANeFHDEmU1luwuV_OsiFAfw7lY4o9Mywt3tdMtR6I4q4_274WtRZtuoAFaGLppRzA/exec'
 };
 
 /**

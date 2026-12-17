@@ -85,6 +85,7 @@ export async function submitGiftReaction({ giftType, giftName, message, submissi
       },
       body: JSON.stringify(payload),
       redirect: 'follow',
+      keepalive: true,
       signal: controller ? controller.signal : undefined
     });
 
