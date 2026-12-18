@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Kiss scene — standalone test</title>
+<link rel="stylesheet" href="css/kissScene.css">
+<style>
+  html,body{margin:0;background:#0e0a05;color:#ffe9a0;font:16px system-ui,sans-serif}
+  .spacer{height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+</style>
+</head>
+<body>
+  <div class="spacer"><p>Scroll down &#8595;<br>(stand-in for your previous birthday scene)</p></div>
+  <section id="kiss-scene"></section>
+  <div class="spacer"><p>Scene exit — audio stops, animation loop stops.<br>Scroll back up to replay.</p></div>
+  <script src="js/kissScene.js"></script>
+  <script>KissScene.init({ element: '#kiss-scene', audioSrc: 'assets/kiss-scene-audio.mp3' });</script>
+</body>
+</html>

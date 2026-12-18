@@ -160,7 +160,7 @@
     var lastT = 0, elapsed = 0, firstFrame = true, endedAt = -1;
     var quality = 1, maxP = 9000, frameAvg = 16.7, frameCount = 0, bloomOn = cfg.bloom;
     var P = [], free = [], rockets = [], schedule = [], schedIdx = 0;
-    var stars = [], buildingsNear = [], beacons = [];
+    var stars = [], buildingsNear = [], beacons = [], litWindows = [];
     var lastBg = 0, lastBlink = -1, resizeRaf = 0, timers = [], frameNo = 0;
 
     /* ---------- DOM ---------- */
@@ -316,6 +316,7 @@
       var winStep = Math.max(6, Math.min(9, W / 150));
       var wins = ['#ffcf70', '#f6a93b', '#ffdf9a', '#ff9f43', '#ffe3a8'];
       buildingsNear = [];
+      litWindows = [];
 
       function layer(fill, hMin, hMax, litProb, widthMul, near) {
         var x = -10;
@@ -348,6 +349,15 @@
                 g.fillRect(wx - 1.2, wy - 1.2, winStep * 0.32 + 2.4, winStep * 0.46 + 2.4);
                 g.globalAlpha = al;
                 g.fillRect(wx, wy, winStep * 0.32, winStep * 0.46);
+                if (near) {
+                  litWindows.push({
+                    x: wx,
+                    y: wy,
+                    w: winStep * 0.32,
+                    h: winStep * 0.46,
+                    color: col
+                  });
+                }
                 g.fillStyle = fill;
               }
             }
@@ -740,10 +750,52 @@
       }
     }
 
+    function getFeaturedWindow() {
+      if (!litWindows.length) {
+        return {
+          x: W * 0.5 - 3,
+          y: H * 0.91,
+          w: 6,
+          h: 8,
+          cx: W * 0.5,
+          cy: H * 0.91 + 4,
+          color: '#ffdf9a',
+          viewportW: W,
+          viewportH: H
+        };
+      }
+      var candidates = litWindows.filter(function (win) {
+        var cx = win.x + win.w * 0.5;
+        return cx >= W * 0.25 && cx <= W * 0.75 && win.y + win.h < H - 10;
+      });
+      var pool = candidates.length ? candidates : litWindows;
+      // Pick the highest (most prominent) window near center
+      var best = pool[0];
+      for (var i = 1; i < pool.length; i++) {
+        var cur = pool[i];
+        var curScore = (H - cur.y) - Math.abs((cur.x + cur.w * 0.5) - W * 0.52) * 0.18;
+        var bestScore = (H - best.y) - Math.abs((best.x + best.w * 0.5) - W * 0.52) * 0.18;
+        if (curScore > bestScore) best = cur;
+      }
+      return {
+        x: best.x,
+        y: best.y,
+        w: best.w,
+        h: best.h,
+        cx: best.x + best.w * 0.5,
+        cy: best.y + best.h * 0.5,
+        color: best.color,
+        viewportW: W,
+        viewportH: H
+      };
+    }
+
     var api = {
       start: start,
       stop: stop,
-      isRunning: function () { return running; }
+      isRunning: function () { return running; },
+      getFeaturedWindow: getFeaturedWindow,
+      getSceneElement: function () { return el; }
     };
     return api;
   }
@@ -764,6 +816,8 @@
     },
     destroy: function () { this.stop({ immediate: true }); },
     isRunning: function () { return !!current && current.isRunning(); },
+    getFeaturedWindow: function () { return current ? current.getFeaturedWindow() : null; },
+    getSceneElement: function () { return current ? current.getSceneElement() : null; },
     create: createScene
   };
 });

@@ -10,7 +10,7 @@
 
 let activeCleanup = null;
 
-export function openGardenScene({ gift, reducedMotion, onReturn }) {
+export function openGardenScene({ gift, reducedMotion, onReturn, onOpenFireworks }) {
   if (activeCleanup) {
     return activeCleanup;
   }
@@ -59,7 +59,7 @@ export function openGardenScene({ gift, reducedMotion, onReturn }) {
 
   const cleanupListeners = () => {
     iframeEl.removeEventListener('load', handleLoad);
-    backBtn.removeEventListener('click', handleReturn);
+    backBtn.removeEventListener('click', handleBackClick);
     window.removeEventListener('keydown', handleKeyDown);
     window.removeEventListener('message', handleMessage);
   };
@@ -81,7 +81,7 @@ export function openGardenScene({ gift, reducedMotion, onReturn }) {
     }
   };
 
-  const handleReturn = () => {
+  const handleReturn = (afterClose) => {
     if (closed) return;
     closed = true;
     cleanupListeners();
@@ -99,7 +99,11 @@ export function openGardenScene({ gift, reducedMotion, onReturn }) {
       if (soundToggleBtn) {
         soundToggleBtn.hidden = soundWasHidden;
       }
-      onReturn?.();
+      if (typeof afterClose === 'function') {
+        afterClose();
+      } else {
+        onReturn?.();
+      }
     };
 
     if (typeof window.gsap !== 'undefined' && !reducedMotion) {
@@ -124,11 +128,15 @@ export function openGardenScene({ gift, reducedMotion, onReturn }) {
     if (event.source !== iframeEl.contentWindow) return;
     if (event.data?.type === 'lucky-garden-return') {
       handleReturn();
+    } else if (event.data?.type === 'lucky-garden-fireworks') {
+      handleReturn(onOpenFireworks);
     }
   };
 
+  const handleBackClick = () => handleReturn();
+
   iframeEl.addEventListener('load', handleLoad);
-  backBtn.addEventListener('click', handleReturn);
+  backBtn.addEventListener('click', handleBackClick);
   window.addEventListener('keydown', handleKeyDown);
   window.addEventListener('message', handleMessage);
 

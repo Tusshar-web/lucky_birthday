@@ -14,6 +14,7 @@ import { audioEngine } from './audioEngine.js';
 import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
 import { openWishesVideoScene } from './giftWishesVideo.js';
 import { openGardenScene } from './gardenScene.js';
+import { startTransition as startFireworksKissTransition } from './fireworksToKissTransition.js';
 import { initFinalCard } from './finalCardScene.js';
 
 function createGiftSlotElement(gift) {
@@ -213,6 +214,8 @@ export function enterTableGiftsScene({ reducedMotion }) {
   let gardenActive = false;
   let gardenTransitionTimer = null;
   let cleanupGarden = null;
+  let fireworksKissActive = false;
+  let cleanupFireworksKiss = null;
 
   GIFTS_CONFIG.forEach((gift, giftIndex) => {
     openState.set(gift.id, false);
@@ -263,8 +266,23 @@ export function enterTableGiftsScene({ reducedMotion }) {
       });
     };
 
+    const launchFireworksKiss = () => {
+      if (fireworksKissActive || bouquetActive || wishesVideoActive || gardenActive) return;
+      fireworksKissActive = true;
+      cleanupFireworksKiss = startFireworksKissTransition({
+        reducedMotion,
+        onReturn: () => {
+          fireworksKissActive = false;
+          cleanupFireworksKiss = null;
+          document.body.className = 'state-scene-3';
+          audioEngine.setMusicCue('romantic', { fadeSeconds: 1.4 });
+          triggerBtn.focus();
+        }
+      });
+    };
+
     const launchGarden = () => {
-      if (gardenActive || bouquetActive || wishesVideoActive) return;
+      if (gardenActive || bouquetActive || wishesVideoActive || fireworksKissActive) return;
       gardenActive = true;
       finalCard.markGiftOpened(gift.id);
       cleanupGarden = openGardenScene({
@@ -275,6 +293,11 @@ export function enterTableGiftsScene({ reducedMotion }) {
           cleanupGarden = null;
           document.body.className = 'state-scene-3';
           triggerBtn.focus();
+        },
+        onOpenFireworks: () => {
+          gardenActive = false;
+          cleanupGarden = null;
+          launchFireworksKiss();
         }
       });
     };
@@ -474,6 +497,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     cleanupBouquet?.();
     cleanupWishesVideo?.();
     cleanupGarden?.();
+    cleanupFireworksKiss?.();
     finalCard.cleanup();
     if (finalMusicTimer) clearTimeout(finalMusicTimer);
     if (footerObserver) footerObserver.disconnect();

@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="./css/dinnerTable.css">
   <link rel="stylesheet" href="./css/giftWishesVideo.css">
   <link rel="stylesheet" href="./css/finalCard.css">
+  <link rel="stylesheet" href="./fireworksScene.css">
+  <link rel="stylesheet" href="./kissScene.css">
+  <link rel="stylesheet" href="./css/fireworksToKissTransition.css">
 </head>
 <body class="state-scene-1">
   <main id="experience-root">
@@ -566,6 +569,44 @@
     </section>
 
     <!-- =========================================================
+         FIREWORKS -> GOLDEN WINDOW -> THE KISS TRANSITION
+         Bridges the city-skyline fireworks finale into Klimt's
+         golden ASCII "The Kiss" scene through a real window zoom.
+         ========================================================= -->
+    <section
+      id="scene-fireworks-kiss"
+      class="scene-fireworks-kiss"
+      aria-label="Fireworks and The Kiss celebration"
+      aria-hidden="true"
+      hidden
+    >
+      <div id="fw-camera-stage" class="fw-camera-stage">
+        <div id="fw-mount" class="fw-mount"></div>
+        <div id="fw-city-dim" class="fw-city-dim" aria-hidden="true"></div>
+        <div id="fw-featured-window" class="fw-featured-window" aria-hidden="true"></div>
+      </div>
+
+      <div id="fw-kiss-invite-wrap" class="fw-kiss-invite-wrap" hidden>
+        <button type="button" id="fw-kiss-invite-btn" class="fw-kiss-invite-btn">
+          Wanna see more?
+        </button>
+      </div>
+
+      <section id="kiss-scene" class="fw-kiss-host" hidden></section>
+
+      <div id="fw-kiss-bloom" class="fw-kiss-bloom" aria-hidden="true"></div>
+
+      <div id="fw-kiss-controls" class="fw-kiss-controls" hidden>
+        <button type="button" id="fw-kiss-replay-btn" class="fw-kiss-ctrl-btn">
+          Replay
+        </button>
+        <button type="button" id="fw-kiss-back-btn" class="fw-kiss-ctrl-btn">
+          Go back to the table
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
          FINAL TABLE CARD — DATE CHALLENGE POPUP
          Shown when the unlocked left-side table card is clicked.
          ========================================================= -->
@@ -714,6 +755,10 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in JS if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Fireworks & Kiss scene modules -->
+  <script src="./fireworksScene.js"></script>
+  <script src="./kissScene.js"></script>
 
   <!-- Modular application entry point -->
   <script type="module" src="./js/main.js"></script>

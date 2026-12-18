@@ -261,7 +261,7 @@ $('replay').onclick=()=>{T=0;$('nav').hidden=true;};
 const NEXT_URL='fireworks.html';
 if(window.parent!==window){$('next').textContent='Back to dinner table ♡';}
 $('next').onclick=()=>{if(window.parent!==window){window.parent.postMessage({type:'lucky-garden-return'},'*');return;}location.href=NEXT_URL;};
-$('more').onclick=()=>{location.href='demo.html';};
+$('more').onclick=()=>{if(window.parent!==window){window.parent.postMessage({type:'lucky-garden-fireworks'},'*');return;}location.href='demo.html';};
 $('sb').onclick=()=>{running=true;$('start').classList.add('gone');};
 {const t0=+new URLSearchParams(location.search).get('t');if(t0){T=t0;running=true;$('start').classList.add('gone');}}
 size();requestAnimationFrame(frame);

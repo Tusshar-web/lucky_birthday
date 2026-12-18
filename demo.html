@@ -3,84 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fireworks scene demo</title>
+<title>Fireworks &amp; The Kiss — Cinematic Transition Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fireworksScene.css">
+<link rel="stylesheet" href="kissScene.css">
+<link rel="stylesheet" href="css/fireworksToKissTransition.css">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; font-family: system-ui, sans-serif; }
-  .controls { position: fixed; z-index: 2000; top: 12px; left: 12px; display: flex; gap: 8px; }
-  .end-actions {
-    position: fixed;
-    z-index: 2000;
-    right: max(14px, env(safe-area-inset-right, 14px));
-    bottom: max(14px, env(safe-area-inset-bottom, 14px));
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 10px;
-    max-width: calc(100vw - 28px);
-  }
-  .end-actions[hidden] { display: none; }
-  button {
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid #ffffff55;
-    background: rgba(8, 10, 22, 0.72);
-    color: #fff;
-    font-size: 14px;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-  button:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: #ffffff99;
-    transform: translateY(-1px);
-  }
+  html, body { margin: 0; height: 100%; background: #02030a; font-family: system-ui, sans-serif; }
 </style>
 </head>
 <body>
-  <div class="controls">
-    <button id="go">Start</button>
-    <button id="no">Stop</button>
-  </div>
+  <section
+    id="scene-fireworks-kiss"
+    class="scene-fireworks-kiss"
+    aria-label="Fireworks and The Kiss celebration"
+  >
+    <div id="fw-camera-stage" class="fw-camera-stage">
+      <div id="fw-mount" class="fw-mount"></div>
+      <div id="fw-city-dim" class="fw-city-dim" aria-hidden="true"></div>
+      <div id="fw-featured-window" class="fw-featured-window" aria-hidden="true"></div>
+    </div>
 
-  <div id="end-actions" class="end-actions" hidden>
-    <button id="fw-replay">Replay</button>
-    <button id="fw-more">Wanna see more</button>
-    <button id="fw-back">Go back to the table</button>
-  </div>
+    <div id="fw-kiss-invite-wrap" class="fw-kiss-invite-wrap" hidden>
+      <button type="button" id="fw-kiss-invite-btn" class="fw-kiss-invite-btn">
+        Wanna see more?
+      </button>
+    </div>
 
-  <script src="fireworksScene.js"></script>
-  <script>
-    var endActions = document.getElementById('end-actions');
+    <section id="kiss-scene" class="fw-kiss-host" hidden></section>
 
-    function startShow() {
-      endActions.hidden = true;
-      FireworksScene.start({
-        onEnd: function () {
-          endActions.hidden = false;
+    <div id="fw-kiss-bloom" class="fw-kiss-bloom" aria-hidden="true"></div>
+
+    <div id="fw-kiss-controls" class="fw-kiss-controls" hidden>
+      <button type="button" id="fw-kiss-replay-btn" class="fw-kiss-ctrl-btn">
+        Replay
+      </button>
+      <button type="button" id="fw-kiss-back-btn" class="fw-kiss-ctrl-btn">
+        Go back to the table
+      </button>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="./fireworksScene.js"></script>
+  <script src="./kissScene.js"></script>
+  <script type="module">
+    import { startTransition } from './js/fireworksToKissTransition.js';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    startTransition({
+      reducedMotion,
+      onReturn: () => {
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: 'lucky-garden-return' }, '*');
+        } else {
+          location.href = 'index.html';
         }
-      });
-    }
-
-    document.getElementById('go').onclick = startShow;
-    document.getElementById('no').onclick = function () {
-      FireworksScene.stop();
-    };
-
-    document.getElementById('fw-replay').onclick = startShow;
-    document.getElementById('fw-more').onclick = function () {
-      location.href = 'lucky_garden.html';
-    };
-    document.getElementById('fw-back').onclick = function () {
-      if (window.parent !== window) {
-        window.parent.postMessage({ type: 'lucky-garden-return' }, '*');
-      } else {
-        location.href = 'index.html';
       }
-    };
-
-    startShow();
+    });
   </script>
 </body>
 </html>
