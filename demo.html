@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fireworks scene demo</title>
+<link rel="stylesheet" href="fireworksScene.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; font-family: system-ui, sans-serif; }
+  .controls { position: fixed; z-index: 2000; top: 12px; left: 12px; display: flex; gap: 8px; }
+  .end-actions {
+    position: fixed;
+    z-index: 2000;
+    right: max(14px, env(safe-area-inset-right, 14px));
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    max-width: calc(100vw - 28px);
+  }
+  .end-actions[hidden] { display: none; }
+  button {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #ffffff55;
+    background: rgba(8, 10, 22, 0.72);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  button:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff99;
+    transform: translateY(-1px);
+  }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <button id="go">Start</button>
+    <button id="no">Stop</button>
+  </div>
+
+  <div id="end-actions" class="end-actions" hidden>
+    <button id="fw-replay">Replay</button>
+    <button id="fw-more">Wanna see more</button>
+    <button id="fw-back">Go back to the table</button>
+  </div>
+
+  <script src="fireworksScene.js"></script>
+  <script>
+    var endActions = document.getElementById('end-actions');
+
+    function startShow() {
+      endActions.hidden = true;
+      FireworksScene.start({
+        onEnd: function () {
+          endActions.hidden = false;
+        }
+      });
+    }
+
+    document.getElementById('go').onclick = startShow;
+    document.getElementById('no').onclick = function () {
+      FireworksScene.stop();
+    };
+
+    document.getElementById('fw-replay').onclick = startShow;
+    document.getElementById('fw-more').onclick = function () {
+      location.href = 'lucky_garden.html';
+    };
+    document.getElementById('fw-back').onclick = function () {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'lucky-garden-return' }, '*');
+      } else {
+        location.href = 'index.html';
+      }
+    };
+
+    startShow();
+  </script>
+</body>
+</html>

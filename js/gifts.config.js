@@ -239,10 +239,13 @@ export const GIFTS_CONFIG = [
   {
     id: 'gift-3',
     label: 'Gift 3',
-    title: 'SURPRISE 3',
-    message: 'Placeholder for Gift 3 — replace this message in js/gifts.config.js with your personal surprise.',
+    title: 'Her Garden',
+    message: 'A meadow grown just for your twentieth birthday — walk through until the fireflies spell your name.',
+    sceneUrl: './lucky_garden.html',
+    reopenButtonLabel: 'Enter Garden',
     image: '',
     imageAlt: '',
-    theme: 'butter'
+    theme: 'butter',
+    specialScene: 'garden'
   }
 ];

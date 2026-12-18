@@ -540,6 +540,32 @@
     </section>
 
     <!-- =========================================================
+         GIFT 3 — INTERACTIVE 3D GARDEN SCENE (lucky_garden.html)
+         Full-viewport WebGL garden rendered inside an isolated frame
+         so returning to the dinner table preserves all gift state.
+         ========================================================= -->
+    <section
+      id="scene-garden"
+      class="scene-garden"
+      aria-label="Happy 20th Birthday Lucky interactive garden"
+      aria-hidden="true"
+      hidden
+    >
+      <p id="garden-loading" class="garden-loading" aria-live="polite">
+        Growing the garden...
+      </p>
+      <iframe
+        id="garden-iframe"
+        class="garden-iframe"
+        title="Happy 20th Birthday Lucky — her garden"
+        allow="autoplay"
+      ></iframe>
+      <button type="button" id="garden-back-btn" class="garden-back-btn">
+        Back to Dinner Table &#9825;
+      </button>
+    </section>
+
+    <!-- =========================================================
          FINAL TABLE CARD — DATE CHALLENGE POPUP
          Shown when the unlocked left-side table card is clicked.
          ========================================================= -->

@@ -23,6 +23,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
 
 ```text
 ├── index.html              # Semantic scene markup
+├── lucky_garden.html       # Gift 3 interactive 3D garden & fireflies scene
 ├── Code.gs                 # Google Apps Script backend for gift reactions
 ├── flowers.py              # Python 3D ASCII rose bouquet source
 ├── export_bouquet.py       # Exports flowers.py artwork into browser assets/
@@ -56,6 +57,7 @@ All visuals adhere strictly to the four-colour identity (with `#000000` for the 
     ├── surpriseVideoScene.js # Blackout -> pop.mp3 -> full-screen song.mp4 playback
     ├── bouquetScene.js       # Gift 1 Python-exported ASCII bouquet canvas player
     ├── giftWishesVideo.js    # Gift 2 wishes video player (assets/wishes.mp4)
+    ├── gardenScene.js        # Gift 3 interactive 3D garden viewer (lucky_garden.html)
     ├── giftMessagesService.js # Google Apps Script submission client for wish letter
     ├── finalCardScene.js     # Unlocks existing left table card after 3 gifts & unfolds note
     ├── tableHeaderScene.js   # Dinner-table pastel header & left-to-right photo strip

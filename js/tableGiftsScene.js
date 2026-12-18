@@ -13,6 +13,7 @@ import { buildCakeSliceSVG } from './cakeArtwork.js';
 import { audioEngine } from './audioEngine.js';
 import { openBouquetScene, loadBouquetData } from './bouquetScene.js';
 import { openWishesVideoScene } from './giftWishesVideo.js';
+import { openGardenScene } from './gardenScene.js';
 import { initFinalCard } from './finalCardScene.js';
 
 function createGiftSlotElement(gift) {
@@ -111,15 +112,22 @@ function createGiftSlotElement(gift) {
   let reopenBtn = null;
   let playWishesBtn = null;
 
-  if (gift.specialScene === 'bouquet') {
+  if (gift.specialScene === 'bouquet' || gift.specialScene === 'garden') {
     const actionsRow = document.createElement('div');
     actionsRow.className = 'gift-card-actions-row';
 
     reopenBtn = document.createElement('button');
     reopenBtn.type = 'button';
     reopenBtn.className = 'gift-card-reopen';
-    reopenBtn.textContent = 'View Bouquet';
-    reopenBtn.setAttribute('aria-label', 'View rose bouquet again');
+    reopenBtn.textContent =
+      gift.reopenButtonLabel ||
+      (gift.specialScene === 'garden' ? 'Enter Garden' : 'View Bouquet');
+    reopenBtn.setAttribute(
+      'aria-label',
+      gift.specialScene === 'garden'
+        ? 'Open interactive garden again'
+        : 'View rose bouquet again'
+    );
 
     actionsRow.appendChild(reopenBtn);
     actionsRow.appendChild(closeBtn);
@@ -202,6 +210,9 @@ export function enterTableGiftsScene({ reducedMotion }) {
   let cleanupBouquet = null;
   let wishesVideoActive = false;
   let cleanupWishesVideo = null;
+  let gardenActive = false;
+  let gardenTransitionTimer = null;
+  let cleanupGarden = null;
 
   GIFTS_CONFIG.forEach((gift, giftIndex) => {
     openState.set(gift.id, false);
@@ -216,7 +227,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     } = createGiftSlotElement(gift);
 
     const launchBouquet = () => {
-      if (bouquetActive || wishesVideoActive) return;
+      if (bouquetActive || wishesVideoActive || gardenActive) return;
       bouquetActive = true;
       finalCard.markGiftOpened(gift.id);
       cleanupBouquet = openBouquetScene({
@@ -232,7 +243,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
     };
 
     const launchWishesVideo = () => {
-      if (wishesVideoActive || bouquetActive) return;
+      if (wishesVideoActive || bouquetActive || gardenActive) return;
       wishesVideoActive = true;
       finalCard.markGiftOpened(gift.id);
       if (playWishesBtn) {
@@ -252,9 +263,26 @@ export function enterTableGiftsScene({ reducedMotion }) {
       });
     };
 
+    const launchGarden = () => {
+      if (gardenActive || bouquetActive || wishesVideoActive) return;
+      gardenActive = true;
+      finalCard.markGiftOpened(gift.id);
+      cleanupGarden = openGardenScene({
+        gift,
+        reducedMotion,
+        onReturn: () => {
+          gardenActive = false;
+          cleanupGarden = null;
+          document.body.className = 'state-scene-3';
+          triggerBtn.focus();
+        }
+      });
+    };
+
     const openGift = () => {
       if (openState.get(gift.id)) return;
       if (gift.specialScene === 'bouquet' && bouquetActive) return;
+      if (gift.specialScene === 'garden' && gardenActive) return;
 
       openState.set(gift.id, true);
       openedOnceSet.add(gift.id);
@@ -282,8 +310,8 @@ export function enterTableGiftsScene({ reducedMotion }) {
         );
       }
 
-      // Regular gift cards (e.g. Gift 3) count as opened once their reveal card opens;
-      // special scenes (bouquet, wishes video) count only when their scene actually opens.
+      // Regular gift cards count as opened once their reveal card opens;
+      // special scenes (bouquet, wishes video, garden) count only when their scene actually opens.
       if (!gift.specialScene) {
         finalCard.markGiftOpened(gift.id);
       }
@@ -297,11 +325,22 @@ export function enterTableGiftsScene({ reducedMotion }) {
           launchBouquet();
         }, reducedMotion ? 160 : 640);
       }
+
+      // Gift 3 transitions smoothly after box-open animation into lucky_garden.html
+      if (gift.specialScene === 'garden') {
+        gardenActive = true;
+        gardenTransitionTimer = window.setTimeout(() => {
+          gardenTransitionTimer = null;
+          gardenActive = false;
+          launchGarden();
+        }, reducedMotion ? 160 : 640);
+      }
     };
 
     const closeGift = () => {
       if (!openState.get(gift.id)) return;
       if (gift.specialScene === 'bouquet' && bouquetActive) return;
+      if (gift.specialScene === 'garden' && gardenActive) return;
       openState.set(gift.id, false);
 
       audioEngine.playGiftClose();
@@ -339,7 +378,11 @@ export function enterTableGiftsScene({ reducedMotion }) {
     if (reopenBtn) {
       reopenBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        launchBouquet();
+        if (gift.specialScene === 'garden') {
+          launchGarden();
+        } else {
+          launchBouquet();
+        }
       });
     }
 
@@ -427,8 +470,10 @@ export function enterTableGiftsScene({ reducedMotion }) {
 
   return () => {
     if (bouquetTransitionTimer) clearTimeout(bouquetTransitionTimer);
+    if (gardenTransitionTimer) clearTimeout(gardenTransitionTimer);
     cleanupBouquet?.();
     cleanupWishesVideo?.();
+    cleanupGarden?.();
     finalCard.cleanup();
     if (finalMusicTimer) clearTimeout(finalMusicTimer);
     if (footerObserver) footerObserver.disconnect();
