@@ -18,9 +18,28 @@ export const PERSONALISATION = {
   tableEyebrow: 'Your wish is made',
   tableHeading: 'Twenty Looks Beautiful on You',
 
-  /** Final birthday letter/message shown beneath the dinner table */
-  finalNoteTitle: 'A Final Birthday Note',
-  finalNote: 'Placeholder for your final birthday letter — edit PERSONALISATION.finalNote in js/gifts.config.js with your heartfelt message for her twentieth birthday.'
+  /** Final birthday letter/message revealed inside the left-side table card */
+  finalNoteTitle: 'To my favourite person, ♡',
+  finalNote: 'If you\'ve made it this far, then I guess you\'ve unlocked the last little piece of my heart.',
+  finalLetterParagraphs: [
+    { text: 'To my favourite person, ♡', strong: true, greeting: true },
+    { text: 'If you\'ve made it this far, then I guess you\'ve unlocked the last little piece of my heart.' },
+    { text: 'First of all, happy 20th birthday, my love. ♡' },
+    { text: 'I wish I could put into words just how special you are to me, but somehow, no matter how much I write, words never seem enough.' },
+    { text: 'I hope this little surprise made you smile. Every scene, every gift, every tiny detail was put together with one simple thought in mind: you deserve to feel loved, celebrated, and special.' },
+    { text: 'I don\'t know what the future has planned for us, but I do know that I want to keep making memories with you. I want more silly conversations, random laughter, unexpected adventures, little arguments that end in smiles, and countless ordinary days that become extraordinary just because you\'re in them.' },
+    { text: 'And if there\'s one thing I want you to remember, it\'s this:' },
+    { text: 'You never have to be someone else to be loved. You don\'t have to be perfect, you don\'t have to have everything figured out, and you don\'t always have to be happy.' },
+    { text: 'I hope you always feel comfortable being completely yourself with me.' },
+    { text: 'Thank you for being you. Thank you for existing, for making my world a little brighter, and for giving me so many reasons to smile.' },
+    { text: 'As you step into your twenties, I hope life gives you everything your heart quietly wishes for. I hope you achieve the dreams you sometimes doubt yourself about, discover beautiful things, and never forget how incredibly capable and wonderful you are.' },
+    { text: 'And selfishly, I hope I get to be there for a lot of it.' },
+    { text: 'Here\'s to 20, to you, to us, and to all the beautiful memories we haven\'t made yet.', strong: true },
+    { text: 'I love you. More than this little website could ever show.' },
+    { text: 'Happy Birthday, once again, my girl. ♡', strong: true },
+    { text: 'Always yours.', italic: true }
+  ],
+  finalHiddenLine: 'And if I had to live this life all over again, I\'d still hope to find you.'
 };
 
 /**

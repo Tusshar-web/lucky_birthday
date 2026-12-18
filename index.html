@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,7 +10,9 @@
   <!-- Refined editorial display, handwritten letter & clean sans-serif typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
   <!-- Modular stylesheets -->
   <link rel="stylesheet" href="./css/tokens.css">
@@ -23,6 +26,7 @@
   <link rel="stylesheet" href="./kissScene.css">
   <link rel="stylesheet" href="./css/fireworksToKissTransition.css">
 </head>
+
 <body class="state-scene-1">
   <main id="experience-root">
 
@@ -60,13 +64,7 @@
          WISH SEQUENCE — INTRO -> INTERACTIVE WISH LETTER -> FOLD -> PROMISE -> CAKE INTRO
          Appears after 19 -> 20 and hands off directly into the existing cake scene.
          ========================================================= -->
-    <section
-      id="scene-wish"
-      class="scene-wish"
-      aria-label="Birthday wish letter"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-wish" class="scene-wish" aria-label="Birthday wish letter" aria-hidden="true" hidden>
       <div class="wish-ambient-glow" aria-hidden="true"></div>
       <canvas id="wish-particles-canvas" class="wish-particles-canvas" aria-hidden="true"></canvas>
 
@@ -85,30 +83,29 @@
             <div class="wish-letter-card" id="wish-letter-card">
               <!-- Delicate SVG corner accents -->
               <svg class="letter-corner-flourish letter-corner-tl" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M6 32 C6 15 15 6 32 6" fill="none" stroke="#FFB2B2" stroke-width="1.3" stroke-linecap="round"/>
-                <path d="M12 13 C12 10 15 9 16.5 11.2 C18 9 21 10 21 13 C21 16 16.5 18.8 16.5 18.8 C16.5 18.8 12 16 12 13 Z" fill="#E36A6A" opacity="0.72"/>
+                <path d="M6 32 C6 15 15 6 32 6" fill="none" stroke="#FFB2B2" stroke-width="1.3"
+                  stroke-linecap="round" />
+                <path
+                  d="M12 13 C12 10 15 9 16.5 11.2 C18 9 21 10 21 13 C21 16 16.5 18.8 16.5 18.8 C16.5 18.8 12 16 12 13 Z"
+                  fill="#E36A6A" opacity="0.72" />
               </svg>
               <svg class="letter-corner-flourish letter-corner-br" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M34 8 C34 25 25 34 8 34" fill="none" stroke="#FFB2B2" stroke-width="1.3" stroke-linecap="round"/>
-                <circle cx="25" cy="25" r="2.2" fill="#FFB2B2" opacity="0.8"/>
+                <path d="M34 8 C34 25 25 34 8 34" fill="none" stroke="#FFB2B2" stroke-width="1.3"
+                  stroke-linecap="round" />
+                <circle cx="25" cy="25" r="2.2" fill="#FFB2B2" opacity="0.8" />
               </svg>
 
               <header class="wish-letter-header">
                 <h2 class="wish-letter-title">Before your cake arrives...</h2>
                 <p class="wish-letter-subtitle">
-                  Close your eyes for a moment and make a little wish. It can be anything your heart desires. Don't hold back.
+                  Close your eyes for a moment and make a little wish. It can be anything your heart desires. Don't hold
+                  back.
                 </p>
               </header>
 
               <div class="wish-textarea-wrap">
-                <textarea
-                  id="wish-textarea"
-                  class="wish-textarea"
-                  rows="4"
-                  maxlength="600"
-                  placeholder="Write your wish here..."
-                  aria-label="Write your wish here"
-                ></textarea>
+                <textarea id="wish-textarea" class="wish-textarea" rows="4" maxlength="600"
+                  placeholder="Write your wish here..." aria-label="Write your wish here"></textarea>
               </div>
 
               <p id="wish-validation-hint" class="wish-validation-hint" role="status" aria-live="polite"></p>
@@ -127,8 +124,11 @@
               <div class="envelope-flap" id="wish-envelope-flap"></div>
               <div class="envelope-heart-seal" id="wish-heart-seal">
                 <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M16 27 C16 27 5 20.2 5 12.2 C5 8.4 8 5.5 11.4 5.5 C13.6 5.5 15.2 6.7 16 8.3 C16.8 6.7 18.4 5.5 20.6 5.5 C24 5.5 27 8.4 27 12.2 C27 20.2 16 27 16 27 Z" fill="#E36A6A"/>
-                  <ellipse cx="11.5" cy="10.5" rx="2.2" ry="1.2" fill="#FFF2D0" opacity="0.55" transform="rotate(-25 11.5 10.5)"/>
+                  <path
+                    d="M16 27 C16 27 5 20.2 5 12.2 C5 8.4 8 5.5 11.4 5.5 C13.6 5.5 15.2 6.7 16 8.3 C16.8 6.7 18.4 5.5 20.6 5.5 C24 5.5 27 8.4 27 12.2 C27 20.2 16 27 16 27 Z"
+                    fill="#E36A6A" />
+                  <ellipse cx="11.5" cy="10.5" rx="2.2" ry="1.2" fill="#FFF2D0" opacity="0.55"
+                    transform="rotate(-25 11.5 10.5)" />
                 </svg>
               </div>
             </div>
@@ -154,13 +154,7 @@
          Dark cinematic spotlight, three-layer cake, sequential candle
          lighting, prompts, Web Audio blow detection + manual fallback.
          ========================================================= -->
-    <section
-      id="scene-cake"
-      class="scene-cake"
-      aria-label="Birthday cake and candles"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-cake" class="scene-cake" aria-label="Birthday cake and candles" aria-hidden="true" hidden>
       <div class="cake-spotlight" aria-hidden="true"></div>
       <div class="cake-ambient-vignette" aria-hidden="true"></div>
 
@@ -182,12 +176,7 @@
           <div id="breath-meter" class="breath-meter" aria-hidden="true" hidden>
             <div id="breath-meter-fill" class="breath-meter-fill"></div>
           </div>
-          <button
-            type="button"
-            id="mic-enable-btn"
-            class="btn-coral cake-fallback-btn"
-            hidden
-          >
+          <button type="button" id="mic-enable-btn" class="btn-coral cake-fallback-btn" hidden>
             Enable Microphone
           </button>
         </div>
@@ -198,25 +187,10 @@
          SURPRISE VIDEO — BLACKOUT -> PARTY POPPER -> SONG.MP4
          Pure black screen, centered video preserving aspect ratio.
          ========================================================= -->
-    <section
-      id="scene-surprise-video"
-      class="scene-surprise-video"
-      aria-label="Birthday surprise video"
-      aria-hidden="true"
-      hidden
-    >
-      <video
-        id="surprise-video"
-        class="surprise-video"
-        playsinline
-        preload="none"
-      ></video>
-      <button
-        type="button"
-        id="video-unmute-btn"
-        class="btn-coral video-unmute-btn"
-        hidden
-      >
+    <section id="scene-surprise-video" class="scene-surprise-video" aria-label="Birthday surprise video"
+      aria-hidden="true" hidden>
+      <video id="surprise-video" class="surprise-video" playsinline preload="none"></video>
+      <button type="button" id="video-unmute-btn" class="btn-coral video-unmute-btn" hidden>
         Tap for sound
       </button>
     </section>
@@ -226,13 +200,8 @@
          Seated first-person perspective, matching cake slice on plate,
          three independently interactive wrapped gift boxes.
          ========================================================= -->
-    <section
-      id="scene-table"
-      class="scene-table"
-      aria-label="Birthday dinner table and gifts"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-table" class="scene-table" aria-label="Birthday dinner table and gifts" aria-hidden="true"
+      hidden>
       <!-- Ambient warm candlelit background -->
       <div class="table-backdrop" aria-hidden="true">
         <div class="bokeh bokeh-1"></div>
@@ -246,12 +215,18 @@
       <div class="table-party-header" id="table-party-header">
         <div class="party-decor-canopy">
           <div class="party-crystals-layer" aria-hidden="true">
-            <div class="party-crystal-strand crystal-1"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
-            <div class="party-crystal-strand crystal-2"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
-            <div class="party-crystal-strand crystal-3"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
-            <div class="party-crystal-strand crystal-4"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
-            <div class="party-crystal-strand crystal-5"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
-            <div class="party-crystal-strand crystal-6"><img src="./assets/table-header/crystal-strand.svg" alt=""></div>
+            <div class="party-crystal-strand crystal-1"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
+            <div class="party-crystal-strand crystal-2"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
+            <div class="party-crystal-strand crystal-3"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
+            <div class="party-crystal-strand crystal-4"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
+            <div class="party-crystal-strand crystal-5"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
+            <div class="party-crystal-strand crystal-6"><img src="./assets/table-header/crystal-strand.svg" alt="">
+            </div>
           </div>
 
           <div class="party-swags-wrap" aria-hidden="true">
@@ -260,19 +235,9 @@
 
           <!-- Moving memory photo strip following the ruffled-swags scalloped path -->
           <div class="memory-strip-section" aria-label="Memory photographs">
-            <svg
-              class="memory-line-cord-svg"
-              viewBox="0 0 1440 165"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0,46 Q180,150 360,46 Q540,150 720,46 Q900,150 1080,46 Q1260,150 1440,46"
-                fill="none"
-                stroke="#FFFBF1"
-                stroke-width="1.6"
-                stroke-opacity="0.6"
-              />
+            <svg class="memory-line-cord-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,46 Q180,150 360,46 Q540,150 720,46 Q900,150 1080,46 Q1260,150 1440,46" fill="none"
+                stroke="#FFFBF1" stroke-width="1.6" stroke-opacity="0.6" />
             </svg>
             <div class="memory-strip-viewport" id="memory-strip-viewport">
               <div class="memory-strip-track" id="memory-strip-track">
@@ -284,14 +249,8 @@
       </div>
 
       <!-- Memory photo lightbox/preview (shown on hover or click) -->
-      <div
-        id="memory-preview-overlay"
-        class="memory-preview-overlay"
-        role="dialog"
-        aria-modal="false"
-        aria-labelledby="memory-preview-caption"
-        hidden
-      >
+      <div id="memory-preview-overlay" class="memory-preview-overlay" role="dialog" aria-modal="false"
+        aria-labelledby="memory-preview-caption" hidden>
         <div class="memory-preview-card" id="memory-preview-card">
           <div class="memory-preview-frame">
             <img id="memory-preview-img" class="memory-preview-img" src="" alt="">
@@ -374,30 +333,26 @@
             <div class="table-dining-centerpiece">
               <div class="place-setting-prop">
                 <img src="./assets/table-props/place-setting.svg" alt="" aria-hidden="true" loading="lazy">
-                <button
-                  type="button"
-                  id="final-card-trigger"
-                  class="final-card-trigger is-locked"
-                  aria-disabled="true"
-                  aria-label="Birthday note card beside the cake — open all three gifts first to unlock"
-                >
+                <button type="button" id="final-card-trigger" class="final-card-trigger is-locked" aria-disabled="true"
+                  aria-label="Birthday note card beside the cake — open all three gifts first to unlock">
                   <span class="final-card-aura" aria-hidden="true"></span>
                   <span class="final-card-sparkle" aria-hidden="true">&#9825;</span>
                   <svg class="final-card-svg" viewBox="0 0 60 88" aria-hidden="true" focusable="false">
                     <defs>
                       <linearGradient id="leftCardClothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FFE4E8"/>
-                        <stop offset="55%" stop-color="#FFB2B2"/>
-                        <stop offset="100%" stop-color="#DC8D92"/>
+                        <stop offset="0%" stop-color="#FFE4E8" />
+                        <stop offset="55%" stop-color="#FFB2B2" />
+                        <stop offset="100%" stop-color="#DC8D92" />
                       </linearGradient>
                     </defs>
                     <g transform="translate(6, 7) rotate(-5)">
-                      <rect x="2" y="4" width="44" height="72" rx="4" fill="rgba(22, 12, 8, 0.28)"/>
-                      <rect x="0" y="0" width="44" height="72" rx="4" fill="url(#leftCardClothGrad)"/>
-                      <line x1="22" y1="2" x2="22" y2="70" stroke="rgba(165, 92, 98, 0.28)" stroke-width="1.5"/>
-                      <line x1="23.5" y1="2" x2="23.5" y2="70" stroke="rgba(255, 251, 241, 0.38)" stroke-width="1"/>
-                      <rect x="-2" y="30" width="48" height="10" rx="4" fill="#FFF2D0" stroke="#C6A46A" stroke-width="1.2"/>
-                      <ellipse cx="22" cy="35" rx="5" ry="3.5" fill="#E36A6A"/>
+                      <rect x="2" y="4" width="44" height="72" rx="4" fill="rgba(22, 12, 8, 0.28)" />
+                      <rect x="0" y="0" width="44" height="72" rx="4" fill="url(#leftCardClothGrad)" />
+                      <line x1="22" y1="2" x2="22" y2="70" stroke="rgba(165, 92, 98, 0.28)" stroke-width="1.5" />
+                      <line x1="23.5" y1="2" x2="23.5" y2="70" stroke="rgba(255, 251, 241, 0.38)" stroke-width="1" />
+                      <rect x="-2" y="30" width="48" height="10" rx="4" fill="#FFF2D0" stroke="#C6A46A"
+                        stroke-width="1.2" />
+                      <ellipse cx="22" cy="35" rx="5" ry="3.5" fill="#E36A6A" />
                     </g>
                   </svg>
                 </button>
@@ -450,27 +405,12 @@
          Pure black (#000000) presentation preserving flowers.py's
          artwork, colors, stars, tag, and blooming animation.
          ========================================================= -->
-    <section
-      id="scene-bouquet"
-      class="scene-bouquet"
-      aria-label="Birthday rose bouquet"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-bouquet" class="scene-bouquet" aria-label="Birthday rose bouquet" aria-hidden="true" hidden>
       <p id="bouquet-loading" class="bouquet-loading" aria-live="polite">
         Preparing your bouquet...
       </p>
-      <canvas
-        id="bouquet-canvas"
-        class="bouquet-canvas"
-        aria-label="Animated ASCII rose bouquet"
-      ></canvas>
-      <img
-        id="bouquet-fallback-img"
-        class="bouquet-fallback-img"
-        alt="ASCII rose bouquet generated by Python"
-        hidden
-      >
+      <canvas id="bouquet-canvas" class="bouquet-canvas" aria-label="Animated ASCII rose bouquet"></canvas>
+      <img id="bouquet-fallback-img" class="bouquet-fallback-img" alt="ASCII rose bouquet generated by Python" hidden>
 
       <div class="bouquet-caption">
         <h2 id="bouquet-message-title" class="bouquet-message-title"></h2>
@@ -491,20 +431,9 @@
          Pure black screen, object-fit: contain, original audio,
          loading spinner, retry handling, and post-ended buttons.
          ========================================================= -->
-    <section
-      id="scene-wishes-video"
-      class="scene-wishes-video"
-      aria-label="Birthday wishes video"
-      aria-hidden="true"
-      hidden
-    >
-      <video
-        id="wishes-video-el"
-        class="wishes-video-el"
-        playsinline
-        webkit-playsinline
-        preload="none"
-      ></video>
+    <section id="scene-wishes-video" class="scene-wishes-video" aria-label="Birthday wishes video" aria-hidden="true"
+      hidden>
+      <video id="wishes-video-el" class="wishes-video-el" playsinline webkit-playsinline preload="none"></video>
 
       <!-- Loading state -->
       <div id="wishes-video-status" class="wishes-video-status" aria-live="polite" hidden>
@@ -547,22 +476,13 @@
          Full-viewport WebGL garden rendered inside an isolated frame
          so returning to the dinner table preserves all gift state.
          ========================================================= -->
-    <section
-      id="scene-garden"
-      class="scene-garden"
-      aria-label="Happy 20th Birthday Lucky interactive garden"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-garden" class="scene-garden" aria-label="Happy 20th Birthday Lucky interactive garden"
+      aria-hidden="true" hidden>
       <p id="garden-loading" class="garden-loading" aria-live="polite">
         Growing the garden...
       </p>
-      <iframe
-        id="garden-iframe"
-        class="garden-iframe"
-        title="Happy 20th Birthday Lucky — her garden"
-        allow="autoplay"
-      ></iframe>
+      <iframe id="garden-iframe" class="garden-iframe" title="Happy 20th Birthday Lucky — her garden"
+        allow="autoplay"></iframe>
       <button type="button" id="garden-back-btn" class="garden-back-btn">
         Back to Dinner Table &#9825;
       </button>
@@ -573,13 +493,8 @@
          Bridges the city-skyline fireworks finale into Klimt's
          golden ASCII "The Kiss" scene through a real window zoom.
          ========================================================= -->
-    <section
-      id="scene-fireworks-kiss"
-      class="scene-fireworks-kiss"
-      aria-label="Fireworks and The Kiss celebration"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-fireworks-kiss" class="scene-fireworks-kiss" aria-label="Fireworks and The Kiss celebration"
+      aria-hidden="true" hidden>
       <div id="fw-camera-stage" class="fw-camera-stage">
         <div id="fw-mount" class="fw-mount"></div>
         <div id="fw-city-dim" class="fw-city-dim" aria-hidden="true"></div>
@@ -610,22 +525,10 @@
          FINAL TABLE CARD — DATE CHALLENGE POPUP
          Shown when the unlocked left-side table card is clicked.
          ========================================================= -->
-    <section
-      id="scene-card-challenge"
-      class="scene-card-challenge"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="card-challenge-title"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-card-challenge" class="scene-card-challenge" role="dialog" aria-modal="true"
+      aria-labelledby="card-challenge-title" aria-hidden="true" hidden>
       <div id="card-challenge-modal" class="card-challenge-modal">
-        <button
-          type="button"
-          id="card-challenge-close-btn"
-          class="card-challenge-close"
-          aria-label="Close date puzzle"
-        >
+        <button type="button" id="card-challenge-close-btn" class="card-challenge-close" aria-label="Close date puzzle">
           &times;
         </button>
 
@@ -639,53 +542,24 @@
           <div class="card-date-grid">
             <label class="card-date-field">
               <span class="card-date-label">Day</span>
-              <input
-                type="text"
-                id="card-date-day"
-                name="day"
-                inputmode="numeric"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="DD"
-                class="card-date-input"
-              >
+              <input type="text" id="card-date-day" name="day" inputmode="numeric" maxlength="4" autocomplete="off"
+                placeholder="DD" class="card-date-input">
             </label>
 
             <label class="card-date-field">
               <span class="card-date-label">Month</span>
-              <input
-                type="text"
-                id="card-date-month"
-                name="month"
-                maxlength="16"
-                autocomplete="off"
-                placeholder="Month"
-                class="card-date-input"
-              >
+              <input type="text" id="card-date-month" name="month" maxlength="16" autocomplete="off" placeholder="Month"
+                class="card-date-input">
             </label>
 
             <label class="card-date-field">
               <span class="card-date-label">Year</span>
-              <input
-                type="text"
-                id="card-date-year"
-                name="year"
-                inputmode="numeric"
-                maxlength="6"
-                autocomplete="off"
-                placeholder="YYYY"
-                class="card-date-input"
-              >
+              <input type="text" id="card-date-year" name="year" inputmode="numeric" maxlength="6" autocomplete="off"
+                placeholder="YYYY" class="card-date-input">
             </label>
           </div>
 
-          <p
-            id="card-challenge-error"
-            class="card-challenge-error"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></p>
+          <p id="card-challenge-error" class="card-challenge-error" role="status" aria-live="polite" hidden></p>
 
           <button type="submit" id="card-challenge-submit-btn" class="card-challenge-submit">
             Open the Card &#9825;
@@ -698,15 +572,8 @@
          FINAL SURPRISE — UNFOLDED LEFT TABLE CARD MESSAGE
          Expands out of the existing card beside the cake.
          ========================================================= -->
-    <section
-      id="scene-final-card"
-      class="scene-final-card"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="final-card-title"
-      aria-hidden="true"
-      hidden
-    >
+    <section id="scene-final-card" class="scene-final-card" role="dialog" aria-modal="true"
+      aria-labelledby="final-card-title" aria-hidden="true" hidden>
       <div id="final-card-stage" class="final-card-stage">
         <div id="final-card-cover-flap" class="final-card-cover-flap" aria-hidden="true">
           <div class="cover-flap-band">
@@ -714,21 +581,29 @@
           </div>
         </div>
 
-        <article class="final-card-paper">
+        <article id="final-card-paper" class="final-card-paper">
           <div id="final-card-content" class="final-card-content">
             <div class="final-card-floral-accent" aria-hidden="true">
               <svg viewBox="0 0 120 28" width="108" height="26" focusable="false">
-                <path d="M8 14 C24 14 34 6 48 14 C34 22 24 14 8 14 Z" fill="none" stroke="#C6A46A" stroke-width="1.2" opacity="0.72"/>
-                <path d="M112 14 C96 14 86 6 72 14 C86 22 96 14 112 14 Z" fill="none" stroke="#C6A46A" stroke-width="1.2" opacity="0.72"/>
-                <circle cx="60" cy="14" r="9" fill="#FFE4E8" stroke="#E36A6A" stroke-width="1.1"/>
-                <path d="M60 18.2 C57.2 15.8 55.5 14.1 55.5 12.2 C55.5 10.9 56.6 9.9 57.8 9.9 C58.7 9.9 59.5 10.4 60 11.2 C60.5 10.4 61.3 9.9 62.2 9.9 C63.4 9.9 64.5 10.9 64.5 12.2 C64.5 14.1 62.8 15.8 60 18.2 Z" fill="#E36A6A"/>
+                <path d="M8 14 C24 14 34 6 48 14 C34 22 24 14 8 14 Z" fill="none" stroke="#C6A46A" stroke-width="1.2"
+                  opacity="0.72" />
+                <path d="M112 14 C96 14 86 6 72 14 C86 22 96 14 112 14 Z" fill="none" stroke="#C6A46A"
+                  stroke-width="1.2" opacity="0.72" />
+                <circle cx="60" cy="14" r="9" fill="#FFE4E8" stroke="#E36A6A" stroke-width="1.1" />
+                <path
+                  d="M60 18.2 C57.2 15.8 55.5 14.1 55.5 12.2 C55.5 10.9 56.6 9.9 57.8 9.9 C58.7 9.9 59.5 10.4 60 11.2 C60.5 10.4 61.3 9.9 62.2 9.9 C63.4 9.9 64.5 10.9 64.5 12.2 C64.5 14.1 62.8 15.8 60 18.2 Z"
+                  fill="#E36A6A" />
               </svg>
             </div>
             <p class="final-card-eyebrow">For Your 20th Birthday</p>
-            <h2 id="final-card-title" class="final-card-title">A Final Birthday Note</h2>
+            <h2 id="final-card-title" class="final-card-title">To my favourite person, &#9825;</h2>
             <div class="final-card-divider" aria-hidden="true"></div>
-            <p id="final-card-body" class="final-card-body"></p>
-            <p id="final-card-signature" class="final-card-signature"></p>
+            <div id="final-card-body" class="final-card-body"></div>
+            <div id="final-card-hidden-wrap" class="final-card-hidden-wrap" hidden>
+              <p id="final-card-hidden-line" class="final-card-hidden-line"></p>
+              <span class="final-card-hidden-heart" aria-hidden="true">&#9825;</span>
+            </div>
+            <p id="final-card-signature" class="final-card-signature" hidden></p>
             <button type="button" id="final-card-close-btn" class="final-card-close-btn">
               Close Card &#9825;
             </button>
@@ -740,14 +615,8 @@
   </main>
 
   <!-- Subtle sound toggle: stays hidden on initial "19" load, appears softly on interaction / Page 2+ -->
-  <button
-    type="button"
-    id="sound-toggle-btn"
-    class="sound-toggle-btn"
-    aria-label="Enable sound"
-    aria-pressed="false"
-    hidden
-  >
+  <button type="button" id="sound-toggle-btn" class="sound-toggle-btn" aria-label="Enable sound" aria-pressed="false"
+    hidden>
     <span class="sound-dot" aria-hidden="true"></span>
     <span id="sound-toggle-label">Sound Off</span>
   </button>
@@ -763,4 +632,5 @@
   <!-- Modular application entry point -->
   <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>

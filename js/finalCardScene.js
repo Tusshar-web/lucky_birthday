@@ -49,17 +49,20 @@ export function initFinalCard({ reducedMotion = false } = {}) {
   // Unfolding card reveal modal elements
   const modalEl = document.getElementById('scene-final-card');
   const stageEl = document.getElementById('final-card-stage');
+  const paperEl = document.getElementById('final-card-paper');
   const coverFlapEl = document.getElementById('final-card-cover-flap');
   const contentEl = document.getElementById('final-card-content');
   const titleEl = document.getElementById('final-card-title');
   const bodyEl = document.getElementById('final-card-body');
+  const hiddenWrapEl = document.getElementById('final-card-hidden-wrap');
+  const hiddenLineEl = document.getElementById('final-card-hidden-line');
   const signatureEl = document.getElementById('final-card-signature');
   const closeBtn = document.getElementById('final-card-close-btn');
 
   if (!triggerBtn || !challengeEl || !modalEl) {
     return {
-      markGiftOpened() {},
-      cleanup() {}
+      markGiftOpened() { },
+      cleanup() { }
     };
   }
 
@@ -72,16 +75,48 @@ export function initFinalCard({ reducedMotion = false } = {}) {
   let modalOpen = false;
   let finalMusicPlayed = false;
   let wrongShakeTimer = null;
+  let hiddenLineTimer = null;
   let previousBodyClass = '';
 
   const populateCardMessage = () => {
     if (titleEl) {
       titleEl.textContent = PERSONALISATION.finalNoteTitle || 'A Final Birthday Note';
+      titleEl.textContent = PERSONALISATION.finalNoteTitle || 'To my favourite person, ♡';
     }
     if (bodyEl) {
       bodyEl.textContent =
         PERSONALISATION.finalNote ||
         'Placeholder for your final birthday letter — edit PERSONALISATION.finalNote in js/gifts.config.js with your heartfelt message for her twentieth birthday.';
+      bodyEl.innerHTML = '';
+      const paragraphs = Array.isArray(PERSONALISATION.finalLetterParagraphs) &&
+        PERSONALISATION.finalLetterParagraphs.length
+        ? PERSONALISATION.finalLetterParagraphs
+        : [{ text: PERSONALISATION.finalNote || '' }];
+
+      paragraphs.forEach((item) => {
+        if (item.greeting) return;
+        const p = document.createElement('p');
+        p.className = 'final-letter-p';
+        if (item.italic) p.classList.add('is-italic');
+
+        if (item.strong) {
+          const strong = document.createElement('strong');
+          strong.textContent = item.text;
+          p.appendChild(strong);
+        } else if (item.italic) {
+          const em = document.createElement('em');
+          em.textContent = item.text;
+          p.appendChild(em);
+        } else {
+          p.textContent = item.text;
+        }
+        bodyEl.appendChild(p);
+      });
+    }
+    if (hiddenLineEl) {
+      hiddenLineEl.textContent =
+        PERSONALISATION.finalHiddenLine ||
+        'And if I had to live this life all over again, I\'d still hope to find you.';
     }
     if (signatureEl) {
       const name = PERSONALISATION.recipientName?.trim();
@@ -93,6 +128,7 @@ export function initFinalCard({ reducedMotion = false } = {}) {
       } else {
         signatureEl.textContent = 'Always yours ♡';
       }
+      signatureEl.hidden = true;
     }
   };
 
@@ -221,6 +257,9 @@ export function initFinalCard({ reducedMotion = false } = {}) {
     previousBodyClass = document.body.className;
     modalEl.hidden = false;
     modalEl.setAttribute('aria-hidden', 'false');
+    if (paperEl) {
+      paperEl.scrollTop = 0;
+    }
 
     if (isFirstReveal) {
       audioEngine.playExtinguishMagic();
@@ -307,11 +346,52 @@ export function initFinalCard({ reducedMotion = false } = {}) {
         },
         isFirstReveal ? 0.85 : 0.58
       );
+
+      const paragraphEls = bodyEl ? Array.from(bodyEl.querySelectorAll('.final-letter-p')) : [];
+      if (paragraphEls.length) {
+        window.gsap.set(paragraphEls, { opacity: 0, y: 8 });
+        tl.to(
+          paragraphEls,
+          {
+            opacity: 1,
+            y: 0,
+            duration: isFirstReveal ? 0.48 : 0.28,
+            stagger: isFirstReveal ? 0.13 : 0.04,
+            ease: 'power2.out'
+          },
+          isFirstReveal ? 0.98 : 0.65
+        );
+      }
+
+      if (hiddenWrapEl) {
+        if (hiddenLineTimer) window.clearTimeout(hiddenLineTimer);
+        if (isFirstReveal) {
+          hiddenWrapEl.hidden = true;
+          window.gsap.set(hiddenWrapEl, { opacity: 0, y: 10 });
+          const revealAfterMs = 1100 + paragraphEls.length * 130 + 1800;
+          hiddenLineTimer = window.setTimeout(() => {
+            if (!modalOpen) return;
+            hiddenWrapEl.hidden = false;
+            window.gsap.fromTo(
+              hiddenWrapEl,
+              { opacity: 0, y: 10 },
+              { opacity: 1, y: 0, duration: 1.15, ease: 'power2.out' }
+            );
+          }, revealAfterMs);
+        } else {
+          hiddenWrapEl.hidden = false;
+          window.gsap.set(hiddenWrapEl, { opacity: 1, y: 0 });
+        }
+      }
     } else {
       modalEl.style.opacity = '1';
       if (stageEl) stageEl.style.opacity = '1';
       if (contentEl) contentEl.style.opacity = '1';
       if (coverFlapEl) coverFlapEl.style.opacity = '0';
+      if (hiddenWrapEl) {
+        hiddenWrapEl.hidden = false;
+        hiddenWrapEl.style.opacity = '1';
+      }
     }
 
     window.setTimeout(() => {
@@ -322,6 +402,10 @@ export function initFinalCard({ reducedMotion = false } = {}) {
   const closeCardModal = () => {
     if (!modalOpen) return;
     modalOpen = false;
+    if (hiddenLineTimer) {
+      window.clearTimeout(hiddenLineTimer);
+      hiddenLineTimer = null;
+    }
 
     const finishHide = () => {
       modalEl.hidden = true;
@@ -459,6 +543,7 @@ export function initFinalCard({ reducedMotion = false } = {}) {
     markGiftOpened,
     cleanup() {
       if (wrongShakeTimer) window.clearTimeout(wrongShakeTimer);
+      if (hiddenLineTimer) window.clearTimeout(hiddenLineTimer);
 
       triggerBtn.removeEventListener('click', handleTriggerClick);
       challengeFormEl?.removeEventListener('submit', handleChallengeSubmit);
