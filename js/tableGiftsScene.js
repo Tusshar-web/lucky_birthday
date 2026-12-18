@@ -292,6 +292,7 @@ export function enterTableGiftsScene({ reducedMotion }) {
           gardenActive = false;
           cleanupGarden = null;
           document.body.className = 'state-scene-3';
+          audioEngine.setMusicCue('romantic', { fadeSeconds: 1.4 });
           triggerBtn.focus();
         },
         onOpenFireworks: () => {

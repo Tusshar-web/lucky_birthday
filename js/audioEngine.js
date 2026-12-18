@@ -16,7 +16,7 @@
  * ============================================================================
  */
 
-import { AUDIO_CONFIG } from './gifts.config.js';
+import { AUDIO_CONFIG, SCENE_AUDIO_CONFIG } from './gifts.config.js';
 
 const MIDI_TO_HZ = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
 
@@ -49,6 +49,11 @@ class CinematicAudioEngine {
     this.activeCustomAudio = null;
     this.activeMusicNodes = new Set();
     this.musicStopped = false;
+
+    // Scene-isolated environmental <audio> elements (e.g., garden.wav, firework.mp3)
+    this.sceneAudioChannels = new Map();
+    this.activeSceneAudio = null;
+    this.sceneAudioRetryCleanup = null;
 
     // Preloaded party-pop audio asset (pop.mp3)
     this.popRawBytes = null;
@@ -191,6 +196,9 @@ class CinematicAudioEngine {
     if (this.activeCustomAudio) {
       this.activeCustomAudio.muted = this.muted;
     }
+    if (this.activeSceneAudio?.audio) {
+      this.activeSceneAudio.audio.muted = this.muted;
+    }
     this.onStateChange?.(this.getStatus());
     return this.muted;
   }
@@ -200,6 +208,9 @@ class CinematicAudioEngine {
    * 'ambientSuspense' | 'romantic' | 'finalEmotional'
    */
   setMusicCue(cueName, { fadeSeconds = 1.6 } = {}) {
+    if (this.activeSceneAudio) {
+      this.stopSceneAudio(null, 0.45);
+    }
     if (this.currentSceneCue === cueName && !this.musicStopped) return;
     this.musicStopped = false;
     this.currentSceneCue = cueName;
@@ -285,6 +296,156 @@ class CinematicAudioEngine {
       this.musicBus.gain.cancelScheduledValues(now);
       this.musicBus.gain.setValueAtTime(0.0001, now);
     }
+  }
+
+  /**
+   * Plays a strictly scene-restricted environmental audio file ('garden' -> garden.wav,
+   * 'fireworks' -> firework.mp3). Stops any previous scene audio and background music
+   * so only the active scene's environmental sound plays, without duplicate instances.
+   */
+  async enterSceneAudio(sceneName, { fadeSeconds = 0.85, loop = true, volume = 0.72 } = {}) {
+    const src = SCENE_AUDIO_CONFIG?.[sceneName];
+    if (!src) return false;
+
+    if (this.sceneAudioRetryCleanup) {
+      this.sceneAudioRetryCleanup();
+      this.sceneAudioRetryCleanup = null;
+    }
+
+    await Promise.all([
+      this.stopSceneAudio(null, 0.35),
+      this.stopBackgroundMusic(0.35)
+    ]);
+
+    let audio = this.sceneAudioChannels.get(sceneName);
+    if (!audio) {
+      audio = new Audio(src);
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      this.sceneAudioChannels.set(sceneName, audio);
+    }
+
+    audio.loop = !!loop;
+    audio.muted = this.muted;
+    audio.volume = 0;
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Ignore seek errors before metadata loads
+    }
+
+    const entry = {
+      scene: sceneName,
+      audio,
+      fadeTimer: null,
+      targetVolume: volume,
+      stopped: false
+    };
+    this.activeSceneAudio = entry;
+
+    const fadeIn = () => {
+      if (entry.stopped || this.activeSceneAudio !== entry) return;
+      if (entry.fadeTimer) clearInterval(entry.fadeTimer);
+      const steps = 16;
+      const stepMs = Math.max(20, Math.round((fadeSeconds * 1000) / steps));
+      let count = 0;
+      entry.fadeTimer = window.setInterval(() => {
+        if (entry.stopped || this.activeSceneAudio !== entry) {
+          clearInterval(entry.fadeTimer);
+          entry.fadeTimer = null;
+          return;
+        }
+        count += 1;
+        audio.volume = Math.min(entry.targetVolume, (count / steps) * entry.targetVolume);
+        if (count >= steps) {
+          clearInterval(entry.fadeTimer);
+          entry.fadeTimer = null;
+        }
+      }, stepMs);
+    };
+
+    const tryPlay = () => {
+      if (entry.stopped || this.activeSceneAudio !== entry) return Promise.resolve(false);
+      return audio.play().then(() => {
+        fadeIn();
+        return true;
+      }).catch(() => {
+        // Respect browser autoplay: retry once on next user interaction while still in scene
+        if (!entry.stopped && this.activeSceneAudio === entry && !this.sceneAudioRetryCleanup) {
+          const onGesture = () => {
+            this.sceneAudioRetryCleanup?.();
+            this.sceneAudioRetryCleanup = null;
+            if (!entry.stopped && this.activeSceneAudio === entry) {
+              tryPlay();
+            }
+          };
+          window.addEventListener('pointerdown', onGesture, { once: true, passive: true });
+          window.addEventListener('keydown', onGesture, { once: true, passive: true });
+          this.sceneAudioRetryCleanup = () => {
+            window.removeEventListener('pointerdown', onGesture);
+            window.removeEventListener('keydown', onGesture);
+          };
+        }
+        return false;
+      });
+    };
+
+    return tryPlay();
+  }
+
+  /**
+   * Fades out and stops the active scene environmental audio (or only if matching sceneName).
+   */
+  async stopSceneAudio(sceneName = null, fadeSeconds = 0.5) {
+    if (this.sceneAudioRetryCleanup) {
+      this.sceneAudioRetryCleanup();
+      this.sceneAudioRetryCleanup = null;
+    }
+
+    const entry = this.activeSceneAudio;
+    if (!entry) return;
+    if (sceneName && entry.scene !== sceneName) return;
+
+    entry.stopped = true;
+    this.activeSceneAudio = null;
+    if (entry.fadeTimer) {
+      clearInterval(entry.fadeTimer);
+      entry.fadeTimer = null;
+    }
+
+    const { audio } = entry;
+    const startVol = audio.volume;
+    const steps = 10;
+    const stepMs = Math.max(15, Math.round((fadeSeconds * 1000) / steps));
+
+    await new Promise((resolve) => {
+      if (audio.paused || startVol <= 0.001 || fadeSeconds <= 0.05) {
+        audio.pause();
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Ignore seek errors
+        }
+        resolve();
+        return;
+      }
+
+      let count = 0;
+      const timer = window.setInterval(() => {
+        count += 1;
+        audio.volume = Math.max(0, startVol * (1 - count / steps));
+        if (count >= steps) {
+          clearInterval(timer);
+          audio.pause();
+          try {
+            audio.currentTime = 0;
+          } catch {
+            // Ignore seek errors
+          }
+          resolve();
+        }
+      }, stepMs);
+    });
   }
 
   /**

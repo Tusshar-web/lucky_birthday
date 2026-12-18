@@ -8,6 +8,8 @@
  * ============================================================================
  */
 
+import { audioEngine } from './audioEngine.js';
+
 let activeCleanup = null;
 
 export function openGardenScene({ gift, reducedMotion, onReturn, onOpenFireworks }) {
@@ -35,6 +37,9 @@ export function openGardenScene({ gift, reducedMotion, onReturn, onOpenFireworks
   if (loadingEl) {
     loadingEl.hidden = false;
   }
+
+  // Garden scene: play ONLY garden.wav and silence any previous scene music
+  audioEngine.enterSceneAudio('garden', { fadeSeconds: 0.9, loop: true, volume: 0.68 });
 
   sceneEl.style.opacity = reducedMotion ? '1' : '0';
   sceneEl.hidden = false;
@@ -68,6 +73,7 @@ export function openGardenScene({ gift, reducedMotion, onReturn, onOpenFireworks
     closed = true;
     activeCleanup = null;
     cleanupListeners();
+    audioEngine.stopSceneAudio('garden', 0.45);
     try {
       iframeEl.src = 'about:blank';
     } catch {
@@ -85,6 +91,7 @@ export function openGardenScene({ gift, reducedMotion, onReturn, onOpenFireworks
     if (closed) return;
     closed = true;
     cleanupListeners();
+    audioEngine.stopSceneAudio('garden', 0.45);
 
     const finishReturn = () => {
       activeCleanup = null;

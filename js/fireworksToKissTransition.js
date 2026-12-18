@@ -118,8 +118,9 @@ export function startTransition({
   const showInvitation = () => {
     if (cleanedUp || zooming) return;
 
-    // Gradually fade out any active fireworks/table background audio at finale
-    audioEngine.stopBackgroundMusic(1.6).catch(() => {});
+    // Gradually fade out fireworks audio and background music at the finale
+    audioEngine.stopSceneAudio('fireworks', 1.4).catch(() => {});
+    audioEngine.stopBackgroundMusic(1.4).catch(() => {});
 
     inviteWrapEl.hidden = false;
     inviteBtn.disabled = false;
@@ -177,8 +178,9 @@ export function startTransition({
     zooming = true;
     inviteBtn.disabled = true;
 
-    // Ensure background audio is fully stopped before Kiss soundtrack starts
-    audioEngine.stopBackgroundMusic(0.45).catch(() => {});
+    // Ensure fireworks & background audio are completely stopped before Kiss soundtrack starts
+    audioEngine.stopSceneAudio('fireworks', 0.35).catch(() => {});
+    audioEngine.stopBackgroundMusic(0.35).catch(() => {});
 
     const targetWin = window.FireworksScene?.getFeaturedWindow?.() || {
       x: window.innerWidth * 0.5 - 3,
@@ -289,6 +291,15 @@ export function startTransition({
       duration,
       loop: false,
       lockScroll: false,
+      onStart: () => {
+        if (!cleanedUp) {
+          audioEngine.enterSceneAudio('fireworks', {
+            fadeSeconds: 0.55,
+            loop: true,
+            volume: 0.72
+          });
+        }
+      },
       onEnd: showInvitation
     });
   };
@@ -314,6 +325,7 @@ export function startTransition({
 
     stopFireworks();
     destroyKiss();
+    audioEngine.stopSceneAudio('fireworks', 0.3).catch(() => {});
 
     rootEl.hidden = true;
     rootEl.setAttribute('aria-hidden', 'true');

@@ -38,6 +38,16 @@ export const AUDIO_CONFIG = {
 };
 
 /**
+ * Scene-restricted environmental audio files:
+ * - garden:    ONLY garden.wav
+ * - fireworks: ONLY firework.mp3
+ */
+export const SCENE_AUDIO_CONFIG = {
+  garden: './garden.wav',
+  fireworks: './firework.mp3'
+};
+
+/**
  * Surprise video played after the birthday candles are extinguished.
  * Searches paths in order (supports root ./song.mp4 and ./assets/song.mp4).
  */

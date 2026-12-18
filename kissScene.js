@@ -11,6 +11,38 @@
 (function (global) {
   'use strict';
 
+  /* ---------- Configurable Romantic Messages (displayed on right) ---------- */
+  var KISS_MESSAGES = [
+    {
+      text: 'If I could choose one beautiful thing to look at forever, it would be you.',
+      holdSeconds: 4.5
+    },
+    {
+      text: 'You make ordinary moments feel like something worth remembering.',
+      holdSeconds: 4.2
+    },
+    {
+      text: 'I hope you never forget how special you are, even on the days you don\u2019t feel it.',
+      holdSeconds: 4.8
+    },
+    {
+      text: 'The world is a little more beautiful simply because you\u2019re in it.',
+      holdSeconds: 4.3
+    },
+    {
+      text: 'You deserve all the happiness you quietly wish for.',
+      holdSeconds: 4.2
+    },
+    {
+      text: 'And if I had to make one wish tonight, it would be to see you smile like this, always.',
+      holdSeconds: 4.8
+    },
+    {
+      text: 'Happy 20th Birthday, to my favourite person\n\nKeep shining, keep smiling, and never stop being you. \u2661',
+      isFinal: true
+    }
+  ];
+
   var DEFAULTS = {
     element: null,                         // element or selector; created + appended to <body> if missing
     audioSrc: 'assets/kiss-scene-audio.mp3',
@@ -19,6 +51,7 @@
     autoObserve: true,                     // start/stop automatically via IntersectionObserver
     enterThreshold: 0.55,                  // visible ratio needed to start
     exitThreshold: 0.2,                    // visible ratio below which it stops
+    messages: KISS_MESSAGES,               // configurable array of romantic messages
     onEnter: null,
     onExit: null
   };
@@ -141,6 +174,33 @@
     this.stage.appendChild(vig);
     r.appendChild(this.stage);
 
+    // Right-side (desktop) / bottom (mobile) romantic message panel
+    this.msgPanel = document.createElement('aside');
+    this.msgPanel.className = 'kiss-scene__messages';
+    this.msgPanel.setAttribute('aria-live', 'polite');
+    this.msgPanel.innerHTML =
+      '<div class="kiss-msg-motes" aria-hidden="true">' +
+        '<span class="kiss-msg-mote kiss-msg-mote--1"></span>' +
+        '<span class="kiss-msg-mote kiss-msg-mote--2"></span>' +
+        '<span class="kiss-msg-mote kiss-msg-mote--3"></span>' +
+        '<span class="kiss-msg-mote kiss-msg-mote--4"></span>' +
+      '</div>' +
+      '<div class="kiss-msg-ornament" aria-hidden="true">' +
+        '<span class="kiss-msg-line"></span>' +
+        '<span class="kiss-msg-heart">\u2661</span>' +
+        '<span class="kiss-msg-line"></span>' +
+      '</div>' +
+      '<div class="kiss-msg-stage"><p class="kiss-msg-text"></p></div>' +
+      '<div class="kiss-msg-ornament" aria-hidden="true">' +
+        '<span class="kiss-msg-line"></span>' +
+        '<span class="kiss-msg-heart">\u2661</span>' +
+        '<span class="kiss-msg-line"></span>' +
+      '</div>';
+    this.msgTextEl = this.msgPanel.querySelector('.kiss-msg-text');
+    this._msgTimeline = null;
+    this._msgTimers = [];
+    r.appendChild(this.msgPanel);
+
     this.hint = document.createElement('div'); this.hint.className = 'kiss-scene__hint';
     this.hint.textContent = 'Tap anywhere for sound';
     r.appendChild(this.hint);
@@ -215,6 +275,93 @@
   };
 
   /* ---------- lifecycle ---------- */
+  P._stopMessages = function () {
+    if (this._msgTimeline) {
+      this._msgTimeline.kill();
+      this._msgTimeline = null;
+    }
+    if (this._msgTimers && this._msgTimers.length) {
+      this._msgTimers.forEach(function (id) { clearTimeout(id); });
+      this._msgTimers = [];
+    }
+    if (global.gsap && this.msgTextEl) {
+      global.gsap.killTweensOf(this.msgTextEl);
+    }
+    if (this.msgTextEl) {
+      this.msgTextEl.style.opacity = '0';
+      this.msgTextEl.style.transform = '';
+      this.msgTextEl.classList.remove('is-final');
+      this.msgTextEl.textContent = '';
+    }
+  };
+
+  P._startMessages = function () {
+    this._stopMessages();
+    var list = Array.isArray(this.o.messages) && this.o.messages.length ? this.o.messages : KISS_MESSAGES;
+    var el = this.msgTextEl;
+    if (!el || !list.length) return;
+
+    if (this.reduced) {
+      var finalItem = list[list.length - 1];
+      el.textContent = finalItem.text;
+      if (finalItem.isFinal) el.classList.add('is-final');
+      el.style.opacity = '1';
+      return;
+    }
+
+    if (global.gsap) {
+      var tl = global.gsap.timeline({ delay: 3.1 });
+      list.forEach(function (item, idx) {
+        var isLast = !!item.isFinal || idx === list.length - 1;
+        tl.call(function () {
+          el.textContent = item.text;
+          el.classList.toggle('is-final', isLast);
+        })
+          .fromTo(
+            el,
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: isLast ? 1.3 : 1.05, ease: 'power2.out' }
+          );
+
+        if (!isLast) {
+          tl.to(el, {
+            opacity: 0,
+            y: -10,
+            duration: 0.85,
+            ease: 'power2.inOut'
+          }, '+=' + (item.holdSeconds || 4.4));
+        }
+      });
+      this._msgTimeline = tl;
+      return;
+    }
+
+    // Native fallback if GSAP is not present (e.g., standalone demo)
+    var self = this;
+    var cursorMs = 3100;
+    list.forEach(function (item, idx) {
+      var isLast = !!item.isFinal || idx === list.length - 1;
+      self._msgTimers.push(setTimeout(function () {
+        if (!self.active) return;
+        el.textContent = item.text;
+        el.classList.toggle('is-final', isLast);
+        el.style.transition = 'opacity 1s ease, transform 1s ease';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, cursorMs));
+
+      if (!isLast) {
+        var holdMs = (item.holdSeconds || 4.4) * 1000;
+        self._msgTimers.push(setTimeout(function () {
+          if (!self.active) return;
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-10px)';
+        }, cursorMs + 1000 + holdMs));
+        cursorMs += 1000 + holdMs + 900;
+      }
+    });
+  };
+
   P.enter = function () {
     if (this.active) return;
     this.active = true;
@@ -224,6 +371,7 @@
     this.sparkles = []; this.sparkT = 0;
     this._startLoop(false);
     this._startAudio();
+    this._startMessages();
     if (this.o.onEnter) this.o.onEnter(this);
   };
 
@@ -232,6 +380,7 @@
     this.active = false;
     this.root.classList.remove('is-active');
     this._stopAudio();
+    this._stopMessages();
     var self = this;
     clearTimeout(this._stopTimer);
     this._stopTimer = setTimeout(function () { if (!self.active) self._pauseLoop(); }, 1400); // let the fade-out finish
@@ -243,11 +392,12 @@
     clearTimeout(this._stopTimer);
     this._pauseLoop();
     this._stopAudio(true);
+    this._stopMessages();
     if (this.io) this.io.disconnect();
     if (this.ro) this.ro.disconnect(); else global.removeEventListener('resize', this._rs);
     document.removeEventListener('visibilitychange', this._onVis);
     this.btn.removeEventListener('click', this._onBtn);
-    this.stage.remove(); this.hint.remove(); this.btn.remove();
+    this.stage.remove(); if (this.msgPanel) this.msgPanel.remove(); this.hint.remove(); this.btn.remove();
     this.root.classList.remove('kiss-scene', 'is-active', 'is-muted');
     if (this.ownsRoot) this.root.remove();
     this.sprites.map.clear();
@@ -368,15 +518,22 @@
     this.W = W; this.H = H; this.dpr = dpr; this.Wp = Wp; this.Hp = Hp; this.small = small;
     this.canvas.width = Wp; this.canvas.height = Hp;
 
-    var artH = Hp * 0.9, artW = Math.min(Wp * 0.92, artH * 0.66);
+    var artH = small ? Hp * 0.68 : Hp * 0.88;
+    var artW = small ? Math.min(Wp * 0.88, artH * 0.66) : Math.min(Wp * 0.56, artH * 0.66);
     var cwp = clamp(Math.round(artW / 62), Math.round(5.5 * dpr), Math.round(12 * dpr));
     var chp = Math.round(cwp * 1.2);
     this.cwp = cwp; this.chp = chp;
     this.cols = Math.ceil(Wp / cwp); this.rows = Math.ceil(Hp / chp);
     this.aw = Math.min(this.cols - 2, Math.round(artW / cwp));
     this.ah = Math.min(this.rows - 1, Math.round(artH / chp));
-    this.ax0 = Math.round((this.cols - this.aw * 0.98) / 2 - 0.5);
-    this.ay0 = this.rows - this.ah;
+    if (small) {
+      this.ax0 = Math.round((this.cols - this.aw * 0.98) / 2 - 0.5);
+      this.ay0 = Math.max(1, Math.round(this.rows * 0.72) - this.ah);
+    } else {
+      var leftCols = Math.round(this.cols * 0.62);
+      this.ax0 = Math.max(1, Math.round((leftCols - this.aw * 0.98) / 2));
+      this.ay0 = this.rows - this.ah;
+    }
     this.sprites.reset(cwp, chp);
 
     this.bcan.width = Math.ceil(Wp / 4); this.bcan.height = Math.ceil(Hp / 4);
